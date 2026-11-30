@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-30",
+  "hook": "curiosity",
+  "topic": "Small business owners: separating business cash from personal investing",
+  "segment": "south_india",
+  "queue_id": "018-curiosity-small-business-owners-separating-busines",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Shop cash drawer. Child's college fund. Two different things.",
+      "subhead": "Keep business money and family goal money in separate accounts, so each stays clear.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Shop Owner's Split",
+      "points": [
+        {
+          "title": "Business cash flow",
+          "text": "Covers stock, rent, staff, daily needs. This is working capital."
+        },
+        {
+          "title": "Personal investment account",
+          "text": "Builds your family goal. Education, house, retirement. Separate tap."
+        },
+        {
+          "title": "Open a second account",
+          "text": "If confusion happens, ask your bank to create one. Write the purpose down."
+        }
+      ],
+      "icon": "coin"
+    },
+    {
+      "kind": "cta",
+      "headline": "Show this to your accountant.",
+      "cta": "Save this. Talk through it at your next meeting.",
+      "footnote": "Business needs cash. Family needs habit. Two pots protect both."
+    }
+  ],
+  "caption": "Business money runs your shop.\n\nPersonal money builds your family goal. Two accounts, two purposes, one clear head.\n\nHow do you separate your business cash today? Comment and let us know.\n\n#SouthIndia #Bengaluru #Kerala #Hyderabad #SIP #MutualFunds #MoneyHabits",
+  "caption_full": "Business money runs your shop.\n\nPersonal money builds your family goal. Two accounts, two purposes, one clear head.\n\nHow do you separate your business cash today? Comment and let us know.\n\n#SouthIndia #Bengaluru #Kerala #Hyderabad #SIP #MutualFunds #MoneyHabits\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-11-30/2026-11-30-1.jpg",
+    "public/posts_v2/2026-11-30/2026-11-30-2.jpg",
+    "public/posts_v2/2026-11-30/2026-11-30-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-11-30/reel.mp4",
+  "reel_audio": "steady-habit.m4a",
+  "published": {}
+}
