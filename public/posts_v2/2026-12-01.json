@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-01",
+  "hook": "community_fomo",
+  "topic": "Goal-based investing: child's education, house, wedding, retirement",
+  "segment": "chennai_tn",
+  "queue_id": "019-community_fomo-goal-based-investing-child-s-education-h",
+  "lang": "tanglish",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 8,
+  "translation_en": "Paati's gold. Appa's FD. Your goal, your way.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "School fees June-la. Kalyanam next year. Plan ready-ah?",
+      "subhead": "Neenga each goal-kum oru chinna date, oru chinna amount fix pannalaam.",
+      "icon": "target"
+    },
+    {
+      "kind": "value",
+      "title": "Three truths about goals.",
+      "points": [
+        {
+          "title": "Pick one first.",
+          "text": "Wedding, house, college, or retirement. Choose the one that matters most this year."
+        },
+        {
+          "title": "Break it into rupees.",
+          "text": "If the goal is 5 lakh in 3 years, that is 13,888 per month. For illustration only."
+        },
+        {
+          "title": "Start now or start later.",
+          "text": "The same goal costs different amounts depending on when you begin. The maths is simple."
+        }
+      ],
+      "icon": "target"
+    },
+    {
+      "kind": "cta",
+      "headline": "Which goal matters most this year?",
+      "cta": "Save this. Share with family on payday.",
+      "footnote": "Goal planning is personal. This is a conversation, not advice."
+    }
+  ],
+  "caption": "Paati-oda gold, Appa-oda FD. Neenga first edhu?\n\nAppa's FD. Your goal, your way.\n\nWhat is the first goal you are saving for right now?\n\n#ChennaiFamilies #GoalBasedInvesting #MoneyHabits #TamilNadu #NammaChennai #SavingsHabit #FamilyGoals",
+  "caption_full": "Paati-oda gold, Appa-oda FD. Neenga first edhu?\n\nAppa's FD. Your goal, your way.\n\nWhat is the first goal you are saving for right now?\n\n#ChennaiFamilies #GoalBasedInvesting #MoneyHabits #TamilNadu #NammaChennai #SavingsHabit #FamilyGoals\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-01/2026-12-01-1.jpg",
+    "public/posts_v2/2026-12-01/2026-12-01-2.jpg",
+    "public/posts_v2/2026-12-01/2026-12-01-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-01/reel.mp4",
+  "reel_audio": "steady-habit.m4a",
+  "published": {}
+}
