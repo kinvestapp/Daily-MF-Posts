@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "hook": "authority",
+  "topic": "SIP basics: what a SIP is and why monthly habits matter",
+  "segment": "chennai_tn",
+  "queue_id": "020-authority-sip-basics-what-a-sip-is-and-why-monthly",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "translation_en": "Salary came in. Have you fixed your SIP date? / Every month the same date, the same amount. Small habit, big relief. / Like Paati's chit date, fix your SIP date too.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Salary vandhachu. SIP date fix panniteengala?",
+      "subhead": "Maadha maadham same date, same amount. Chinna habit, periya relief.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "How SIP works, simply",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Same day, every month",
+          "text": "Pick an amount and a date, like the 10th or 15th. It goes out automatically."
+        },
+        {
+          "title": "Small amounts add up",
+          "text": "₹5,000 monthly for ten years means ₹6 lakh invested. Illustration, not a return."
+        },
+        {
+          "title": "Paati did this too",
+          "text": "Chits, RDs, gold coins: Paati saved steadily. SIP is one more way to continue."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your 'next month' friend.",
+      "cta": "Save and share when salary lands.",
+      "footnote": "Size matters less than start date. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Paati chit date maariye, unga SIP date-um fix pannunga.\n\nSmall amount, same day, no guessing. Mutual funds are subject to market risks.\n\nWhat did your Amma or Appa save every month?\n\n#Chennai #NammaChennai #SIP #MoneyHabits #TamilNadu #ChennaiFamilies #MutualFunds",
+  "caption_full": "Paati chit date maariye, unga SIP date-um fix pannunga.\n\nSmall amount, same day, no guessing. Mutual funds are subject to market risks.\n\nWhat did your Amma or Appa save every month?\n\n#Chennai #NammaChennai #SIP #MoneyHabits #TamilNadu #ChennaiFamilies #MutualFunds\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-02/2026-12-02-1.jpg",
+    "public/posts_v2/2026-12-02/2026-12-02-2.jpg",
+    "public/posts_v2/2026-12-02/2026-12-02-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "warm_saffron",
+  "reel": "public/posts_v2/2026-12-02/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "published": {}
+}
