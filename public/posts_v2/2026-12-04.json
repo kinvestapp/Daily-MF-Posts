@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-04",
+  "hook": "pride",
+  "topic": "Small shop and business owners in Chennai: keeping a personal SIP separate from business cash",
+  "segment": "chennai_tn",
+  "queue_id": "022-pride-small-shop-and-business-owners-in-chenna",
+  "lang": "en",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 8,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "Every evening you count the till. What about tomorrow's?",
+      "subhead": "Business cash feeds today. A personal SIP can build for later.",
+      "icon": "target"
+    },
+    {
+      "kind": "value",
+      "title": "Why business owners may want a personal SIP",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Business cash: today's needs",
+          "text": "Payroll, stock, rent, GST. It must stay liquid and ready, so keep it separate."
+        },
+        {
+          "title": "Personal goals, long term",
+          "text": "Retirement, your child's college. Business cash shouldn't carry these. A SIP can help fill that gap."
+        },
+        {
+          "title": "Same discipline, calmer future",
+          "text": "You already run a business routine. A personal SIP is one more date on your calendar."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for your accountant or business friend.",
+      "cta": "Share the idea of a separate personal pot.",
+      "footnote": "Separate pots keep things clear. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Your shop has a till.\n\nYour future needs one too. Business cash feeds now. A personal SIP can build for later.\n\nWhat does your personal savings plan look like?\n\n#Chennai #NammaChennai #SmallBusiness #SIP #MoneyHabits #TamilNadu #ChennaiFamilies",
+  "caption_full": "Your shop has a till.\n\nYour future needs one too. Business cash feeds now. A personal SIP can build for later.\n\nWhat does your personal savings plan look like?\n\n#Chennai #NammaChennai #SmallBusiness #SIP #MoneyHabits #TamilNadu #ChennaiFamilies\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-04/2026-12-04-1.jpg",
+    "public/posts_v2/2026-12-04/2026-12-04-2.jpg",
+    "public/posts_v2/2026-12-04/2026-12-04-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "warm_saffron",
+  "reel": "public/posts_v2/2026-12-04/reel.mp4",
+  "reel_audio": "calm-growth.m4a",
+  "published": {}
+}
