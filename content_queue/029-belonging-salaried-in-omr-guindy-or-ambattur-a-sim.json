@@ -1,0 +1,45 @@
+{
+  "hook": "belonging",
+  "topic": "Salaried in OMR, Guindy or Ambattur: a simple monthly money routine on payday",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 7,
+  "judge_note": "A real OMR salary scene with a payday-to-the-7th tension that feels local. It is clear in one second, though not a screenshot-level hook.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "The OMR salary lands on the 1st.",
+      "subhead": "By the 7th, most of it is spoken for. What about the part that could wait?",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Make your SIP date payday",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Match your salary date",
+          "text": "Set the SIP date for the day salary lands. It moves first, like an EMI."
+        },
+        {
+          "title": "Pick your amount",
+          "text": "Start with 2,000, 3,000 or 5,000. Choose what stays comfortable after rent and EMIs."
+        },
+        {
+          "title": "Automatic after setup",
+          "text": "Once set, it runs without a monthly decision. Review once a year."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to a Guindy friend.",
+      "cta": "The one who always says next payday.",
+      "footnote": "Save it for your next salary day too."
+    }
+  ],
+  "caption": "Same EMI, same school fees, one small date set.\n\nA SIP date on payday is set once and then runs on its own.\n\nWhat do you do first when salary lands?\n\n#Chennai #OMR #Payday #SIP #MutualFunds #MoneyHabits",
+  "translation_en": ""
+}

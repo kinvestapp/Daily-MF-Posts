@@ -1,0 +1,45 @@
+{
+  "hook": "curiosity",
+  "topic": "First salary: a calm 3-step money routine (emergency fund, SIP, insurance review)",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "judge_note": "Everyone knows the salary-credited moment and the question feels personal and local, but it is not yet a vivid scene.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Salary vandhachu. First week-la neenga enna pannuveenga?",
+      "subhead": "First month-la neenga panna koodiya moonu simple money moves.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three Steps. First Month.",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Emergency cushion first",
+          "text": "Keep three to six months of expenses in savings or an FD you can reach."
+        },
+        {
+          "title": "Start a small SIP",
+          "text": "Even ₹500 on a fixed date each month builds the habit first."
+        },
+        {
+          "title": "Check your insurance",
+          "text": "Know your life and health cover, from your employer or at home."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your first-salary friend.",
+      "cta": "Save and share with someone starting out.",
+      "footnote": "K-Invest.app. AMFI registered MFD. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Salary day shopping day mattum illa, plan day-um dhaan.\n\nFirst salary huge-a thonum, apuram normal, apuram small. Three small steps can help.\n\nWhat was the first money move your Amma or Appa made?\n\n#Salary #FirstSalary #Chennai #SIP #MoneyHabits #NammaChennai",
+  "translation_en": "Headline: Salary has come. What will you do in the first week? Subhead: Three simple money moves you can make in your first month. Caption line 1: Salary day is not only a shopping day, it is a planning day too."
+}

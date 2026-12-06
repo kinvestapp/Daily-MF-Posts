@@ -1,0 +1,45 @@
+{
+  "hook": "curiosity",
+  "topic": "Women of the family leading household money goals, explained respectfully",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "judge_note": "A clear scene (the school fee bill arriving) with a warm local figure in Amma, and it makes you curious how she did it.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "The school fee arrived. Amma was already ready.",
+      "subhead": "She tracks school, wedding and home goals early. Here is her simple three step habit.",
+      "icon": "home"
+    },
+    {
+      "kind": "value",
+      "title": "Three Habits of the Family Planner",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Sees the timeline first",
+          "text": "School fees in June, wedding next year, home loan in five. Write each goal down."
+        },
+        {
+          "title": "Asks early questions",
+          "text": "What does college cost today? How much to set aside monthly? Can we add more?"
+        },
+        {
+          "title": "Keeps the habit going",
+          "text": "Same date, same amount, every month. She notices fast if one is missed."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Share this with the family planner.",
+      "cta": "Save it and send it on a quiet day.",
+      "footnote": "K-Invest.app. AMFI registered MFD. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "She sees every fee, every function, every deadline coming.\n\nPlanning for school, weddings and homes starts with writing the goals down.\n\nWhich goal is the planner in your home tracking?\n\n#FamilyPlanning #Money #Chennai #TamilNadu #MoneyGoals #Family",
+  "translation_en": ""
+}

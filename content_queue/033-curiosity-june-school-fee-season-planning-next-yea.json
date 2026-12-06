@@ -1,0 +1,45 @@
+{
+  "hook": "curiosity",
+  "topic": "June school fee season: planning next year's fees from this year",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "judge_note": "Puts a parent in a real June fee counter moment with positive anticipation, and avoids the invented family and shop owner stories from the candidates.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Imagine walking into the June fee counter, already prepared.",
+      "subhead": "School fees repeat every June. A small monthly plan, started now, can ease that day.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Plan fees backwards, not forwards",
+      "icon": "cap",
+      "points": [
+        {
+          "title": "Know next year's total",
+          "text": "Ask the school office for next year's fee total, including books and uniforms."
+        },
+        {
+          "title": "Divide by twelve",
+          "text": "Total divided by 12 is your monthly amount. Fix a date right after salary."
+        },
+        {
+          "title": "Match fund to timeline",
+          "text": "A 12 month goal usually suits low-risk options; equity can dip before June."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next fee call.",
+      "cta": "Share it with a school parent you know.",
+      "footnote": "Mutual fund investments are subject to market risks. Read all scheme documents carefully."
+    }
+  ],
+  "caption": "June fee day feels lighter when July already had a plan.\n\nDivide next year's fee by 12 and start one small monthly habit.\n\nWhich school fee are you planning for this year?\n\n#ChennaiFamilies #SchoolFees #MoneyHabits #ParentLife #TamilNadu #FinancialPlanning",
+  "translation_en": ""
+}

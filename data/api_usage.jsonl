@@ -32,3 +32,9 @@
 {"ts": "2026-11-28T07:46:45.244749+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 1955, "output_tokens": 1889, "est_usd": 0.0114}
 {"ts": "2026-11-28T07:47:51.956335+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 3969, "output_tokens": 10301, "est_usd": 0.16642}
 {"ts": "2026-11-28T07:48:24.660120+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 2954, "output_tokens": 4992, "est_usd": 0.08374}
+{"ts": "2026-12-06T19:07:05.230751+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 2273, "output_tokens": 3447, "est_usd": 0.01951}
+{"ts": "2026-12-06T19:07:19.264307+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 1894, "output_tokens": 1300, "est_usd": 0.00839}
+{"ts": "2026-12-06T19:08:29.126806+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 4753, "output_tokens": 10416, "est_usd": 0.1705}
+{"ts": "2026-12-06T19:09:15.976706+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 2331, "output_tokens": 6477, "est_usd": 0.10415}
+{"ts": "2026-12-06T19:09:32.521374+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 1964, "output_tokens": 1503, "est_usd": 0.00948}
+{"ts": "2026-12-06T19:09:57.800256+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 2358, "output_tokens": 3671, "est_usd": 0.06214}

@@ -1,0 +1,45 @@
+{
+  "hook": "belief",
+  "topic": "Couples in Chennai: setting one shared money goal",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "judge_note": "Original hook was English-only and confusing. The rewrite is Tanglish, uses a real 5th-of-the-month couple moment and respectful neenga, but it is not quite screenshot level.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "Neenga rendu perum oru goal sonnaa, 5th marakkaadhu.",
+      "subhead": "Oru goal, oru date, same amount. Neenga rendu perum sernthu pannina, easy-a nadakkum.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "How couples stay on track",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Pick the goal first",
+          "text": "School fees, house, wedding: name it together. Both must believe in it."
+        },
+        {
+          "title": "Same date, same amount",
+          "text": "Pick a date after salary credit, like the 5th. Agree an amount comfortable for both."
+        },
+        {
+          "title": "Check in together",
+          "text": "Keep balance ready a day before the 5th, and ask each other over tea."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your partner.",
+      "cta": "Share it, then pick one goal together this week.",
+      "footnote": "Mutual fund investments are subject to market risks. Read all scheme documents carefully."
+    }
+  ],
+  "caption": "Same salary, same veedu.\n\nOru goal-ku rendu perum 'aama' sonnaa podhum. When two people agree on one goal, a monthly habit feels lighter. One date, one amount, kept together.\n\nWhat goal would you and your partner set together?\n\n#ChennaiFamilies #CoupleMoney #SIP #MoneyHabits #NammaChennai #TamilNadu",
+  "translation_en": "Headline: If both of you name one goal together, you won't forget the 5th. Subhead: One goal, one date, same amount. If both of you do it together, it will go smoothly. Caption line 1: Same salary, same home. It is enough if both say 'yes' to one goal."
+}

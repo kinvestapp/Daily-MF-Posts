@@ -1,18 +1,41 @@
-# Weekly planner report (2026-11-28)
+# Weekly planner report (2026-12-06)
 
-Queued 8 of 8 posts (judged). Month-to-date API spend (estimate): $1.17
+Queued 6 of 7 posts (judged). Month-to-date API spend (estimate): $0.37
 
 ## Hook performance (score per 1,000 reached)
 
-- no results collected yet (rotating hooks evenly)
+- hope: mean 333.33 over 1 post(s)
+- curiosity: mean 333.33 over 1 post(s)
+- belonging: mean 250.0 over 1 post(s)
+- humor: mean 0.0 over 1 post(s)
+- community_fomo: mean 0.0 over 1 post(s)
+- authority: mean 0.0 over 1 post(s)
+- start_early: mean 0.0 over 1 post(s)
+- pride: mean 0.0 over 1 post(s)
+- nostalgia: mean 0.0 over 1 post(s)
+
+## Language test (English vs Tanglish)
+
+- en: mean 152.78 over 6 post(s)
+- tanglish: mean 0.0 over 3 post(s)
+
+## Series
+
+- 60-SECOND MONEY: mean 166.66 over 2 post(s)
+- NAMMA CHENNAI SAVES: mean 83.33 over 3 post(s)
+- SALARY DAY: mean 0.0 over 1 post(s)
+- AMMA'S WAY, OUR WAY: mean 0.0 over 1 post(s)
+
+## Theme test
+
+- midnight_gold: mean 130.95 over 7 post(s)
+- warm_saffron: mean 0.0 over 2 post(s)
 
 ## This batch (hook score / series / language)
 
-- 020-authority-sip-basics-what-a-sip-is-and-why-monthly.json: 8/10, 60-SECOND MONEY, tanglish. Headline: Salary vandhachu. SIP date fix panniteengala?
-- 021-start_early-a-wedding-in-the-family-in-3-years-a-goa.json: 7/10, SALARY DAY, en. Headline: Cousin's wedding is 36 months away. Plan it calmly.
-- 022-pride-small-shop-and-business-owners-in-chenna.json: 8/10, NAMMA CHENNAI SAVES, en. Headline: Every evening you count the till. What about tomorrow's?
-- 023-nostalgia-planning-a-child-s-college-admission-and.json: 7/10, AMMA'S WAY, OUR WAY, tanglish. Headline: Amma gold-la, Appa FD-la save pannanga. Neenga enna-la?
-- 024-community_fomo-traditional-savings-gold-chits-fds-lic-a.json: 7/10, NAMMA CHENNAI SAVES, en. Headline: Keep the gold. Keep the chit. Add one habit.
-- 025-hope-staying-invested-through-market-ups-and.json: 7/10, SALARY DAY, en. Headline: Your child's college fee is 15 years away.
-- 026-start_early-neighbourhood-habits-how-chennai-familie.json: 7/10, SALARY DAY, en. Headline: Rent day. School fee day. Then what's left?
-- 027-nostalgia-common-mutual-fund-myths.json: 8/10, AMMA'S WAY, OUR WAY, en. Headline: Amma saved in gold. Appa in FDs. You?
+- 028-curiosity-first-salary-a-calm-3-step-money-routine.json: 7/10, 60-SECOND MONEY, tanglish. Headline: Salary vandhachu. First week-la neenga enna pannuveenga?
+- 029-belonging-salaried-in-omr-guindy-or-ambattur-a-sim.json: 7/10, NAMMA CHENNAI SAVES, en. Headline: The OMR salary lands on the 1st.
+- 030-surprise_fact-asset-allocation-in-one-minute.json: 7/10, 60-SECOND MONEY, en. Headline: The same Diwali shirt costs more next year.
+- 031-curiosity-women-of-the-family-leading-household-mo.json: 8/10, 60-SECOND MONEY, en. Headline: The school fee arrived. Amma was already ready.
+- 032-belief-couples-in-chennai-setting-one-shared-mo.json: 7/10, SALARY DAY, tanglish. Headline: Neenga rendu perum oru goal sonnaa, 5th marakkaadhu.
+- 033-curiosity-june-school-fee-season-planning-next-yea.json: 7/10, 60-SECOND MONEY, en. Headline: Imagine walking into the June fee counter, already prepared.

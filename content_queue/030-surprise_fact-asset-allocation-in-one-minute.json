@@ -1,0 +1,45 @@
+{
+  "hook": "surprise_fact",
+  "topic": "Asset allocation in one minute",
+  "segment": "north_india",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "judge_note": "The Diwali shirt is a specific, familiar scene that makes inflation feel real, but it is not a screenshot-level hook.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "The same Diwali shirt costs more next year.",
+      "subhead": "Prices rise every year. Spreading money across buckets is one way to plan.",
+      "icon": "growth"
+    },
+    {
+      "kind": "value",
+      "title": "Asset Allocation in Three Ideas",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Split money into buckets",
+          "text": "Cash for near needs, debt for lower swings, equity for long-term growth potential."
+        },
+        {
+          "title": "Match buckets to timelines",
+          "text": "College in three years needs a different mix than a home in ten."
+        },
+        {
+          "title": "Review once a year",
+          "text": "Once a year, check your mix. Rebalance only if needed, mindful of tax."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Share this with your family's money planner.",
+      "cta": "Save and revisit after the festival season.",
+      "footnote": "K-Invest.app. AMFI registered MFD. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Prices do not take a Diwali break.\n\nCash sitting in a savings account may not keep pace with them. Asset allocation is one way to plan.\n\nWhat in your account could use a plan?\n\n#Inflation #AssetAllocation #Money #India #Diwali #Savings #Festival",
+  "translation_en": ""
+}
