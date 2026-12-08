@@ -4,9 +4,9 @@ name: stock-lens-daily
 # Scheduled runs publish; manual runs only publish when ticked (otherwise a dry run you can download).
 on:
   schedule:
-    - cron: '0 3 * * *'    # 8:30 AM IST
-    - cron: '20 4 * * *'   # backup: GitHub sometimes delays or drops scheduled runs; the guard skips if already posted
-    - cron: '20 6 * * *'   # second backup
+    - cron: '0 13 * * *'   # 6:30 PM IST, after market close: closing prices are final
+    - cron: '40 13 * * *'  # backup (7:10 PM): GitHub sometimes delays or drops scheduled runs; the guard skips if already posted
+    - cron: '40 14 * * *'  # second backup (8:10 PM)
   workflow_dispatch:
     inputs:
       publish:
