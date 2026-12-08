@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: {{ brand.bg }}; --em: {{ brand.emerald }}; --am: {{ brand.amber }}; --red: {{ brand.red }};
+    --ink: #F8FAFC; --sub: #94A3B8; --line: rgba(148,163,184,.16); --glass: rgba(255,255,255,.045);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+    position: relative; padding: 64px 72px 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* background: grid + glows */
+  .bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(148,163,184,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.05) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(120px); z-index: 0; }
+  .glow.a { width: 620px; height: 620px; background: rgba(16,185,129,.22); top: -260px; left: -200px; }
+  .glow.b { width: 560px; height: 560px; background: rgba(245,158,11,.14); bottom: -240px; right: -220px; }
+  .wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+
+  .h, h1, h2 { font-family: "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -0.02em; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* header */
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 44px; }
+  .badge { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 14px;
+    border-radius: 999px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.4);
+    box-shadow: 0 0 32px rgba(16,185,129,.25), inset 0 0 18px rgba(16,185,129,.08);
+    font: 700 24px "Plus Jakarta Sans", sans-serif; letter-spacing: .01em; }
+  .lens { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--em); position: relative;
+    box-shadow: 0 0 14px var(--em); }
+  .lens::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--em); }
+  .badge small { color: var(--sub); font-weight: 600; font-size: 18px; }
+  .pager { font: 700 26px "JetBrains Mono", monospace; color: var(--sub); display: flex; align-items: center; }
+  .pager .arrow { margin-left: 12px; }
+  .pager b { color: var(--ink); }
+  .pager .arrow { color: var(--em); font-size: 32px; }
+
+  .kicker { font: 800 22px "Plus Jakarta Sans", sans-serif; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--am); margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
+  .kicker::before { content: ""; width: 36px; height: 4px; border-radius: 4px; background: var(--am); }
+
+  .card { background: var(--glass); border: 1px solid var(--line); border-radius: 32px;
+    backdrop-filter: blur(18px); box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px;
+    font: 600 22px Inter, sans-serif; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+  .pill.em { color: var(--em); border-color: rgba(16,185,129,.45); background: rgba(16,185,129,.08); }
+  .pill.am { color: var(--am); border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.08); }
+
+  footer { margin-top: auto; height: 96px; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); color: var(--sub); font: 600 22px Inter, sans-serif; }
+  footer .handle { color: var(--ink); font-weight: 700; }
+  footer .fine { font-size: 17px; opacity: .8; }
+
+  /* ---------- slide 1 ---------- */
+  .hook { font-weight: 800; line-height: 1.08; margin-bottom: 44px;
+    font-size: {{ 74 if copy.hook|length < 80 else (64 if copy.hook|length < 115 else 56) }}px; }
+  .hook em { font-style: normal; background: linear-gradient(90deg, var(--em), #6EE7B7); -webkit-background-clip: text; color: transparent; }
+  .co { padding: 40px; display: grid; grid-template-columns: 132px 1fr; gap: 32px; align-items: center; }
+  .ico { width: 132px; height: 132px; border-radius: 34px; display: grid; place-items: center;
+    background: linear-gradient(145deg, rgba(16,185,129,.28), rgba(16,185,129,.05));
+    border: 1px solid rgba(16,185,129,.5); box-shadow: 0 0 40px rgba(16,185,129,.25); }
+  .ico svg { width: 72px; height: 72px; stroke: var(--em); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .co h2 { font-size: {{ 48 if short_name|length < 26 else 40 }}px; font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+  .tags { display: flex; gap: 12px; flex-wrap: wrap; }
+  .what { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); grid-column: 1 / -1; }
+  .what h3 { font: 700 20px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--sub); margin-bottom: 18px; }
+  .what li { list-style: none; font-size: 30px; line-height: 1.35; font-weight: 500; padding-left: 44px; position: relative; margin-bottom: 14px; }
+  .what li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 16px; height: 16px; border-radius: 5px;
+    background: var(--em); box-shadow: 0 0 12px var(--em); transform: rotate(45deg); }
+  .cta { margin: auto 0 40px; align-self: flex-start; display: inline-flex; align-items: center; gap: 18px;
+    padding: 24px 34px; border-radius: 999px; font: 800 30px "Plus Jakarta Sans", sans-serif; color: #04130D;
+    background: linear-gradient(90deg, var(--em), #34D399); box-shadow: 0 10px 40px rgba(16,185,129,.45); }
+
+  /* ---------- slide 2 ---------- */
+  .bridge { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 28px; }
+  .chart { padding: 28px 36px 26px; margin-bottom: 20px; }
+  .chart-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
+  .lbl { font: 700 18px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--sub); }
+  .cmp { font: 700 52px "JetBrains Mono", monospace; letter-spacing: -0.03em; }
+  .chg { font: 700 26px "JetBrains Mono", monospace; }
+  .up { color: var(--em); } .down { color: var(--red); }
+  .range { margin-top: 16px; }
+  .range-bar { height: 10px; border-radius: 10px; background: linear-gradient(90deg, rgba(244,63,94,.5), rgba(245,158,11,.5), rgba(16,185,129,.6)); position: relative; }
+  .range-dot { position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: var(--ink);
+    border: 5px solid var(--bg); box-shadow: 0 0 0 2px var(--ink); transform: translate(-50%, -50%); }
+  .range-lbls { display: flex; justify-content: space-between; margin-top: 14px; font: 600 20px "JetBrains Mono", monospace; color: var(--sub); }
+  .range-lbls b { color: var(--ink); }
+  .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .metric { padding: 18px 20px; border-radius: 24px; }
+  .metric .lbl { font-size: 15px; letter-spacing: .1em; }
+  .metric .val { font: 700 34px "JetBrains Mono", monospace; margin: 6px 0 4px; letter-spacing: -0.03em; }
+  .metric .note { font: 600 18px Inter, sans-serif; }
+  .tone-good .note { color: var(--em); } .tone-ok .note { color: var(--am); } .tone-bad .note { color: var(--red); } .tone-muted .note { color: var(--sub); }
+  .tone-good { border-color: rgba(16,185,129,.35); } .tone-bad { border-color: rgba(244,63,94,.3); }
+  .meter { padding: 24px 36px 24px; }
+  .meter-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .verdict { padding: 12px 22px; border-radius: 999px; font: 800 24px "Plus Jakarta Sans", sans-serif; }
+  .verdict.under { color: #04130D; background: var(--em); box-shadow: 0 0 30px rgba(16,185,129,.5); }
+  .verdict.fair  { color: #1A1203; background: var(--am); box-shadow: 0 0 30px rgba(245,158,11,.45); }
+  .verdict.over  { color: #fff; background: var(--red); box-shadow: 0 0 30px rgba(244,63,94,.45); }
+  .track { position: relative; height: 26px; border-radius: 26px; display: flex; overflow: visible; margin: 42px 0 46px; }
+  .seg { height: 100%; }
+  .seg.g { background: linear-gradient(90deg, rgba(16,185,129,.35), rgba(16,185,129,.8)); border-radius: 26px 0 0 26px; }
+  .seg.a { background: rgba(245,158,11,.8); }
+  .seg.r { background: linear-gradient(90deg, rgba(244,63,94,.8), rgba(244,63,94,.35)); border-radius: 0 26px 26px 0; }
+  .fv-tick { position: absolute; top: -12px; bottom: -12px; width: 4px; background: var(--ink); border-radius: 4px; transform: translateX(-50%); }
+  .fv-tick span, .cmp-mark span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 20px "JetBrains Mono", monospace; }
+  .fv-tick span { bottom: 100%; margin-bottom: 8px; color: var(--ink); }
+  .cmp-mark { position: absolute; top: 50%; width: 40px; height: 40px; border-radius: 50%; transform: translate(-50%, -50%);
+    background: var(--bg); border: 6px solid var(--ink); box-shadow: 0 0 24px rgba(255,255,255,.5); }
+  .cmp-mark span { top: 100%; margin-top: 14px; color: var(--ink); }
+  .zones { display: flex; justify-content: space-between; font: 700 16px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); }
+  .meter-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .gap { font: 700 38px "JetBrains Mono", monospace; }
+  .models { font: 500 18px Inter, sans-serif; color: var(--sub); text-align: right; line-height: 1.4; }
+
+  /* ---------- slide 3 ---------- */
+  .tw { display: grid; gap: 22px; margin-bottom: 30px; }
+  .row { display: grid; grid-template-columns: 76px 1fr; gap: 26px; align-items: center; padding: 28px 34px; }
+  .row .i { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; }
+  .row .i svg { width: 40px; height: 40px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .row.good .i { background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.45); } .row.good svg { stroke: var(--em); }
+  .row.risk { border-color: rgba(245,158,11,.4); }
+  .row.risk .i { background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.5); } .row.risk svg { stroke: var(--am); }
+  .row .t { font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+  .row.good .t { color: var(--em); } .row.risk .t { color: var(--am); }
+  .row p { font-size: 30px; line-height: 1.3; font-weight: 500; }
+  .tldr { position: relative; padding: 34px 38px; border-radius: 32px; margin-top: 8px;
+    background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(120deg, var(--em), var(--am)) border-box;
+    border: 3px solid transparent; box-shadow: 0 0 60px rgba(16,185,129,.18); }
+  .tldr .t { font: 800 22px "Plus Jakarta Sans", sans-serif; letter-spacing: .16em; margin-bottom: 12px;
+    background: linear-gradient(90deg, var(--em), var(--am)); -webkit-background-clip: text; color: transparent; }
+  .tldr p { font: 700 40px "Plus Jakarta Sans", sans-serif; line-height: 1.22; }
+  .banner { margin: auto -72px 0; padding: 26px 72px; background: linear-gradient(90deg, rgba(245,158,11,.16), rgba(16,185,129,.16));
+    border-top: 1px solid rgba(245,158,11,.4); display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .banner .warn { font: 700 22px Inter, sans-serif; line-height: 1.35; }
+  .banner .brand { text-align: right; font: 800 26px "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+  .banner .brand small { display: block; font: 600 20px Inter, sans-serif; color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="glow a"></div><div class="glow b"></div>
+<div class="wrap">
+  <header>
+    <div class="badge"><span class="lens"></span>{{ brand.name }} <small>by {{ brand.parent }}</small></div>
+    <div class="pager"><b>{{ slide }}</b><span>/{{ total }}</span>{% if slide < total %}<span class="arrow">→</span>{% endif %}</div>
+  </header>
+
+{% if slide == 1 %}
+  <div class="kicker">Why care today?</div>
+  <h1 class="hook">{{ copy.hook }}</h1>
+  <div class="card co">
+    <div class="ico"><svg viewBox="0 0 24 24">{{ icon|safe }}</svg></div>
+    <div>
+      <h2>{{ short_name }}</h2>
+      <div class="tags">
+        <span class="pill em mono">NSE: {{ m.symbol }}</span>
+        <span class="pill am">{{ m.industry or m.sector }}</span>
+        <span class="pill">₹{{ inr(m.market_cap_cr, 0) }} Cr</span>
+      </div>
+    </div>
+    <div class="what">
+      <h3>What they actually do</h3>
+      <ul>{% for b in copy.what_they_do if b %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="cta">Swipe to see if it's overvalued <span>→</span></div>
+
+{% elif slide == 2 %}
+  <div class="kicker">The numbers & valuation</div>
+  <h2 class="bridge">{{ copy.slide2_bridge }}</h2>
+  <div class="card chart">
+    <div class="chart-top">
+      <div><div class="lbl">CMP · 1Y chart</div><div class="cmp">₹{{ inr(m.price) }}</div></div>
+      <div class="chg {{ 'up' if m.return_1y >= 0 else 'down' }}">{{ '▲' if m.return_1y >= 0 else '▼' }} {{ '%+.1f'|format(m.return_1y) }}% 1Y</div>
+    </div>
+    {% set c = spark.up and brand.emerald or brand.red %}
+    <svg width="{{ spark.w }}" height="{{ spark.h }}" viewBox="0 0 {{ spark.w }} {{ spark.h }}" style="overflow:visible;display:block">
+      <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="{{ c }}" stop-opacity=".35"/><stop offset="1" stop-color="{{ c }}" stop-opacity="0"/></linearGradient></defs>
+      <line x1="0" x2="{{ spark.w }}" y1="{{ spark.high_y }}" y2="{{ spark.high_y }}" stroke="{{ brand.emerald }}" stroke-opacity=".55" stroke-dasharray="8 8" stroke-width="2"/>
+      <line x1="0" x2="{{ spark.w }}" y1="{{ spark.low_y }}" y2="{{ spark.low_y }}" stroke="{{ brand.red }}" stroke-opacity=".55" stroke-dasharray="8 8" stroke-width="2"/>
+      <path d="{{ spark.area }}" fill="url(#fill)"/>
+      <path d="{{ spark.line }}" fill="none" stroke="{{ c }}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="{{ spark.last_x }}" cy="{{ spark.last_y }}" r="16" fill="{{ c }}" opacity=".25"/>
+      <circle cx="{{ spark.last_x }}" cy="{{ spark.last_y }}" r="8" fill="{{ c }}"/>
+    </svg>
+    <div class="range">
+      <div class="range-bar"><div class="range-dot" style="left: {{ range_pos }}%"></div></div>
+      <div class="range-lbls"><span>52W Low <b>₹{{ inr(m.low_52w) }}</b></span><span>52W High <b>₹{{ inr(m.high_52w) }}</b></span></div>
+    </div>
+  </div>
+  <div class="pills">
+    {% for p in pills %}
+    <div class="card metric tone-{{ p.tone }}"><div class="lbl">{{ p.label }}</div><div class="val">{{ p.value }}</div><div class="note">{{ p.note }}</div></div>
+    {% endfor %}
+  </div>
+  <div class="card meter">
+    <div class="meter-top"><div class="lbl" style="color:var(--ink)">◉ K-Invest Lens Fair Value Meter</div><div class="verdict {{ v.key }}">{{ v.label }}</div></div>
+    <div class="track">
+      <div class="seg g" style="width: {{ gauge.under_end }}%"></div>
+      <div class="seg a" style="width: {{ gauge.fair_end - gauge.under_end }}%"></div>
+      <div class="seg r" style="width: {{ 100 - gauge.fair_end }}%"></div>
+      <div class="fv-tick" style="left: {{ gauge.fv_pos }}%"><span>Fair ₹{{ inr(v.fair_value) }}</span></div>
+      <div class="cmp-mark" style="left: {{ gauge.cmp_pos }}%"><span>CMP ₹{{ inr(m.price) }}</span></div>
+    </div>
+    <div class="zones"><span>Cheap</span><span>Fair</span><span>Pricey</span></div>
+    <div class="meter-foot">
+      <div class="gap {{ 'up' if v.gap_pct >= 0 else 'down' }}">{{ '%+.1f'|format(v.gap_pct) }}% <span style="font-size:24px;color:var(--sub)">{{ 'upside' if v.gap_pct >= 0 else 'downside' }} to model</span></div>
+      <div class="models">Blend: {{ v.used|join(' · ') }}<br>Model estimate, not a target</div>
+    </div>
+  </div>
+  <footer><span class="handle">{{ brand.handle }}</span><span class="fine">Educational only · Not investment advice</span></footer>
+
+{% else %}
+  <div class="kicker">The big picture</div>
+  <h2 class="bridge">{{ copy.slide3_bridge }}</h2>
+  <div class="tw">
+    {% for t in copy.tailwinds if t %}
+    <div class="card row good"><div class="i"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <div><div class="t">Tailwind {{ loop.index }}</div><p>{{ t }}</p></div></div>
+    {% endfor %}
+    <div class="card row risk"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.01"/></svg></div>
+      <div><div class="t">Risk to watch</div><p>{{ copy.risk }}</p></div></div>
+  </div>
+  <div class="tldr"><div class="t">TL;DR</div><p>{{ copy.tldr }}</p></div>
+  <div class="banner">
+    <div class="warn">⚠️ {{ disclaimer }}</div>
+    <div class="brand">{{ brand.name }}<small>{{ brand.handle }}</small></div>
+  </div>
+{% endif %}
+
+{% if slide == 1 %}
+  <footer><span class="handle">{{ brand.handle }}</span><span class="fine">Educational only · Not investment advice</span></footer>
+{% endif %}
+</div>
+</body>
+</html>
