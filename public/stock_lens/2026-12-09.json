@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-09",
+  "symbol": "TECHM",
+  "name": "Tech Mahindra Limited",
+  "valuation": {
+    "fair_value": 888.16,
+    "models": {
+      "Graham": 342.36,
+      "P/E multiple": 871.08,
+      "DCF": 905.24
+    },
+    "used": [
+      "DCF",
+      "P/E multiple"
+    ],
+    "dropped": [
+      "Graham"
+    ],
+    "growth_assumption": 0.18,
+    "sector_pe": 28,
+    "key": "fair",
+    "label": "Fairly Valued",
+    "gap_pct": -7.3,
+    "ratio": 1.0791384436434739
+  },
+  "images": [
+    "public/stock_lens/2026-12-09/slide_1.jpg",
+    "public/stock_lens/2026-12-09/slide_2.jpg",
+    "public/stock_lens/2026-12-09/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Tech Mahindra at ₹958: solid 15.6% revenue growth and a clean balance sheet (debt/equity 0.07), but a P/E of 30.8 sits above the industry's 28. Our fair value model pegs it at ₹888, so the stock looks fully priced for now. Worth tracking the AI execution story before adding. Think of it as a watchlist name, not a rush buy.\n\n📊 CMP ₹958.45 | Fair value (model) ₹888.16 | Fairly Valued\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #TechMahindra #TECHM #IndianStocks #ITStocks #StockMarketIndia #InvestingForBeginners #Fintech #GenZInvesting #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Tech Mahindra Limited (TECHM.NS) stock price, news, quote and history",
+      "Tech Mahindra Share Price - Live NSE: TECHM Stock Price & Chart"
+    ],
+    "sector": [
+      "Digital India BHASHINI Division Signs MoU with Life Insurance Corporation of India (LIC) to Advance ",
+      "List of Information Technology Stocks in India"
+    ],
+    "macro": [
+      "Why Indian Stocks May Help Diversify Global Portfolios in 2027"
+    ]
+  },
+  "published": {}
+}
