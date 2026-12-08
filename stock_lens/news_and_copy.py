@@ -20,7 +20,7 @@ def _rss(query: str, n: int) -> list[str]:
     for e in feed.entries:
         title = re.sub(r"\s+-\s+[^-]+$", "", e.get("title", "")).strip()  # drop " - Publisher"
         if len(title.split()) >= 6 and title not in titles:  # skip junk like "Press Releases"
-            titles.append(title[:140])
+            titles.append(title[:100])
         if len(titles) >= n:
             break
     return titles
@@ -45,7 +45,7 @@ SYSTEM = (
     "Use ONLY the numbers given; never invent figures, targets or buy/sell calls. "
     "Tie the hook to the most relevant headline. Slides form one arc: hook -> numbers -> big picture. "
     "Hard length limits: hook<=110 chars, each bullet<=70, bridges<=60, tailwinds/risk<=90, tldr<=120, "
-    "caption<=400 chars without hashtags, 8-12 hashtags without '#'. No disclaimer (added later)."
+    "caption<=300 chars without hashtags, 8-10 hashtags without '#'. No disclaimer (added later)."
 )
 
 SCHEMA = {

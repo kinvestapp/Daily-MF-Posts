@@ -142,9 +142,14 @@ def render_slides(ctx: dict, out_dir: Path = config.OUTPUT_DIR) -> list[Path]:
             (out_dir / f"slide_{n}.html").write_text(html, encoding="utf-8")
             page.set_content(html, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
-            bottom = page.evaluate("Math.max(...[...document.querySelectorAll('.wrap > *')].map(e => e.getBoundingClientRect().bottom))")
+            measure = "Math.max(...[...document.querySelectorAll('.wrap > *')].map(e => e.getBoundingClientRect().bottom))"
+            for fit in ("tight", "tighter"):  # shrink text step by step until the slide fits
+                if page.evaluate(measure) <= config.SLIDE_H + 1:
+                    break
+                page.evaluate(f"document.body.classList.add('{fit}')")
+            bottom = page.evaluate(measure)
             if bottom > config.SLIDE_H + 1:
-                print(f"[render] WARNING slide {n} overflows by {bottom - config.SLIDE_H:.0f}px (copy too long?)")
+                print(f"[render] WARNING slide {n} still overflows by {bottom - config.SLIDE_H:.0f}px")
             path = out_dir / f"slide_{n}.jpg"  # Graph API accepts JPEG only
             page.screenshot(path=str(path), type="jpeg", quality=95, clip={"x": 0, "y": 0, "width": config.SLIDE_W, "height": config.SLIDE_H})
             paths.append(path)
