@@ -47,7 +47,7 @@ CAPTION_CTA = os.getenv(
 
 # ---- LLM ---------------------------------------------------------------
 LLM_MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
-LLM_MAX_OUTPUT_TOKENS = 600
+LLM_MAX_OUTPUT_TOKENS = 900  # input ~450 + output <=900 keeps a run under 1.5k tokens
 LLM_PRICE = (0.10, 0.50)  # USD per 1M tokens, for the shared usage log
 
 # ---- Valuation assumptions (India) -------------------------------------

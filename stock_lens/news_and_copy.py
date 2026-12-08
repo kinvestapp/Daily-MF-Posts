@@ -45,7 +45,7 @@ SYSTEM = (
     "Use ONLY the numbers given; never invent figures, targets or buy/sell calls. "
     "Tie the hook to the most relevant headline. Slides form one arc: hook -> numbers -> big picture. "
     "Hard length limits: hook<=110 chars, each bullet<=70, bridges<=60, tailwinds/risk<=90, tldr<=120, "
-    "caption<=600 chars without hashtags, 8-12 hashtags without '#'. No disclaimer (added later)."
+    "caption<=400 chars without hashtags, 8-12 hashtags without '#'. No disclaimer (added later)."
 )
 
 SCHEMA = {
@@ -107,13 +107,14 @@ def generate_copy_llm(payload: dict, headlines: dict) -> tuple[dict, dict]:
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
         messages=[{"role": "user", "content": user}],
     )
-    if resp.stop_reason != "end_turn":
-        raise RuntimeError(f"LLM stopped with {resp.stop_reason}")
-    text = next(b.text for b in resp.content if b.type == "text")
     usage = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
+    print(f"[llm] {config.LLM_MODEL} in={usage['input_tokens']} out={usage['output_tokens']} stop={resp.stop_reason}")
     if guard:
         guard._calls_this_run += 1
         guard._log(config.LLM_MODEL, "stock_lens_copy", usage["input_tokens"], usage["output_tokens"])
+    if resp.stop_reason != "end_turn":
+        raise RuntimeError(f"LLM stopped with {resp.stop_reason}")
+    text = next(b.text for b in resp.content if b.type == "text")
     return _clean(json.loads(text)), usage
 
 
