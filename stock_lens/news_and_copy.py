@@ -44,6 +44,7 @@ SYSTEM = (
     "Voice: punchy, smart, plain English, light Gen-Z slang, no cringe, max 1 emoji per field. "
     "Use ONLY the numbers given; never invent figures, targets or buy/sell calls. "
     "Tie the hook to the most relevant headline. Slides form one arc: hook -> numbers -> big picture. "
+    "Tailwinds = industry or macro trends (use the news), never restated metrics. Risk = one concrete business/industry risk. "
     "Hard length limits: hook<=110 chars, each bullet<=70, bridges<=60, tailwinds/risk<=90, tldr<=120, "
     "caption<=300 chars without hashtags, 8-10 hashtags without '#'. No disclaimer (added later)."
 )
