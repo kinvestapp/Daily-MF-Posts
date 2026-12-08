@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-08",
+  "symbol": "LTTS",
+  "name": "L&T Technology Services Limited",
+  "valuation": {
+    "fair_value": 3771.11,
+    "models": {
+      "Graham": 1383.65,
+      "P/E multiple": 3569.72,
+      "DCF": 3972.49
+    },
+    "used": [
+      "DCF",
+      "P/E multiple"
+    ],
+    "dropped": [
+      "Graham"
+    ],
+    "growth_assumption": 0.18,
+    "sector_pe": 28,
+    "key": "over",
+    "label": "Overvalued",
+    "gap_pct": -15.9,
+    "ratio": 1.189173668236422
+  },
+  "images": [
+    "public/stock_lens/2026-12-08/slide_1.jpg",
+    "public/stock_lens/2026-12-08/slide_2.jpg",
+    "public/stock_lens/2026-12-08/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "LTTS: great business, rich price. Profitability and balance sheet look solid, but revenue growth of 2% is doing a lot of heavy lifting at a P/E of 35.2 vs industry 28. Swipe to see where the sector tailwinds could change the story and what could go wrong.\n\n📊 CMP ₹4,484.5 | Fair value (model) ₹3,771.11 | Overvalued\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #IndianStocks #LTTS #StockMarketIndia #InvestingForBeginners #DigitalEngineering #FinTokIndia #ValueInvesting #GenZInvestors #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "LTTS unveils multi-organ digital twin platform powered by NVIDIA",
+      "L&T Technology Services Limited Stock Price Today | LTTS/INR Live Chart & News"
+    ],
+    "sector": [
+      "Digital India BHASHINI Division Gains Global Recognition, Featured in UNDP’s Atlas of Innovation in ",
+      "Happiest Minds Technologies Limited (HAPPSTMNDS.NS) stock price, news, quote and history"
+    ],
+    "macro": [
+      "Why Indian Stocks May Help Diversify Global Portfolios in 2027"
+    ]
+  },
+  "published": {}
+}
