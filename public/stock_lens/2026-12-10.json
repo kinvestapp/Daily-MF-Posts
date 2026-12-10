@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "symbol": "GRASIM",
+  "name": "Grasim Industries Limited",
+  "valuation": {
+    "fair_value": 1620.41,
+    "models": {
+      "Graham": 1618.09,
+      "P/E multiple": 1622.72,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 22,
+    "key": "over",
+    "label": "Overvalued",
+    "gap_pct": -49.2,
+    "ratio": 1.969198824630251
+  },
+  "images": [
+    "public/stock_lens/2026-12-10/slide_1.jpg",
+    "public/stock_lens/2026-12-10/slide_2.jpg",
+    "public/stock_lens/2026-12-10/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Grasim: 25.6% revenue growth and a 16.2% 1-year return, but a P/E of 43.3 vs an industry 22 and ROE of just 6.4%. Growth is real; the price is the question. Swipe for the full breakdown.\n\n📊 CMP ₹3,190.9 | Fair value (model) ₹1,620.41 | Overvalued\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#IndianStocks #StockMarketIndia #InvestingForBeginners #Grasim #FinTechIndia #ValueInvesting #NSE #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Grasim Industries Forms Aditya Birla Insulators As Wholly Owned Subsidiary",
+      "Briefs: Dhampur Bio Organics, VA Tech Wabag, Camlin Fine Sciences, Diamines and Chemicals, Grasim an"
+    ],
+    "sector": [
+      "National Council for Cement and Building Materials Concludes Six-Month Online Certification Programm",
+      "BUILDING INDIA: From Commodity to Capability"
+    ],
+    "macro": [
+      "Foreign investors return to India but its economy faces fresh challenges"
+    ]
+  },
+  "published": {}
+}
