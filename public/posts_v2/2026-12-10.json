@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-10",
+  "hook": "curiosity",
+  "topic": "First salary: a calm 3-step money routine (emergency fund, SIP, insurance review)",
+  "segment": "chennai_tn",
+  "queue_id": "028-curiosity-first-salary-a-calm-3-step-money-routine",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "translation_en": "Headline: Salary has come. What will you do in the first week? Subhead: Three simple money moves you can make in your first month. Caption line 1: Salary day is not only a shopping day, it is a planning day too.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Salary vandhachu. First week-la neenga enna pannuveenga?",
+      "subhead": "First month-la neenga panna koodiya moonu simple money moves.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three Steps. First Month.",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Emergency cushion first",
+          "text": "Keep three to six months of expenses in savings or an FD you can reach."
+        },
+        {
+          "title": "Start a small SIP",
+          "text": "Even ₹500 on a fixed date each month builds the habit first."
+        },
+        {
+          "title": "Check your insurance",
+          "text": "Know your life and health cover, from your employer or at home."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your first-salary friend.",
+      "cta": "Save and share with someone starting out.",
+      "footnote": "K-Invest.app. AMFI registered MFD. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Salary day shopping day mattum illa, plan day-um dhaan.\n\nFirst salary huge-a thonum, apuram normal, apuram small. Three small steps can help.\n\nWhat was the first money move your Amma or Appa made?\n\n#Salary #FirstSalary #Chennai #SIP #MoneyHabits #NammaChennai",
+  "caption_full": "Salary day shopping day mattum illa, plan day-um dhaan.\n\nFirst salary huge-a thonum, apuram normal, apuram small. Three small steps can help.\n\nWhat was the first money move your Amma or Appa made?\n\n#Salary #FirstSalary #Chennai #SIP #MoneyHabits #NammaChennai\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-10/2026-12-10-1.jpg",
+    "public/posts_v2/2026-12-10/2026-12-10-2.jpg",
+    "public/posts_v2/2026-12-10/2026-12-10-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-10/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "published": {}
+}
