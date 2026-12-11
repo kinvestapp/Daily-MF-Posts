@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-11",
+  "symbol": "BDL",
+  "name": "Bharat Dynamics Limited",
+  "valuation": {
+    "fair_value": 333.22,
+    "models": {
+      "Graham": 192.54,
+      "P/E multiple": 506.54,
+      "DCF": 300.57
+    },
+    "used": [
+      "DCF",
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.151,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Overvalued",
+    "gap_pct": -70.5,
+    "ratio": 3.3875734554640506
+  },
+  "images": [
+    "public/stock_lens/2026-12-11/slide_1.jpg",
+    "public/stock_lens/2026-12-11/slide_2.jpg",
+    "public/stock_lens/2026-12-11/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "BDL: 45% revenue growth, zero debt, and a defence sector riding national self-reliance push. But the stock is down 20% in a year and trades at 84.7x earnings vs 38x for the industry. Strong business, rich price. Swipe for the numbers and the big picture.\n\n📊 CMP ₹1,128.8 | Fair value (model) ₹333.22 | Overvalued\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #StockMarketIndia #DefenceStocks #BharatDynamics #InvestingForGenZ #IndianStocks #ValueInvesting #FinTechIndia",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Bharat Dynamics Share Price - Live NSE: BDL Stock Price & Chart",
+      "Seven Stocks To Buy Today, December 10: Bharat Dynamics, Dr Reddy's, Punjab National Bank, Birlasoft"
+    ],
+    "sector": [
+      "India's Defence Strength Powering National Security through Self-Reliance",
+      "India: How the Indian state of Tamil Nadu is taking inspiration from Bavaria as a defense industry h"
+    ],
+    "macro": [
+      "Foreign investors return to India but its economy faces fresh challenges"
+    ]
+  },
+  "published": {}
+}
