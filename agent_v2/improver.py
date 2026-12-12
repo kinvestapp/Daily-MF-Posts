@@ -5,8 +5,8 @@ import datetime
 import json
 import re
 
-from . import experiments, llm, themes
-from .strategist import load_scores, table
+from . import experiments, learner, llm, themes
+from .flags import flag
 
 MAX_THEMES = 8
 
@@ -26,8 +26,8 @@ def propose():
         return "theme cap reached, no proposal"
     listing = {n: {"status": t["status"], "colors": t["colors"], "why": t.get("why", "")} for n, t in existing.items()}
     user = (f"Existing themes and status:\n{json.dumps(listing, indent=1)}\n\n"
-            f"Theme results so far (score per 1k reach): {json.dumps(experiments.theme_table())}\n"
-            f"Hook results so far: {json.dumps(table(load_scores(), 'hook'))}")
+            f"Theme results so far (Bayesian reach estimate per post): {json.dumps(experiments.theme_table())}\n"
+            f"Hook reach so far: {json.dumps({h: s['estimate'] for h, s in learner.compare(learner.load_posts(), 'hook').get('arms', {}).items()})}")
     text = llm.call(llm.REVIEW_MODELS, PROMPT, [{"role": "user", "content": user}], max_tokens=4000, purpose="improver-theme")
     s, e = text.find("{"), text.rfind("}")
     cand = json.loads(text[s:e + 1])
@@ -44,7 +44,9 @@ def propose():
 
 def main():
     notes = experiments.judge()
-    if not any(t.get("status") == "challenger" for t in themes.load_all().values()):
+    if not flag("theme_test", False):
+        notes.append("theme proposals paused (flag theme_test=false): one main variable at a time")
+    elif not any(t.get("status") == "challenger" for t in themes.load_all().values()):
         try:
             notes.append(propose())
         except (llm.BudgetExceeded, llm.Truncated, ValueError, KeyError, json.JSONDecodeError) as e:

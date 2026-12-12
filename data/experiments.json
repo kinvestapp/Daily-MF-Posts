@@ -1,16 +1,173 @@
 {
-  "themes": {
-    "midnight_gold": {
-      "n": 7,
-      "mean": 130.95
-    },
-    "warm_saffron": {
-      "n": 2,
-      "mean": 0.0
-    }
+  "_doc": "Experiment registry (agent_v2/experiments.py). Decision rule in docs/v3-plan.md: winner needs P(beats control) >= 90% and >= 300 reach and >= 5 posts per arm; stop as inconclusive after max_days or max_posts_per_arm and keep the control.",
+  "defaults": {
+    "reel_opening": "slide_zoom",
+    "lang_tanglish_share": 0.34
   },
-  "champion": "midnight_gold",
-  "decisions": [
-    "warm_saffron: still testing (2 vs 7 scored posts, need 4 each)"
-  ]
+  "experiments": [
+    {
+      "id": "E1",
+      "variable": "reel_opening",
+      "status": "running",
+      "start": "2026-12-13",
+      "started_on": "2026-12-13",
+      "hypothesis": "A full-bleed 9:16 opening with motion from frame 0 and a bold on-screen question or number holds viewers past the first second, raising average watch time (and so distribution) versus the slow zoom on the static carousel slide.",
+      "arms": [
+        "slide_zoom",
+        "kinetic_hook"
+      ],
+      "control": "slide_zoom",
+      "metric": "watch_time",
+      "guard_metric": "reach",
+      "scope": {
+        "format": "reel"
+      },
+      "assignment": "render time, balanced within each language (2x2 with E2)",
+      "stopping_rule": "winner/loser per the decision rule on watch time, guard: kinetic_hook must not be a reach loser; inconclusive after 28 days or 14 Reels per arm",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "status_note": "kinetic_hook renderer ships in the Phase 2 PR; until then every Reel is slide_zoom",
+      "latest": {
+        "on": "2026-12-12",
+        "arms": {},
+        "guard": {}
+      }
+    },
+    {
+      "id": "E2",
+      "variable": "lang",
+      "status": "running",
+      "start": "2026-12-13",
+      "started_on": "2026-12-13",
+      "hypothesis": "Tanglish hooks reach more Chennai accounts than English (early signal: Tanglish Reels 23/15/10/9 vs mostly under 10 for English, n=4 vs 10).",
+      "arms": [
+        "en",
+        "tanglish"
+      ],
+      "control": "en",
+      "metric": "reach",
+      "guard_metric": "saves",
+      "scope": {
+        "format": "reel",
+        "segment": "chennai_tn"
+      },
+      "assignment": "planner alternates en/tanglish in pairs for Chennai posts",
+      "stopping_rule": "winner/loser per the decision rule on Reel reach (switch to non-follower reach once logged); inconclusive after 28 days or 14 Reels per arm",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "latest": {
+        "on": "2026-12-12",
+        "arms": {},
+        "guard": {}
+      }
+    },
+    {
+      "id": "E3",
+      "variable": "share_to_feed",
+      "status": "backlog",
+      "arms": [
+        "false",
+        "true"
+      ],
+      "control": "false",
+      "metric": "reach",
+      "hypothesis": "Reels currently skip the main grid (REEL_SHARE_TO_FEED=false); sharing them to the feed adds follower reach that seeds the Reels algorithm."
+    },
+    {
+      "id": "E4",
+      "variable": "hashtag_set",
+      "status": "backlog",
+      "arms": [
+        "local_mix",
+        "chennai_heavy",
+        "finance_education"
+      ],
+      "control": "local_mix",
+      "metric": "reach_non_followers",
+      "hypothesis": "Chennai-specific tags (#ChennaiMoms #OMR #Velachery) find more local non-followers than generic finance tags."
+    },
+    {
+      "id": "E5",
+      "variable": "location_tag",
+      "status": "backlog",
+      "arms": [
+        "none",
+        "chennai"
+      ],
+      "control": "none",
+      "metric": "reach_non_followers",
+      "hypothesis": "A Chennai location tag surfaces Reels to nearby accounts. Needs a location id via the Pages search API; check permission first."
+    },
+    {
+      "id": "E6",
+      "variable": "cover_frame",
+      "status": "backlog",
+      "arms": [
+        "slide_1",
+        "bold_question"
+      ],
+      "control": "slide_1",
+      "metric": "reach",
+      "hypothesis": "A cover with one big question earns more taps from the Reels grid and profile."
+    },
+    {
+      "id": "E7",
+      "variable": "caption_length",
+      "status": "backlog",
+      "arms": [
+        "short",
+        "long"
+      ],
+      "control": "short",
+      "metric": "saves",
+      "hypothesis": "A longer, useful caption earns saves; a short one keeps attention on the video."
+    },
+    {
+      "id": "E8",
+      "variable": "slot",
+      "status": "backlog",
+      "arms": [
+        "08h",
+        "19h"
+      ],
+      "control": "08h",
+      "metric": "reach",
+      "hypothesis": "Evening (after work, 19:00 IST) beats morning commute for Chennai salaried viewers. Run only after the clock has made publish times reliable."
+    }
+  ],
+  "theme_test": {
+    "champion": "midnight_gold",
+    "arms": {
+      "midnight_gold": {
+        "posts": 24,
+        "total_reach": 128,
+        "observed_mean": 5.33,
+        "estimate": 3.91,
+        "ci90": [
+          2.89,
+          5.21
+        ],
+        "unit": "accounts per post (typical)",
+        "p_best": 0.766,
+        "verdict": "baseline"
+      },
+      "warm_saffron": {
+        "posts": 4,
+        "total_reach": 14,
+        "observed_mean": 3.5,
+        "estimate": 2.64,
+        "ci90": [
+          0.78,
+          6.4
+        ],
+        "unit": "accounts per post (typical)",
+        "p_best": 0.234,
+        "p_beats_baseline": 0.234,
+        "verdict": "not enough evidence"
+      }
+    },
+    "decisions": [
+      "theme warm_saffron: not enough evidence (test paused while reach experiments run)"
+    ]
+  }
 }

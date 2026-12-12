@@ -22,7 +22,7 @@ from .strategist import history, plan
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "content_queue"
-REPORT = ROOT / "data" / "weekly_report.md"
+REPORT = ROOT / "data" / "planner_report.md"   # the owner-facing weekly report is agent_v2/report.py
 REFILL_BELOW = int(os.environ.get("REFILL_BELOW", "7"))
 
 MIN_SCORE = 7          # judge score (1-10) a hook must reach before it is queued
@@ -323,16 +323,17 @@ def main():
         n += 1
     stamp = datetime.date.today().isoformat()
     lines = [f"# Weekly planner report ({stamp})", "", f"Queued {len(saved)} of {args.count} posts ({review_note}). Month-to-date API spend (estimate): ${llm.month_spend():.2f}", "",
-             "## Hook performance (score per 1,000 reached)", ""]
+             "## Hook reach (Bayesian estimate per post, with 90% credible interval)", ""]
     cap = float(os.environ.get("MONTHLY_BUDGET_USD", "6"))
     if llm.month_spend() >= 0.8 * cap:
         lines = lines[:1] + ["", f"**NEEDS OWNER APPROVAL: API spend is at {llm.month_spend()/cap:.0%} of the ${cap:.2f} monthly cap. Writing stops at the cap; raise MONTHLY_BUDGET_USD to continue.**"] + lines[1:]
-    lines += [f"- {h}: mean {v['mean']} over {v['n']} post(s)" for h, v in sorted(htable.items(), key=lambda kv: -kv[1]['mean'])] or ["- no results collected yet (rotating hooks evenly)"]
-    from .strategist import load_scores, table
-    for key, label in (("lang", "Language test (English vs Tanglish)"), ("series", "Series"), ("theme", "Theme test")):
-        t = table(load_scores(), key)
-        lines += ["", f"## {label}", ""] + ([f"- {k}: mean {v['mean']} over {v['n']} post(s)" for k, v in sorted(t.items(), key=lambda kv: -kv[1]['mean'])] or ["- no results yet"])
-    lines += ["", "## This batch (hook score / series / language)", ""]
+    from . import learner
+    lines += learner.fmt_comparison(htable)
+    for label, c in learner.summary_tables().items():
+        if label.startswith("hook"):
+            continue
+        lines += ["", f"## {label}", ""] + learner.fmt_comparison(c)
+    lines += ["", "## This batch (hook score / series / language / plan mode)", ""]
     lines += [f"- {name}: {accepted[i]['hook_score']}/10, {accepted[i]['series']}, {accepted[i]['lang']}. Headline: {accepted[i]['slides'][0]['headline']}"
               for name, i in zip(saved, sorted(accepted))]
     REPORT.parent.mkdir(parents=True, exist_ok=True)

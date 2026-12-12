@@ -1,26 +1,175 @@
-"""A/B testing of visual themes. Assignment is deterministic by date; judging is free (no API calls).
+"""Experiment registry, assignment and judging (free: no API calls).
 
-Rules (the agent cannot change these; only the data they act on):
-- one challenger at a time gets CHALLENGER_SHARE of posts; the champion gets the rest
-- judged on score_per_1k_reach once both sides have MIN_N scored posts
-- challenger >= PROMOTE_RATIO x champion  -> becomes champion (old champion retired)
-- challenger <= RETIRE_RATIO x champion   -> retired
+data/experiments.json:
+  {"experiments": [ {id, variable, hypothesis, start, arms, control, metric, guard_metric, scope, assignment,
+                     stopping_rule, max_days, max_posts_per_arm, status, result, decided_on} ... ],
+   "defaults": {variable: arm}          # what is used when no experiment runs on that variable
+   "theme_test": {...}}                 # visual theme champion/challenger (paused while reach tests run)
+
+status: queued -> running -> finished (winner / loser / inconclusive). judge() applies the learner's decision rule
+(agent_v2/learner.py): a challenger that loses, or does not clearly win before its budget runs out, leaves the
+control as default. That is the automatic rollback for every self-change tested this way.
 """
+import datetime
 import hashlib
 import json
 from pathlib import Path
 
-from . import themes
-from .strategist import load_scores
+from . import learner, themes
+from .flags import flag
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "experiments.json"
-CHALLENGER_SHARE = 4      # one post in four
-MIN_N = 4
-PROMOTE_RATIO = 1.15
-RETIRE_RATIO = 0.85
+CHALLENGER_SHARE = 4      # theme test: one post in four (only while flag theme_test is on)
+
+BASE_DEFAULTS = {"reel_opening": "slide_zoom", "lang_tanglish_share": 0.34}
 
 
+def load(path=None):
+    path = Path(path) if path else STATE
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    d.setdefault("experiments", [])
+    d.setdefault("defaults", dict(BASE_DEFAULTS))
+    return d
+
+
+def save(d, path=None):
+    path = Path(path) if path else STATE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def running(d, variable=None):
+    return [e for e in d["experiments"] if e.get("status") == "running" and (variable is None or e["variable"] == variable)]
+
+
+def start_queued(d, today):
+    """Start queued experiments whose start date has come, if their variable is free."""
+    for e in d["experiments"]:
+        if e.get("status") == "queued" and e.get("start", "9999") <= today and not running(d, e["variable"]):
+            e["status"] = "running"
+            e["started_on"] = today
+    return d
+
+
+def default(d, variable):
+    return d.get("defaults", {}).get(variable, BASE_DEFAULTS.get(variable))
+
+
+# ---------------------------------------------------------------- assignment
+def counts(rows, variable, within=None):
+    """Posts per arm so far (optionally only rows whose `within` (key, value) matches)."""
+    c = {}
+    for r in rows:
+        if within and learner.arm_of(r, within[0]) != within[1]:
+            continue
+        a = learner.arm_of(r, variable)
+        if a is not None:
+            c[a] = c.get(a, 0) + 1
+    return c
+
+
+def assign_render(d, post, rows, published_meta=()):
+    """Render-time variants for today's post (e.g. reel_opening). Balanced within the post's language so that the
+    language test (E2) and the opening test (E1) form a balanced 2x2. Returns {variable: arm}."""
+    out = {}
+    for e in running(d, "reel_opening"):
+        since = e.get("started_on") or e.get("start")
+        seen = [m for m in published_meta if m.get("date", "") >= since]
+        c = {a: 0 for a in e["arms"]}
+        for m in seen:
+            a = (m.get("variants") or {}).get("reel_opening")
+            if a in c and m.get("lang", "en") == post.get("lang", "en"):
+                c[a] += 1
+        out["reel_opening"] = min(e["arms"], key=lambda a: (c[a], e["arms"].index(a)))
+        out["experiment"] = out.get("experiment", []) + [e["id"]]
+    if "reel_opening" not in out:
+        out["reel_opening"] = default(d, "reel_opening")
+    return out
+
+
+def lang_plan(d, n_chennai, rng_phase=0):
+    """Languages for the next n Chennai posts. While the language experiment runs: alternate en/tanglish in pairs
+    (balanced, and balanced against the day-parity of other tests). Otherwise use the default Tanglish share."""
+    exp = running(d, "lang")
+    if exp:
+        arms = exp[0]["arms"]
+        return [arms[((i + rng_phase) // 2) % 2] for i in range(n_chennai)]
+    share = float(default(d, "lang_tanglish_share") or 0)
+    k = round(share * n_chennai)
+    return ["tanglish" if (i * k) // max(1, n_chennai) != ((i + 1) * k) // max(1, n_chennai) else "en"
+            for i in range(n_chennai)]
+
+
+# ---------------------------------------------------------------- judging
+def experiment_rows(e, rows):
+    since = e.get("started_on") or e.get("start")
+    scope = e.get("scope", {})
+    out = []
+    for r in rows:
+        if r.get("date", "") < since:
+            continue
+        if scope.get("format") and r.get("format") != scope["format"]:
+            continue
+        if scope.get("segment") and r.get("segment") != scope["segment"]:
+            continue
+        out.append(r)
+    return out
+
+
+def judge_one(e, rows, today):
+    rs = experiment_rows(e, rows)
+    c = learner.compare(rs, e["variable"], e["metric"], baseline=e["control"])
+    e["latest"] = {"on": today, "arms": c["arms"]}
+    challengers = [a for a in e["arms"] if a != e["control"]]
+    verdicts = {a: c["arms"].get(a, {}).get("verdict", "not enough evidence") for a in challengers}
+    guard_ok = True
+    if e.get("guard_metric"):
+        g = learner.compare(rs, e["variable"], e["guard_metric"], baseline=e["control"])
+        e["latest"]["guard"] = g["arms"]
+        guard_ok = all(g["arms"].get(a, {}).get("verdict") != "loser" for a in challengers)
+    days = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(e.get("started_on") or e["start"])).days
+    most = max([s["posts"] for s in c["arms"].values()] or [0])
+    winner = next((a for a, v in verdicts.items() if v == "winner"), None)
+    if winner and guard_ok:
+        return "finished", f"{winner} beats {e['control']} (P={c['arms'][winner]['p_beats_baseline']:.0%})", winner
+    if verdicts and all(v == "loser" for v in verdicts.values()):
+        best = c["arms"].get(challengers[0], {})
+        return "finished", f"{e['control']} kept: challenger lost (P={best.get('p_beats_baseline', 0):.0%})", e["control"]
+    if days >= e.get("max_days", 28) or most >= e.get("max_posts_per_arm", 14):
+        return "finished", f"inconclusive after {days} days; {e['control']} kept", e["control"]
+    return "running", None, None
+
+
+def judge(path=None, rows=None, today=None):
+    """Judge every running experiment, start queued ones. Returns human-readable decisions."""
+    today = today or datetime.date.today().isoformat()
+    d = load(path)
+    rows = rows if rows is not None else learner.load_posts()
+    decisions = []
+    for e in running(d):
+        status, result, keep = judge_one(e, rows, today)
+        if status == "finished":
+            e.update(status="finished", result=result, decided_on=today, kept=keep)
+            if e["variable"] == "lang":
+                d["defaults"]["lang_tanglish_share"] = 0.67 if keep == "tanglish" else 0.34
+            else:
+                d["defaults"][e["variable"]] = keep
+            decisions.append(f"{e['id']} FINISHED: {result}")
+        else:
+            arms = ", ".join(f"{a}: {s['estimate']} ({s['verdict']})" for a, s in e["latest"]["arms"].items())
+            decisions.append(f"{e['id']} running ({e['variable']} on {e['metric']}): {arms or 'no data yet'}")
+    start_queued(d, today)
+    d["theme_test"] = judge_themes()
+    decisions += d["theme_test"].get("decisions", [])
+    save(d, path)
+    return decisions
+
+
+# ---------------------------------------------------------------- visual theme test
 def _by_status(status):
     return [t for t in themes.load_all().values() if t.get("status") == status]
 
@@ -31,19 +180,11 @@ def champion():
 
 
 def choose_theme(date_str):
+    """Champion theme, except one post in CHALLENGER_SHARE while the theme test flag is on."""
     ch = _by_status("challenger")
-    if ch and int(hashlib.sha256(date_str.encode()).hexdigest(), 16) % CHALLENGER_SHARE == 0:
+    if ch and flag("theme_test", False) and int(hashlib.sha256(date_str.encode()).hexdigest(), 16) % CHALLENGER_SHARE == 0:
         return ch[0]["name"]
     return champion()
-
-
-def theme_table():
-    rows = load_scores()
-    agg = {}
-    for r in rows.values():
-        t = r.get("theme") or "midnight_gold"
-        agg.setdefault(t, []).append(r["score_per_1k_reach"])
-    return {k: {"n": len(v), "mean": round(sum(v) / len(v), 2)} for k, v in agg.items()}
 
 
 def _set_status(name, status):
@@ -53,25 +194,25 @@ def _set_status(name, status):
     f.write_text(json.dumps(t, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def judge():
-    """Apply the promote/retire rules. Returns a list of human-readable decisions."""
-    tbl = theme_table()
+def judge_themes(rows=None):
+    rows = rows if rows is not None else learner.load_posts()
     champ = champion()
+    c = learner.compare(rows, "theme", "reach", baseline=champ)
     decisions = []
     for t in _by_status("challenger"):
-        a, b = tbl.get(t["name"]), tbl.get(champ)
-        if not a or not b or a["n"] < MIN_N or b["n"] < MIN_N or b["mean"] <= 0:
-            decisions.append(f"{t['name']}: still testing ({(a or {}).get('n', 0)} vs {(b or {}).get('n', 0)} scored posts, need {MIN_N} each)")
-            continue
-        ratio = a["mean"] / b["mean"]
-        if ratio >= PROMOTE_RATIO:
+        v = c["arms"].get(t["name"], {}).get("verdict", "not enough evidence")
+        if v == "winner":
             _set_status(champ, "retired"); _set_status(t["name"], "champion")
-            decisions.append(f"{t['name']} PROMOTED to champion ({ratio:.2f}x vs {champ})")
-        elif ratio <= RETIRE_RATIO:
+            decisions.append(f"theme {t['name']} PROMOTED over {champ}")
+        elif v == "loser":
             _set_status(t["name"], "retired")
-            decisions.append(f"{t['name']} RETIRED ({ratio:.2f}x vs {champ})")
+            decisions.append(f"theme {t['name']} RETIRED")
         else:
-            decisions.append(f"{t['name']}: inconclusive ({ratio:.2f}x), keep testing")
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps({"themes": tbl, "champion": champion(), "decisions": decisions}, indent=2) + "\n", encoding="utf-8")
-    return decisions
+            paused = "" if flag("theme_test", False) else " (test paused while reach experiments run)"
+            decisions.append(f"theme {t['name']}: {v}{paused}")
+    return {"champion": champion(), "arms": c["arms"], "decisions": decisions}
+
+
+def theme_table():   # kept for the improver prompt
+    c = learner.compare(learner.load_posts(), "theme", "reach", baseline=champion())
+    return {k: {"n": v["posts"], "reach_estimate": v["estimate"], "verdict": v["verdict"]} for k, v in c["arms"].items()}
