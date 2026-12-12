@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-12",
+  "symbol": "YESBANK",
+  "name": "Yes Bank Limited",
+  "valuation": {
+    "fair_value": 23.59,
+    "models": {
+      "Graham": 22.88,
+      "P/E multiple": 24.3,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 18,
+    "key": "under",
+    "label": "Undervalued",
+    "gap_pct": 30.6,
+    "ratio": 0.7656043102245933
+  },
+  "images": [
+    "public/stock_lens/2026-12-12/slide_1.jpg",
+    "public/stock_lens/2026-12-12/slide_2.jpg",
+    "public/stock_lens/2026-12-12/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Yes Bank: cheap P/E, strong revenue growth, but ROE at 8.2% is the number to watch. Swipe through the numbers and the bigger picture behind the move.\n\n📊 CMP ₹18.06 | Fair value (model) ₹23.59 | Undervalued\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #YesBank #IndianStocks #StockMarketIndia #InvestingForBeginners #BankingStocks #ValueInvesting #FinTechIndia #Nifty",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Ola Electric, YES Bank Shares Rally Nearly 4%",
+      "Yes Bank to join Citi's India Financials Investor Tour on Dec 16"
+    ],
+    "sector": [
+      "The South Indian Bank Limited (SOUTHBANK.NS) stock price, news, quote and history",
+      "IFSCA’s Informal Guidance Regarding Services Provided By A Dealer/Distributor Based Outside GIFT-IFS"
+    ],
+    "macro": [
+      "Foreign investors return to India but its economy faces fresh challenges"
+    ]
+  },
+  "published": {}
+}
