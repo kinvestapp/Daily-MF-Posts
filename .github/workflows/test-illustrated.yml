@@ -19,7 +19,4 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Commit test image
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Test illustrated post"
-          file_pattern: "public/posts_test/*"
+        run: bash tools/commit_push.sh "Test illustrated post" 'public/posts_test/*'

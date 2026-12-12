@@ -36,7 +36,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Remember answered comments
         if: always()
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Comment replies (agent v2)"
-          file_pattern: "data/replied_comments.json data/api_usage.jsonl data/api_errors.jsonl"
+        run: bash tools/commit_push.sh "Comment replies (agent v2)" 'data/replied_comments.json' 'data/api_usage.jsonl' 'data/api_errors.jsonl'

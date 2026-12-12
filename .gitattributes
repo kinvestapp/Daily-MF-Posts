@@ -1,0 +1,4 @@
+# Append-only logs written by several workflows: keep both sides' lines when rebasing.
+data/*.jsonl merge=union
+data/agent_journal.md merge=union
+data/improver_log.md merge=union
