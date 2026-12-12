@@ -33,4 +33,4 @@ jobs:
       - name: Commit
         if: always()
         run: |
-          bash tools/commit_push.sh "Weekly report (agent v3)" 'data/weekly_report.md' 'data/agent_journal.md' 'data/experiments.json' 'themes/*.json' 'data/api_errors.jsonl'
+          bash tools/commit_push.sh "Weekly report (agent v3)" 'data/weekly_report.md' 'data/agent_journal.md' 'data/experiments.json' 'themes/*.json' 'data/api_errors.jsonl' 'data/changes.json' 'config/flags.json'

@@ -12,7 +12,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from . import experiments, learner
+from . import experiments, learner, self_changes
 from .flags import IST
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +111,24 @@ def changes_this_week(since):
     return [f"- {s}" for s in subjects[:15]] or ["- no code or strategy changes this week"]
 
 
+def self_change_lines(this):
+    d = self_changes.load()
+    out = []
+    for c in d["changes"]:
+        if c.get("status") == "evaluating":
+            ev = c.get("evaluation", {})
+            out.append(f"- {c['id']} {c['title']}: being evaluated" + (f" by {ev['experiment']}" if ev.get("experiment") else "")
+                       + f" (flag `{c['flag']}`)")
+        elif c.get("decided_on", "") >= this[0].isoformat():
+            out.append(f"- {c['id']} {c['title']}: **{c['status']}** on {c['decided_on']}. {c.get('result', '')}")
+    try:
+        first = next(l for l in self_changes.BRIEF.read_text(encoding="utf-8").splitlines() if l.startswith("**"))
+        out.append(f"- Next code change: {first.strip('*')}")
+    except (OSError, StopIteration):
+        pass
+    return out or ["- none"]
+
+
 def approvals():
     try:
         items = json.loads(APPROVALS.read_text(encoding="utf-8"))
@@ -141,6 +159,7 @@ def build(today=None):
     if not finished and not experiments.running(d):
         lines.append("- none running")
     lines += ["", "## What I changed this week, and why", ""] + changes_this_week((today - datetime.timedelta(days=7)).isoformat())
+    lines += ["", "## Self-changes (code behind flags)", ""] + self_change_lines(this)
     lines += ["", "## What I will test next", ""]
     nxt = [e for e in d["experiments"] if e.get("status") in ("queued", "backlog")][:3]
     lines += [f"- {e['id']} {e['variable']}: {e['hypothesis']}" for e in nxt] or ["- (backlog empty)"]
@@ -185,6 +204,8 @@ def open_issue(title, body):
 
 def main():
     decisions = experiments.judge()
+    decisions += self_changes.sync()
+    self_changes.journal([x for x in decisions if x.startswith("C")])
     print("\n".join(f"[report] {x}" for x in decisions))
     text, this, finished = build()
     REPORT.write_text(text, encoding="utf-8")

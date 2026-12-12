@@ -211,12 +211,15 @@ def due_snapshots(now=None, posts_dir=None, metrics_path=None):
 
 def snapshot_row(meta, window, media_id, kind, platform, ts, age_h, metrics, now):
     pub = meta.get("published", {})
+    sched, late = pub.get("scheduled_for"), pub.get("lateness_min")
+    if kind == "reel" and pub.get("reel_scheduled_for"):   # the Reel can go out in its own (evening) slot
+        sched, late = pub["reel_scheduled_for"], pub.get("reel_lateness_min")
     return {
         "date": meta["date"], "media_id": media_id, "window": window, "platform": platform, "format": kind,
         "hook": meta.get("hook"), "topic": meta.get("topic"), "segment": meta.get("segment"),
         "theme": meta.get("theme", "midnight_gold"), "lang": meta.get("lang", "en"), "series": meta.get("series"),
         "hook_score": meta.get("hook_score"), "variants": meta.get("variants") or {},
-        "published_at": ts, "scheduled_for": pub.get("scheduled_for"), "lateness_min": pub.get("lateness_min"),
+        "published_at": ts, "scheduled_for": sched, "lateness_min": late,
         "collected_at": now.isoformat().replace("+00:00", "Z"), "age_hours": round(age_h, 1),
         "backfill": age_h > WINDOWS[window] + BACKFILL_SLACK_H,
         "metrics": metrics, **(score(metrics) if platform == "instagram" else {}),

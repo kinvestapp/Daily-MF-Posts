@@ -1,0 +1,46 @@
+name: reel-evening
+
+# Self-change C2 (flag reel_evening_slot, experiment E9): on evening-slot days the morning run uploads the Reel and
+# keeps the finished container; this run publishes it at 19:30 IST. No rendering and no model calls. On morning-slot
+# days it exits at once. The clock (config/clock.json) dispatches it with scheduled_for.
+on:
+  workflow_dispatch:
+    inputs:
+      scheduled_for:
+        description: "Set by the clock: ISO time the Reel should go live (the run waits for it)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write   # agent-alert issues
+
+concurrency:
+  group: daily-post-v2      # never overlaps the morning post run
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Publish the evening Reel (if today's Reel has the evening slot)
+        run: python publish_v2.py --reel-only
+        env:
+          SCHEDULED_FOR: ${{ inputs.scheduled_for }}
+          MANUAL_RUN: ${{ inputs.scheduled_for == '' && '1' || '' }}
+          AGENT_PAUSED: ${{ vars.AGENT_PAUSED }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Save the Reel id back to the repo
+        if: always()
+        run: |
+          bash tools/commit_push.sh "Record evening Reel id (agent v3)" 'public/posts_v2/*.json' 'data/api_errors.jsonl'
+      - name: Fail the run if any step recorded a new error
+        if: always()
+        run: python -m agent_v2.alerts

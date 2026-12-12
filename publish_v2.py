@@ -1,4 +1,9 @@
-"""Publish the day's 3-slide carousel to Instagram (carousel) and Facebook (multi-photo post).
+"""Publish the day's 3-slide carousel to Instagram (carousel) and Facebook (multi-photo post), and the Reel.
+
+The Reel goes out with the carousel, or (self-change C2, flag reel_evening_slot, experiment E9) in its own evening
+slot: the morning run uploads it and keeps the finished container; `python publish_v2.py --reel-only`, fired by
+the clock at REEL_EVENING_IST, publishes that container. Containers stay valid for 24 hours, so the evening run
+needs no video file and no rendering.
 
 Writes the resulting media ids back into public/posts_v2/<date>.json so the Phase 2
 insights collector can attach performance data to the right post / hook / topic.
@@ -11,11 +16,12 @@ import time
 import requests
 
 from agent_v2.alerts import Alerts
-from agent_v2.flags import is_paused, now_ist, parse_ts, pause_reason, today_ist
+from agent_v2.flags import IST, flag, is_paused, now_ist, parse_ts, pause_reason, today_ist
 
 API = "https://graph.facebook.com/v21.0"
 MAX_EARLY_WAIT_MIN = 45     # wait for SCHEDULED_FOR if the run starts this early (the clock dispatches ~20 min ahead)
 PUBLISH_WINDOW_IST = (7, 22)  # a late fallback run never posts at night; it alerts instead
+REEL_EVENING_IST = "19:30"    # keep in step with the reel-evening event in config/clock.json
 
 
 def utcnow_iso():
@@ -70,8 +76,8 @@ def wait_ready(container_id, token, tries=20, delay=3):
     return False
 
 
-def publish_reel(ig_id, token, path, caption):
-    """Resumable upload: no public video URL needed. Reel stays out of the main feed grid by default."""
+def upload_reel(ig_id, token, path, caption):
+    """Resumable upload: no public video URL needed. Returns the id of a FINISHED (publishable) container."""
     share = os.environ.get("REEL_SHARE_TO_FEED", "false")
     c = requests.post(f"{API}/{ig_id}/media", data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption,
@@ -85,10 +91,86 @@ def publish_reel(ig_id, token, path, caption):
         raise RuntimeError(f"Reel upload failed: {up}")
     if not wait_ready(c["id"], token, tries=48, delay=5):
         raise RuntimeError("Reel never finished processing")
-    pub = requests.post(f"{API}/{ig_id}/media_publish", data={"creation_id": c["id"], "access_token": token}).json()
+    return c["id"]
+
+
+def publish_container(ig_id, token, container_id):
+    pub = requests.post(f"{API}/{ig_id}/media_publish", data={"creation_id": container_id, "access_token": token}).json()
     if "id" not in pub:
         raise RuntimeError(f"Reel publish failed: {pub}")
     return pub["id"]
+
+
+def publish_reel(ig_id, token, path, caption):
+    return publish_container(ig_id, token, upload_reel(ig_id, token, path, caption))
+
+
+def reel_slot_time(date_str, hhmm=REEL_EVENING_IST):
+    """ISO UTC time of the evening Reel slot on an IST date."""
+    h, m = (int(x) for x in hhmm.split(":"))
+    t = datetime.datetime.combine(datetime.date.fromisoformat(date_str), datetime.time(h, m), IST)
+    return t.astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def wants_evening_reel(meta):
+    return (meta.get("variants") or {}).get("reel_slot") == "evening" and flag("reel_evening_slot", False)
+
+
+def outside_window(al, scheduled_for, what="post"):
+    """True (and alerted) when a run without a fresh scheduled time starts outside the publish window."""
+    stale = (not scheduled_for or
+             (datetime.datetime.now(datetime.timezone.utc) - parse_ts(scheduled_for)).total_seconds() > 30 * 60)
+    if stale and not os.environ.get("MANUAL_RUN") and not in_publish_window():
+        al.error(f"late_fallback_run_{what}" if what != "post" else "late_fallback_run",
+                 f"a fallback run started at {now_ist():%H:%M} IST, outside the publish window; nothing published "
+                 f"({what}). The clock workflow missed the slot: check the clock runs.")
+        return True
+    return False
+
+
+def reel_only(date_str=None, scheduled_for=None):
+    """Evening slot: publish the Reel container the morning run uploaded. Does nothing on morning-Reel days."""
+    if is_paused():
+        print(f"[publish] PAUSED ({pause_reason()}): nothing published")
+        return
+    al = Alerts("publish")
+    date_str = date_str or os.environ.get("POST_DATE") or today_ist()
+    scheduled_for = scheduled_for if scheduled_for is not None else os.environ.get("SCHEDULED_FOR", "").strip()
+    meta_path = f"public/posts_v2/{date_str}.json"
+    if not os.path.exists(meta_path):
+        print(f"[publish] no post for {date_str}: nothing to do")
+        return
+    meta = json.load(open(meta_path, encoding="utf-8"))
+    pub = meta.setdefault("published", {})
+    if pub.get("instagram_reel_id"):
+        print("Reel already published:", pub["instagram_reel_id"])
+        return
+    cid = pub.get("reel_container_id")
+    if not cid:
+        if wants_evening_reel(meta):
+            al.error("evening_reel_missing", f"{date_str}: the Reel was assigned the evening slot but the morning run "
+                     "left no uploaded container (see the morning run's errors).", date=date_str)
+            al.finish()
+        else:
+            print(f"[publish] {date_str}: Reel slot is {(meta.get('variants') or {}).get('reel_slot', 'morning')}; nothing to do")
+        return
+    if outside_window(al, scheduled_for, "evening_reel"):
+        al.finish()
+        return
+    wait_for_schedule(scheduled_for or pub.get("reel_scheduled_for"))
+    token, ig_id = os.environ["META_ACCESS_TOKEN"], os.environ["META_IG_USER_ID"]
+    try:
+        pub["instagram_reel_id"] = publish_container(ig_id, token, cid)
+        pub["reel_published_at"] = utcnow_iso()
+        pub["reel_lateness_min"] = lateness_min(pub.get("reel_scheduled_for"), pub["reel_published_at"])
+        pub.pop("reel_error", None)
+        print("Reel (evening):", pub["instagram_reel_id"])
+    except Exception as e:
+        pub["reel_error"] = str(e)[:300]
+        al.error("reel_publish", e, date=date_str, slot="evening")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2, ensure_ascii=False)
+    al.finish()
 
 
 def main():
@@ -98,11 +180,7 @@ def main():
     al = Alerts("publish")
     date_str = os.environ.get("POST_DATE") or today_ist()
     scheduled_for = os.environ.get("SCHEDULED_FOR", "").strip()
-    stale = (not scheduled_for or
-             (datetime.datetime.now(datetime.timezone.utc) - parse_ts(scheduled_for)).total_seconds() > 30 * 60)
-    if stale and not os.environ.get("MANUAL_RUN") and not in_publish_window():
-        al.error("late_fallback_run", f"a fallback run started at {now_ist():%H:%M} IST, outside the publish window; "
-                 "nothing published. The clock workflow missed today's slot: check the clock runs.")
+    if outside_window(al, scheduled_for):
         al.finish()
         return
     meta_path = f"public/posts_v2/{date_str}.json"
@@ -193,19 +271,29 @@ def main():
 
     # --- Instagram Reel (a failure here must not undo the carousel) ---
     reel = meta.get("reel")
-    if reel and os.path.exists(reel) and os.environ.get("PUBLISH_REEL", "1") == "1" and not meta["published"].get("instagram_reel_id"):
+    if reel and os.path.exists(reel) and os.environ.get("PUBLISH_REEL", "1") == "1" and not pub.get("instagram_reel_id"):
         try:
-            meta["published"]["instagram_reel_id"] = publish_reel(ig_id, token, reel, caption)
-            meta["published"]["reel_published_at"] = utcnow_iso()
-            meta["published"].pop("reel_error", None)
-            print("Reel:", meta["published"]["instagram_reel_id"])
+            if wants_evening_reel(meta):
+                if not pub.get("reel_container_id"):
+                    pub["reel_container_id"] = upload_reel(ig_id, token, reel, caption)
+                    pub["reel_container_at"] = utcnow_iso()
+                pub["reel_scheduled_for"] = reel_slot_time(date_str)
+                print(f"Reel uploaded for the evening slot ({pub['reel_scheduled_for']}):", pub["reel_container_id"])
+            else:
+                pub["instagram_reel_id"] = publish_reel(ig_id, token, reel, caption)
+                pub["reel_published_at"] = utcnow_iso()
+                pub["reel_scheduled_for"] = pub.get("scheduled_for")
+                pub["reel_lateness_min"] = lateness_min(pub.get("scheduled_for"), pub["reel_published_at"])
+                print("Reel:", pub["instagram_reel_id"])
+            pub.pop("reel_error", None)
         except Exception as e:
-            meta["published"]["reel_error"] = str(e)[:300]
+            pub["reel_error"] = str(e)[:300]
             al.error("reel_publish", e, date=date_str)
         save()
     al.finish()
 
 
 if __name__ == "__main__":
+    import sys
     from agent_v2.alerts import run_guarded
-    run_guarded("publish", main)
+    run_guarded("publish", reel_only if "--reel-only" in sys.argv[1:] else main)

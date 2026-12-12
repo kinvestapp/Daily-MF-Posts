@@ -21,8 +21,9 @@ from .flags import flag
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "experiments.json"
 CHALLENGER_SHARE = 4      # theme test: one post in four (only while flag theme_test is on)
+MAX_CONCURRENT = {"reel": 4, "carousel": 2}   # running experiments per format; more waits in the queue
 
-BASE_DEFAULTS = {"reel_opening": "slide_zoom", "lang_tanglish_share": 0.34}
+BASE_DEFAULTS = {"reel_opening": "slide_zoom", "reel_slot": "morning", "lang_tanglish_share": 0.34}
 
 
 def load(path=None):
@@ -47,8 +48,12 @@ def running(d, variable=None):
 
 
 def start_queued(d, today):
-    """Start queued experiments whose start date has come, if their variable is free."""
+    """Start queued experiments whose start date has come, if their variable is free and their format has a slot."""
     for e in d["experiments"]:
+        fmt = (e.get("scope") or {}).get("format", "all")
+        busy = sum(1 for r in running(d) if (r.get("scope") or {}).get("format", "all") == fmt)
+        if busy >= MAX_CONCURRENT.get(fmt, 2):
+            continue
         if e.get("status") == "queued" and e.get("start", "9999") <= today and not running(d, e["variable"]):
             e["status"] = "running"
             e["started_on"] = today
@@ -72,22 +77,52 @@ def counts(rows, variable, within=None):
     return c
 
 
+RENDER_VARIABLES = ("reel_opening", "reel_slot")   # decided when the day's post is rendered
+
+
+def _order(e):
+    try:
+        return int(str(e["id"]).lstrip("E"))
+    except ValueError:
+        return 10 ** 6
+
+
 def assign_render(d, post, rows, published_meta=()):
-    """Render-time variants for today's post (e.g. reel_opening). Balanced within the post's language so that the
-    language test (E2) and the opening test (E1) form a balanced 2x2. Returns {variable: arm}."""
-    out = {}
-    for e in running(d, "reel_opening"):
+    """Render-time variants for today's post. Returns {variable: arm, "experiment": [ids]}.
+
+    Every running experiment with assignment at render time (E1 reel_opening, E9 reel_slot, later self-changes)
+    picks its least-used arm among earlier posts in the same cell: same language, and same arms of the
+    experiments assigned before it (by id). Together with the planner's language pairs this gives a balanced
+    factorial design, so no two tests are confounded. An experiment whose feature flag is off is skipped and its
+    variable falls back to the control.
+    """
+    out, ran = {}, []
+    lang = post.get("lang", "en")
+    for e in sorted(running(d), key=_order):
+        var = e["variable"]
+        if var not in RENDER_VARIABLES and e.get("assign") != "render":
+            continue
+        if e.get("flag") and not flag(e["flag"], False):
+            continue
         since = e.get("started_on") or e.get("start")
-        seen = [m for m in published_meta if m.get("date", "") >= since]
         c = {a: 0 for a in e["arms"]}
-        for m in seen:
-            a = (m.get("variants") or {}).get("reel_opening")
-            if a in c and m.get("lang", "en") == post.get("lang", "en"):
+        for m in published_meta:
+            if m.get("date", "") < since or m.get("lang", "en") != lang:
+                continue
+            mv = m.get("variants") or {}
+            if any(mv.get(k) != v for k, v in out.items()):
+                continue
+            a = mv.get(var)
+            if a in c:
                 c[a] += 1
-        out["reel_opening"] = min(e["arms"], key=lambda a: (c[a], e["arms"].index(a)))
-        out["experiment"] = out.get("experiment", []) + [e["id"]]
-    if "reel_opening" not in out:
-        out["reel_opening"] = default(d, "reel_opening")
+        out[var] = min(e["arms"], key=lambda a: (c[a], e["arms"].index(a)))
+        ran.append(e["id"])
+    for var in RENDER_VARIABLES:
+        out.setdefault(var, default(d, var))
+    for e in d["experiments"]:   # a behaviour whose flag is off always gets the control arm
+        if e.get("flag") and e["variable"] in out and not flag(e["flag"], False):
+            out[e["variable"]] = e["control"]
+    out["experiment"] = ran
     return out
 
 

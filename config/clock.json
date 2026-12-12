@@ -50,6 +50,16 @@
       "scheduled_for": true
     },
     {
+      "name": "reel-evening",
+      "workflow": "reel-evening.yml",
+      "at": [
+        "19:30"
+      ],
+      "lead_min": 5,
+      "scheduled_for": true,
+      "catch_up_hours": 2
+    },
+    {
       "name": "weekly-planner",
       "workflow": "weekly-planner.yml",
       "at": [
