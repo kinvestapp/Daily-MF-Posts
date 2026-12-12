@@ -2,7 +2,11 @@
   "reasons": {
     "fb_post:post_impressions_fan_unique": "(#100) The value must be a valid insights metric",
     "fb_post:post_impressions_organic_unique": "(#100) The value must be a valid insights metric",
-    "fb_post:post_impressions_paid_unique": "(#100) The value must be a valid insights metric"
+    "fb_post:post_impressions_paid_unique": "(#100) The value must be a valid insights metric",
+    "ig_carousel:reach:follow_type": "(#100) Incompatible breakdowns (follow_type) for metric (reach)",
+    "ig_reel:follows": "(#100) The Media Insights API does not support the follows metric for this media product type.",
+    "ig_reel:profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
+    "ig_reel:reach:follow_type": "(#100) Incompatible breakdowns (follow_type) for metric (reach)"
   },
   "supported": {
     "fb_page:page_daily_follows_unique": "2026-12-12",
@@ -17,11 +21,34 @@
     "ig_account:profile_views": "2026-12-12",
     "ig_account:reach:follow_type": "2026-12-12",
     "ig_account:total_interactions": "2026-12-12",
-    "ig_account:website_clicks": "2026-12-12"
+    "ig_account:website_clicks": "2026-12-12",
+    "ig_carousel:comments": "2026-12-12",
+    "ig_carousel:follows": "2026-12-12",
+    "ig_carousel:likes": "2026-12-12",
+    "ig_carousel:profile_visits": "2026-12-12",
+    "ig_carousel:reach": "2026-12-12",
+    "ig_carousel:saved": "2026-12-12",
+    "ig_carousel:shares": "2026-12-12",
+    "ig_carousel:total_interactions": "2026-12-12",
+    "ig_carousel:views": "2026-12-12",
+    "ig_reel:comments": "2026-12-12",
+    "ig_reel:ig_reels_avg_watch_time": "2026-12-12",
+    "ig_reel:ig_reels_video_view_total_time": "2026-12-12",
+    "ig_reel:likes": "2026-12-12",
+    "ig_reel:reach": "2026-12-12",
+    "ig_reel:reels_skip_rate": "2026-12-12",
+    "ig_reel:saved": "2026-12-12",
+    "ig_reel:shares": "2026-12-12",
+    "ig_reel:total_interactions": "2026-12-12",
+    "ig_reel:views": "2026-12-12"
   },
   "unsupported": {
     "fb_post:post_impressions_fan_unique": "2026-12-12",
     "fb_post:post_impressions_organic_unique": "2026-12-12",
-    "fb_post:post_impressions_paid_unique": "2026-12-12"
+    "fb_post:post_impressions_paid_unique": "2026-12-12",
+    "ig_carousel:reach:follow_type": "2026-12-12",
+    "ig_reel:follows": "2026-12-12",
+    "ig_reel:profile_visits": "2026-12-12",
+    "ig_reel:reach:follow_type": "2026-12-12"
   }
 }
