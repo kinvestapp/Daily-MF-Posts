@@ -1,7 +1,8 @@
 name: weekly-improver
 
-# The agent's self-improvement loop: judges the running theme experiment (free), and if none is running
-# proposes one new challenger (one API call, counts against the monthly cap).
+# The agent's self-improvement loop (Phase 3): judges experiments, flips the flags of self-changes that lost or
+# showed no gain (automatic rollback), writes data/next_change.md for the weekly coding session. Free, except a
+# theme proposal (one API call) while theme_test is on.
 on:
   schedule:
     - cron: '30 11 * * 0'   # Sundays, after the planner
@@ -28,4 +29,4 @@ jobs:
       - name: Commit
         if: always()
         run: |
-          bash tools/commit_push.sh "Agent improver: experiment decisions (agent v2)" 'themes/*.json' 'data/experiments.json' 'data/improver_log.md' 'data/api_usage.jsonl'
+          bash tools/commit_push.sh "Agent improver: experiment decisions (agent v2)" 'themes/*.json' 'data/experiments.json' 'data/improver_log.md' 'data/api_usage.jsonl' 'data/changes.json' 'data/next_change.md' 'data/agent_journal.md' 'config/flags.json'

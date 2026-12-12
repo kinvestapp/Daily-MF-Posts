@@ -100,17 +100,47 @@ rest of South India, North India. NRI content is capped at one post a month (enf
 |----|----------|------|--------|---------------|
 | E1 | `reel_opening` | `slide_zoom` (control) vs `kinetic_hook` | Reel avg watch time; guard: reach | decision rule above |
 | E2 | `lang` (Reels, Chennai) | `en` (control) vs `tanglish` | Reel reach (non-follower reach when available) | decision rule above |
+| E9 | `reel_slot` (self-change C2) | `morning` (control, with the 08:00 carousel) vs `evening` (19:30 IST) | Reel reach; guard: watch time | decision rule above |
+
+E1, E2 and E9 run together as a balanced 2x2x2: languages alternate in pairs, and each render-time test picks its
+least-used arm within the cell of the tests assigned before it, so no two tests are confounded.
 
 They run together as a balanced 2x2 Latin square by publish day (`day % 2` for E1, `(day // 2) % 2` for E2), so
 each is balanced against the other.
 
 ## Phase 3: self-improvement
 
-- Each week ships the one change most likely to raise non-follower reach, as a PR with tests, a sandbox dry run
-  (`sandbox.yml`) and a rollback note.
-- Every new behaviour sits behind a flag in `config/flags.json`.
-- If a shipped change makes its key metric worse over its evaluation window (the same decision rule, loser
-  verdict), the weekly run turns its flag off and logs why in the journal.
+The loop, every week:
+
+1. **Sunday 17:15 IST, weekly improver (free):** judges experiments, then `agent_v2/self_changes.py` syncs every
+   self-change under evaluation and flips its flag:
+   - experiment finished and the change's arm won: **kept** (flag stays on);
+   - the challenger lost: **reverted** (flag off: it made things worse);
+   - inconclusive: **not adopted** (flag off: no clear gain; the code stays for a re-test);
+   - changes that cannot be randomised use `before_after` (14 days each side, same decision rule): reverted
+     if the after-window is a loser, otherwise kept.
+   Every decision goes to the journal. It then ranks the backlog in `data/changes.json` by
+   impact on non-follower reach x confidence / effort, skips items whose format has no free experiment slot
+   (Reels: 4 concurrent, carousels: 2) or that wait for an approval, and writes the week's pick to
+   `data/next_change.md`.
+2. **Weekly coding session (a scheduled Claude Code task):** reads the journal, the plan, the report and the brief;
+   runs the trend scan (Indian personal-finance formats, topics and audio styles; findings become backlog
+   candidates, never copies); implements the pick as one PR with a flag, a queued experiment, tests, a
+   `data/changes.json` entry with a rollback note and a journal entry. It merges only when pytest, the sandbox dry
+   run and the compliance guard pass.
+3. **Sunday 18:00 IST, report:** a "Self-changes" section lists what is being evaluated, what was kept or
+   reverted, and the next pick.
+
+Rules enforced by tests (`tests/test_phase3.py`, run on every PR): every flag in `config/flags.json` has a
+registered change with a metric, an evaluation and a rollback note; experiment-evaluated changes point at an
+experiment carrying the same flag. A flag that is off always yields the control arm. Kill switch: `PAUSE` file or
+`AGENT_PAUSED`, checked by every publishing path including the evening Reel.
+
+**First self-change, C2 (13 Dec): evening Reel slot.** On evening days the 08:00 run uploads the Reel and keeps the
+finished container; `reel-evening.yml`, fired by the clock at 19:30 IST, publishes it (containers last 24 h, so no
+re-render and no video file). Why first: the Reel is the main format, and today it competes with the carousel for
+the same first audience at 08:00; Chennai's after-work scroll is the other obvious slot. Rollback:
+`reel_evening_slot=false`.
 
 ## Autonomy and approvals
 
@@ -150,7 +180,7 @@ question per decision).
 | 0 measurement | PR #18: clock, Facebook + follower-split insights, alerts, kill switch, guard |
 | 1 honest learning | learner, registry, honest strategist, weekly report |
 | 2 reach first | E1 kinetic Reel opening + E2 language test running from 13 Dec; E3 to E8 in backlog |
-| 3 self-improvement | flags, sandbox, guard and auto-rollback via experiments in place; weekly change PRs start next week |
+| 3 self-improvement | self-change registry + automatic flag rollback, weekly pick (`data/next_change.md`), weekly coding session; first change C2 evening Reel slot (E9) from 13 Dec |
 
 Not built yet (next sessions): weekly trend scan (needs a source the network policy allows), location tags (E5
 needs a Pages search permission check), automatic comment replies until `instagram_manage_comments` is confirmed.

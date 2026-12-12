@@ -72,3 +72,24 @@ merge with the union driver. The clock fires several workflows close together, s
 ## 2026-12-12: owner approvals
 - A1 approved: keep proposing 2 Chennai boosts a month on the Reel with the most non-follower reach. Proposals only; the owner presses Boost.
 - A2 approved: Stock Lens switches to "Below / Near / Above model value". The slide CTA ("Swipe to see the model value") and meter zones (Below / Near / Above) follow, so no "overvalued / cheap / pricey" wording remains in soft mode.
+
+## 2026-12-12: Phase 3 started (self-improvement loop)
+
+**Believed:** reach is still the bottleneck, and the Reel is the main format, but it goes out at 08:00 next to the
+carousel, so both compete for the same first audience. Nothing measured yet says 08:00 suits Chennai.
+
+**Changed:**
+- `data/changes.json` registers every self-change with its flag, evaluation and rollback note. The weekly improver
+  now flips flags automatically: kept if the change's arm wins, off if it loses (reverted) or shows no clear gain
+  (not adopted). `before_after` covers changes that cannot be randomised.
+- The improver writes `data/next_change.md`: the backlog ranked by impact on non-follower reach x confidence /
+  effort, skipping formats with no free experiment slot. A weekly coding session implements the pick as one PR.
+- Render-time tests are now assigned in a balanced factorial (language x opening x slot), so E1, E2 and E9 can run
+  together without confounding each other.
+- First self-change C2 (flag `reel_evening_slot`, experiment E9 from 13 Dec): on evening days the Reel is uploaded
+  in the morning and published at 19:30 IST by `reel-evening.yml`.
+
+**Why this one first:** it is the cheapest change that can move non-follower reach on the main format without
+touching the content or the Reel itself, so E1 stays a clean test of the opening.
+
+**Next pick (brief):** C5, share Reels to the main feed (E3), once the brief is re-ranked on Sunday.

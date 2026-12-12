@@ -1,11 +1,12 @@
-"""Weekly self-improvement step: judge running experiments (free), then, if none is running, propose ONE new
-visual theme challenger (one API call). Themes are data (colour tokens), validated for contrast; the agent never
+"""Weekly self-improvement step: judge running experiments (free), apply self-change results (flags flip
+automatically, agent_v2/self_changes.py), write the brief for the week's one code change (data/next_change.md),
+then, only while theme_test is on, propose ONE new visual theme challenger (one API call). Themes are data (colour tokens), validated for contrast; the agent never
 edits code, compliance rules, the footer, credentials or budgets here."""
 import datetime
 import json
 import re
 
-from . import experiments, learner, llm, themes
+from . import experiments, learner, llm, self_changes, themes
 from .flags import flag
 
 MAX_THEMES = 8
@@ -44,6 +45,7 @@ def propose():
 
 def main():
     notes = experiments.judge()
+    notes += self_changes.run()
     if not flag("theme_test", False):
         notes.append("theme proposals paused (flag theme_test=false): one main variable at a time")
     elif not any(t.get("status") == "challenger" for t in themes.load_all().values()):

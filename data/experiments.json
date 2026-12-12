@@ -2,7 +2,8 @@
   "_doc": "Experiment registry (agent_v2/experiments.py). Decision rule in docs/v3-plan.md: winner needs P(beats control) >= 90% and >= 300 reach and >= 5 posts per arm; stop as inconclusive after max_days or max_posts_per_arm and keep the control.",
   "defaults": {
     "reel_opening": "slide_zoom",
-    "lang_tanglish_share": 0.34
+    "lang_tanglish_share": 0.34,
+    "reel_slot": "morning"
   },
   "experiments": [
     {
@@ -26,12 +27,13 @@
       "stopping_rule": "winner/loser per the decision rule on watch time, guard: kinetic_hook must not be a reach loser; inconclusive after 28 days or 14 Reels per arm",
       "max_days": 28,
       "max_posts_per_arm": 14,
-      "status_note": "kinetic_hook renderer ships in the Phase 2 PR; until then every Reel is slide_zoom",
       "latest": {
         "on": "2026-12-12",
         "arms": {},
         "guard": {}
-      }
+      },
+      "flag": "kinetic_reel",
+      "assign": "render"
     },
     {
       "id": "E2",
@@ -60,6 +62,30 @@
         "arms": {},
         "guard": {}
       }
+    },
+    {
+      "id": "E9",
+      "variable": "reel_slot",
+      "status": "queued",
+      "start": "2026-12-13",
+      "hypothesis": "Publishing the Reel on its own at 19:30 IST (Chennai after-work scrolling, and not competing with the 08:00 carousel for the same first audience) reaches more non-followers than publishing it with the carousel at 08:00.",
+      "arms": [
+        "morning",
+        "evening"
+      ],
+      "control": "morning",
+      "metric": "reach",
+      "guard_metric": "watch_time",
+      "scope": {
+        "format": "reel"
+      },
+      "flag": "reel_evening_slot",
+      "assign": "render",
+      "assignment": "render time, balanced within each (language, reel_opening) cell, so E1, E2 and E9 form a balanced 2x2x2",
+      "stopping_rule": "winner/loser per the decision rule on Reel reach (switch to non-follower reach once the per-post split is logged); guard: evening must not be a watch-time loser; inconclusive after 28 days or 14 Reels per arm",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "self_change": "C2"
     },
     {
       "id": "E3",
@@ -132,7 +158,8 @@
       ],
       "control": "08h",
       "metric": "reach",
-      "hypothesis": "Evening (after work, 19:00 IST) beats morning commute for Chennai salaried viewers. Run only after the clock has made publish times reliable."
+      "hypothesis": "Evening (after work, 19:00 IST) beats morning commute for Chennai salaried viewers. Run only after the clock has made publish times reliable.",
+      "note": "Whole-post slot test waits until E9 (Reel slot) finishes; E9 covers the Reel, the main format."
     }
   ],
   "theme_test": {

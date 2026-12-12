@@ -49,7 +49,7 @@ def test_pipeline_variants_follow_experiment_and_flag(monkeypatch, tmp_path):
     (tmp_path / "2026-12-13.json").write_text(json.dumps({"date": "2026-12-13", "lang": "en", "variants": {"reel_opening": "slide_zoom"}}))
     monkeypatch.delenv("FLAG_KINETIC_REEL", raising=False)
     v, ran = pipeline.render_variants({"lang": "en"}, "2026-12-14")
-    assert v == {"reel_opening": "kinetic_hook"} and ran == ["E1"]
+    assert v == {"reel_opening": "kinetic_hook", "reel_slot": "morning"} and ran == ["E1"]
     monkeypatch.setenv("FLAG_KINETIC_REEL", "0")
     v, ran = pipeline.render_variants({"lang": "en"}, "2026-12-14")
-    assert v == {"reel_opening": "slide_zoom"} and ran == []
+    assert v == {"reel_opening": "slide_zoom", "reel_slot": "morning"} and ran == []

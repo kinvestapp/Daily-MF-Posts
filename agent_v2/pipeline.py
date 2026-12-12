@@ -43,7 +43,7 @@ def load_history():
 
 
 def render_variants(post, date_str):
-    """Render-time experiment arms for today's post (E1 reel opening), balanced within its language."""
+    """Render-time experiment arms for today's post (E1 reel opening, E9 reel slot); see experiments.assign_render."""
     d = experiments.load()
     experiments.start_queued(d, date_str)
     published = []
@@ -57,7 +57,8 @@ def render_variants(post, date_str):
     v = experiments.assign_render(d, post, [], published)
     ran = v.pop("experiment", [])
     if not flag("kinetic_reel", True):
-        v["reel_opening"], ran = "slide_zoom", []
+        v["reel_opening"] = "slide_zoom"
+        ran = [x for x in ran if x != "E1"]
     return v, ran
 
 

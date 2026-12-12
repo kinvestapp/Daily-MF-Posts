@@ -1,6 +1,7 @@
 {
-  "_doc": "Feature flags (agent_v2/flags.py). Set a flag to false to switch a behaviour off without a code change; override per run with env FLAG_<NAME>=0|1.",
+  "_doc": "Feature flags (agent_v2/flags.py). Every flag is a self-change registered in data/changes.json with its rollback note; the weekly improver turns a flag off automatically when its evaluation says the change made things worse or showed no clear gain. Override per run with env FLAG_<NAME>=0|1.",
   "clock_dispatch": true,
   "theme_test": false,
-  "kinetic_reel": true
+  "kinetic_reel": true,
+  "reel_evening_slot": true
 }
