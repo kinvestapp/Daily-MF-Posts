@@ -1,1 +1,27 @@
-{"supported": {}, "unsupported": {}}
+{
+  "reasons": {
+    "fb_post:post_impressions_fan_unique": "(#100) The value must be a valid insights metric",
+    "fb_post:post_impressions_organic_unique": "(#100) The value must be a valid insights metric",
+    "fb_post:post_impressions_paid_unique": "(#100) The value must be a valid insights metric"
+  },
+  "supported": {
+    "fb_page:page_daily_follows_unique": "2026-12-12",
+    "fb_page:page_total_media_view_unique": "2026-12-12",
+    "fb_page:page_views_total": "2026-12-12",
+    "fb_post:post_clicks": "2026-12-12",
+    "fb_post:post_media_view": "2026-12-12",
+    "fb_post:post_total_media_view_unique": "2026-12-12",
+    "ig_account:accounts_engaged": "2026-12-12",
+    "ig_account:follower_count": "2026-12-12",
+    "ig_account:profile_links_taps": "2026-12-12",
+    "ig_account:profile_views": "2026-12-12",
+    "ig_account:reach:follow_type": "2026-12-12",
+    "ig_account:total_interactions": "2026-12-12",
+    "ig_account:website_clicks": "2026-12-12"
+  },
+  "unsupported": {
+    "fb_post:post_impressions_fan_unique": "2026-12-12",
+    "fb_post:post_impressions_organic_unique": "2026-12-12",
+    "fb_post:post_impressions_paid_unique": "2026-12-12"
+  }
+}
