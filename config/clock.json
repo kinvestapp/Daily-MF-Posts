@@ -1,12 +1,73 @@
 {
-  "_doc": "On-time scheduler (tools/clock.py). Times are IST. lead_min = dispatch this many minutes early (setup time); the target workflow waits for scheduled_for itself. days: optional list of mon..sun.",
+  "_doc": "On-time scheduler (tools/clock.py). Times are IST. lead_min = dispatch this many minutes early (setup time); the target workflow waits for scheduled_for itself. days: optional list of mon..sun. catch_up_hours: when a chain starts fresh (no --since), fire the latest missed occurrence within this many hours once.",
   "link_hours": 5.25,
   "events": [
-    {"name": "daily-post", "workflow": "daily-post-v2.yml", "at": ["08:00"], "lead_min": 20, "inputs": {"publish": "true"}, "scheduled_for": true},
-    {"name": "insights", "workflow": "insights.yml", "at": ["10:30", "21:30"]},
-    {"name": "comments", "workflow": "comments.yml", "at": ["08:30", "10:30", "12:30", "14:30", "16:30", "18:30", "20:30", "22:00"]},
-    {"name": "stock-lens", "workflow": "stock-lens-daily.yml", "at": ["18:30"], "lead_min": 0, "inputs": {"publish": "true"}, "scheduled_for": true},
-    {"name": "weekly-planner", "workflow": "weekly-planner.yml", "at": ["16:30"], "days": ["sun"]},
-    {"name": "weekly-improver", "workflow": "weekly-improver.yml", "at": ["17:15"], "days": ["sun"]}
+    {
+      "name": "daily-post",
+      "workflow": "daily-post-v2.yml",
+      "at": [
+        "08:00"
+      ],
+      "lead_min": 20,
+      "inputs": {
+        "publish": "true"
+      },
+      "scheduled_for": true,
+      "catch_up_hours": 14
+    },
+    {
+      "name": "insights",
+      "workflow": "insights.yml",
+      "at": [
+        "10:30",
+        "21:30"
+      ]
+    },
+    {
+      "name": "comments",
+      "workflow": "comments.yml",
+      "at": [
+        "08:30",
+        "10:30",
+        "12:30",
+        "14:30",
+        "16:30",
+        "18:30",
+        "20:30",
+        "22:00"
+      ]
+    },
+    {
+      "name": "stock-lens",
+      "workflow": "stock-lens-daily.yml",
+      "at": [
+        "18:30"
+      ],
+      "lead_min": 0,
+      "inputs": {
+        "publish": "true"
+      },
+      "scheduled_for": true
+    },
+    {
+      "name": "weekly-planner",
+      "workflow": "weekly-planner.yml",
+      "at": [
+        "16:30"
+      ],
+      "days": [
+        "sun"
+      ]
+    },
+    {
+      "name": "weekly-improver",
+      "workflow": "weekly-improver.yml",
+      "at": [
+        "17:15"
+      ],
+      "days": [
+        "sun"
+      ]
+    }
   ]
 }

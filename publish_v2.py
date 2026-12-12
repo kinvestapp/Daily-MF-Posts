@@ -98,7 +98,9 @@ def main():
     al = Alerts("publish")
     date_str = os.environ.get("POST_DATE") or today_ist()
     scheduled_for = os.environ.get("SCHEDULED_FOR", "").strip()
-    if not scheduled_for and not os.environ.get("MANUAL_RUN") and not in_publish_window():
+    stale = (not scheduled_for or
+             (datetime.datetime.now(datetime.timezone.utc) - parse_ts(scheduled_for)).total_seconds() > 30 * 60)
+    if stale and not os.environ.get("MANUAL_RUN") and not in_publish_window():
         al.error("late_fallback_run", f"a fallback run started at {now_ist():%H:%M} IST, outside the publish window; "
                  "nothing published. The clock workflow missed today's slot: check the clock runs.")
         al.finish()

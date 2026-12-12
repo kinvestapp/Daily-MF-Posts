@@ -262,3 +262,17 @@ def test_clock_config_is_valid():
             h, m = map(int, hhmm.split(":"))
             assert 0 <= h < 24 and 0 <= m < 60
     assert float(cfg["link_hours"]) * 60 < 350 - 20      # finishes inside the job timeout
+
+
+def test_clock_catch_up_fires_missed_post_once_on_a_fresh_chain():
+    from tools import clock
+    cfg = {"events": [{"name": "post", "workflow": "p.yml", "at": ["08:00"], "lead_min": 20, "scheduled_for": True,
+                       "catch_up_hours": 14},
+                      {"name": "c", "workflow": "c.yml", "at": ["08:30"]}]}
+    now = datetime.datetime(2026, 12, 12, 9, 30, tzinfo=UTC)          # 15:00 IST, post was due 08:00 IST
+    start = now - datetime.timedelta(minutes=5)
+    cu = clock.catch_ups(cfg, now, start)
+    assert len(cu) == 1 and cu[0][1]["name"] == "post"
+    assert cu[0][2] == datetime.datetime(2026, 12, 12, 2, 30, tzinfo=UTC)
+    late = datetime.datetime(2026, 12, 12, 23, 0, tzinfo=UTC)         # next morning 04:30 IST: > 14 h, nothing
+    assert clock.catch_ups(cfg, late, late) == []

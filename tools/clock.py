@@ -48,6 +48,22 @@ def occurrences(cfg, start, end):
     return sorted(out, key=lambda x: x[0])
 
 
+def catch_ups(cfg, now, start):
+    """Events marked catch_up_hours whose last occurrence fell before this link's window (e.g. the chain was down,
+    or this is its first link): fire them once, right away. Targets are idempotent and publish_v2 refuses
+    anything outside the IST publish window, so a missed post goes out late in the day or not at all."""
+    out = []
+    for ev in cfg["events"]:
+        hrs = ev.get("catch_up_hours")
+        if not hrs:
+            continue
+        missed = [o for o in occurrences({"events": [ev]}, now - datetime.timedelta(hours=hrs), start)]
+        if missed:
+            fire, _, target = missed[-1]
+            out.append((now, ev, target))
+    return out
+
+
 def dispatch(workflow, inputs, ref):
     cmd = ["gh", "workflow", "run", workflow, "--ref", ref]
     for k, v in inputs.items():
@@ -76,7 +92,7 @@ def main(argv=None):
     start = parse_ts(args.since) if args.since else now - datetime.timedelta(minutes=LOOKBACK_MIN)
     start = max(start, now - datetime.timedelta(hours=2))   # never replay a long outage in a burst
     end = now + datetime.timedelta(hours=float(cfg.get("link_hours", 5.25)))
-    plan = occurrences(cfg, start, end)
+    plan = (catch_ups(cfg, now, start) if not args.since else []) + occurrences(cfg, start, end)
     print(f"[clock] window {start:%Y-%m-%d %H:%M} to {end:%H:%M} UTC; {len(plan)} event(s):")
     for fire, ev, target in plan:
         print(f"  {fire.astimezone(IST):%a %H:%M} IST  {ev['name']} (for {target.astimezone(IST):%H:%M} IST)")
