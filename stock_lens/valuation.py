@@ -79,11 +79,12 @@ def verdict(price: float, fair_value: float, band: float = config.FAIR_BAND, sty
         key = "over"
     else:
         key = "fair"
+    style = style if style in ("standard", "soft") else "standard"
     labels = {
         "standard": {"under": "Undervalued", "fair": "Fairly Valued", "over": "Overvalued"},
         "soft": {"under": "Below model value", "fair": "Near model value", "over": "Above model value"},
-    }[style if style in ("standard", "soft") else "standard"]
-    return {"key": key, "label": labels[key], "gap_pct": round(gap * 100, 1), "ratio": price / fair_value}
+    }[style]
+    return {"key": key, "label": labels[key], "style": style, "gap_pct": round(gap * 100, 1), "ratio": price / fair_value}
 
 
 def estimate_fair_value(m: dict) -> Optional[dict]:

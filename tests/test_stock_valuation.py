@@ -90,3 +90,12 @@ def test_financials_skip_dcf():
 
 def test_loss_making_company_returns_none_without_fcf():
     assert V.estimate_fair_value(_metrics(eps=-3, fcf=-1e9)) is None
+
+
+def test_default_style_is_soft_and_template_follows():
+    from stock_lens import config, valuation
+    assert config.VERDICT_STYLE == "soft" or __import__("os").getenv("VERDICT_STYLE")
+    v = valuation.verdict(100, 150, style="soft")
+    assert v["style"] == "soft" and "model value" in v["label"]
+    tpl = (config.TEMPLATE_DIR / "slide.html.j2").read_text(encoding="utf-8")
+    assert "v.style == 'soft'" in tpl
