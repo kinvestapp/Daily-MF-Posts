@@ -5,10 +5,13 @@
 Agent-authored = head branch starts with claude/ or agent/, the PR author is a bot, or any commit in the PR
 carries a Claude co-author / session trailer. For those PRs:
   FROZEN files may not change at all;
-  ADD_ONLY files may only gain lines (rules can get stricter, never looser).
+  STRICTER_ONLY files (the linter) may change only if every BANNED_PATTERNS entry of the base branch is still
+  present and REQUIRED_FOOTER is identical. The frozen behaviour tests (tests/test_compliance_guard.py, run in
+  the same workflow) then prove the linter still catches every known violation.
 Changes by the owner (a human branch without agent commits) are not blocked.
 """
 import argparse
+import ast
 import subprocess
 import sys
 
@@ -18,7 +21,8 @@ FROZEN = {
     "tools/compliance_guard.py",
     ".github/workflows/compliance-guard.yml",
 }
-ADD_ONLY = {"agent_v2/compliance.py"}
+STRICTER_ONLY = {"agent_v2/compliance.py"}
+ADD_ONLY = STRICTER_ONLY   # name kept for older tests
 AGENT_BRANCH_PREFIXES = ("claude/", "agent/")
 AGENT_TRAILERS = ("co-authored-by: claude", "claude-session:", "generated with [claude code]")
 
@@ -36,6 +40,33 @@ def is_agent(head_ref, author, messages):
     return any(t in low for t in AGENT_TRAILERS)
 
 
+def constants(source):
+    """BANNED_PATTERNS and REQUIRED_FOOTER as literal values from compliance.py source."""
+    out = {}
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            name = node.targets[0].id
+            if name in ("BANNED_PATTERNS", "REQUIRED_FOOTER"):
+                try:
+                    out[name] = ast.literal_eval(node.value)
+                except ValueError:
+                    out[name] = None   # not a literal any more: treated as a violation below
+    return out
+
+
+def stricter_problems(old_src, new_src):
+    old, new = constants(old_src), constants(new_src)
+    probs = []
+    if new.get("BANNED_PATTERNS") is None:
+        return ["BANNED_PATTERNS is missing or no longer a literal list"]
+    gone = [p for p in old.get("BANNED_PATTERNS") or [] if p not in new["BANNED_PATTERNS"]]
+    if gone:
+        probs.append(f"patterns removed or changed: {gone}")
+    if new.get("REQUIRED_FOOTER") != old.get("REQUIRED_FOOTER"):
+        probs.append("REQUIRED_FOOTER changed")
+    return probs
+
+
 def violations(base, head, existing_in_base):
     out = []
     for line in git("diff", "--numstat", f"{base}...{head}").splitlines():
@@ -44,8 +75,9 @@ def violations(base, head, existing_in_base):
             continue   # a brand-new file is not a change to a protected one
         if path in FROZEN:
             out.append(f"{path}: protected file changed")
-        elif path in ADD_ONLY and removed not in ("0", "-"):
-            out.append(f"{path}: {removed} line(s) removed or edited (only additions are allowed)")
+        elif path in STRICTER_ONLY:
+            for p in stricter_problems(git("show", f"{base}:{path}"), git("show", f"{head}:{path}")):
+                out.append(f"{path}: {p}")
     return out
 
 

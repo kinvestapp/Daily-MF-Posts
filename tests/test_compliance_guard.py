@@ -81,3 +81,14 @@ def test_guard_protects_itself():
               ".github/workflows/compliance-guard.yml", "tools/compliance_guard.py"):
         assert p in compliance_guard.FROZEN
     assert "agent_v2/compliance.py" in compliance_guard.ADD_ONLY
+
+
+def test_guard_allows_stricter_and_blocks_looser():
+    from tools import compliance_guard as g
+    old = 'BANNED_PATTERNS = ["a", "b"]\nREQUIRED_FOOTER = ["x"]\n'
+    assert g.stricter_problems(old, 'BANNED_PATTERNS = [\n    "a",\n    "b",\n    "c",\n]\nREQUIRED_FOOTER = ["x"]\n') == []
+    assert g.stricter_problems(old, 'BANNED_PATTERNS = ["a"]\nREQUIRED_FOOTER = ["x"]\n')
+    assert g.stricter_problems(old, 'BANNED_PATTERNS = ["a", "b"]\nREQUIRED_FOOTER = []\n')
+    assert g.stricter_problems(old, 'BANNED_PATTERNS = list(x)\nREQUIRED_FOOTER = ["x"]\n')
+    assert g.is_agent("claude/x", "me", "") and g.is_agent("main", "me", "Co-Authored-By: Claude")
+    assert not g.is_agent("owner-fix", "kinvestapp", "fix typo")
