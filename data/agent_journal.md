@@ -38,3 +38,22 @@ score per 1,000 reached and exploited the "winners".
 
 **Next:** Phase 1 (Bayesian learner, uncertainty in the report), then the first two reach experiments: Reel
 opening redesign (E1) and Tanglish vs English Reels (E2).
+
+## 2026-12-12: Phase 1 and Phase 2 shipped (same session)
+
+**Changed:** the Bayesian learner replaces the score-per-1,000 rankings. Re-reading the history with it: Reels beat
+carousels on reach (P = 99%), Tanglish Reels beat English Reels (P = 98%, about 11 vs 4 accounts per Reel), but
+neither clears the evidence bar (300 reach and 5 posts per arm). They stay hypotheses, not winners. The theme
+test is paused: one main variable at a time.
+
+**Experiments started (13 Dec):**
+- E1 `reel_opening`: slide_zoom (control) vs kinetic_hook. The new opening is a full-bleed 9:16 card with one bold
+  line, a zoom punch from frame 0, and text in the Reels safe area. Both arms last exactly 13.0 s, so average
+  watch time is comparable. Assigned at render time, balanced within each language.
+- E2 `lang` (Chennai Reels): en (control) vs tanglish, alternated in pairs by the planner.
+
+**Why these first:** reach is the bottleneck. Watch time collapsing to 1 to 4 s points at the first second.
+Tanglish is the strongest early reach signal. Both are free.
+
+**Watch next week:** that the clock fires on time (lateness_min near 0), that Facebook rows appear in
+metrics.jsonl, and which Meta metrics ended up in data/meta_capabilities.json as unsupported.
