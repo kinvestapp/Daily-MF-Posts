@@ -36,4 +36,5 @@ jobs:
           MONTHLY_BUDGET_USD: "6"
       - name: Commit the new posts, report and usage log
         if: always()
-        run: bash tools/commit_push.sh "Weekly planner: refill content queue" 'content_queue/*.json' 'data/planner_report.md' 'data/api_usage.jsonl'
+        run: |
+          bash tools/commit_push.sh "Weekly planner: refill content queue" 'content_queue/*.json' 'data/planner_report.md' 'data/api_usage.jsonl'

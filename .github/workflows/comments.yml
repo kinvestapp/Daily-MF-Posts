@@ -36,4 +36,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Remember answered comments
         if: always()
-        run: bash tools/commit_push.sh "Comment replies (agent v2)" 'data/replied_comments.json' 'data/api_usage.jsonl' 'data/api_errors.jsonl'
+        run: |
+          bash tools/commit_push.sh "Comment replies (agent v2)" 'data/replied_comments.json' 'data/api_usage.jsonl' 'data/api_errors.jsonl'

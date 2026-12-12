@@ -37,4 +37,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit metrics log
         if: always()
-        run: bash tools/commit_push.sh "Insights snapshot (agent v2)" 'data/metrics.jsonl' 'data/account_metrics.jsonl' 'data/meta_capabilities.json' 'data/api_errors.jsonl'
+        run: |
+          bash tools/commit_push.sh "Insights snapshot (agent v2)" 'data/metrics.jsonl' 'data/account_metrics.jsonl' 'data/meta_capabilities.json' 'data/api_errors.jsonl'
