@@ -59,5 +59,15 @@
   "experiments": [
     "E1"
   ],
-  "published": {}
+  "published": {
+    "scheduled_for": "2026-12-12T02:30:00Z",
+    "instagram_media_id": "18012169011007847",
+    "instagram_published_at": "2026-12-12T07:41:21.935034Z",
+    "facebook_post_id": "1197851713403244_122164922559349271",
+    "facebook_published_at": "2026-12-12T07:41:32.213507Z",
+    "published_at": "2026-12-12T07:41:21.935034Z",
+    "lateness_min": 311.4,
+    "instagram_reel_id": "17970073569231271",
+    "reel_published_at": "2026-12-12T07:42:11.868440Z"
+  }
 }
