@@ -11,6 +11,7 @@ from pathlib import Path
 
 import requests
 
+from .flags import today_ist
 from .strategist import load_scores
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,7 +72,7 @@ Close this issue once boosted.
 
 
 def main():
-    today = datetime.date.today()
+    today = datetime.date.fromisoformat(today_ist())
     if today.day not in (1, 15) and os.environ.get("FORCE") != "1":
         print("[boost] not a boost day")
         return
@@ -86,8 +87,10 @@ def main():
     r = requests.post(f"https://api.github.com/repos/{repo}/issues",
                       headers={"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"},
                       json={"title": title, "body": body}, timeout=30)
+    r.raise_for_status()
     print(f"[boost] issue: {r.status_code} {r.json().get('html_url')}")
 
 
 if __name__ == "__main__":
-    main()
+    from .alerts import run_guarded
+    run_guarded("boost", main)

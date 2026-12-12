@@ -1,0 +1,38 @@
+name: sandbox
+
+# Dry run of every self-change before it can merge: render the fixture post + Reel offline (no API, no publish),
+# show the planner's next plan without model calls, and show what the clock would fire.
+on:
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    env:
+      AGENT_PAUSED: "true"     # belt and braces: nothing in this job may publish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements-v2.txt
+      - run: playwright install --with-deps chromium
+      - name: Render fixture post and Reel
+        run: python -m agent_v2.pipeline --sample --date sandbox
+      - name: Planner plan (no API calls)
+        run: python -m agent_v2.planner --count 7 --dry
+      - name: Clock plan
+        run: python tools/clock.py --dry
+      - name: No new errors recorded
+        run: python -m agent_v2.alerts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sandbox-render
+          path: public/posts_v2/sandbox*
+          retention-days: 7

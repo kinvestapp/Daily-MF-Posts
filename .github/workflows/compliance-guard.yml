@@ -1,0 +1,27 @@
+name: compliance-guard
+
+# Fails any agent-authored PR that changes the frozen compliance baseline or guard, or removes lines from the
+# compliance linter. The owner can still change these from a human branch.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Protected files check
+        run: |
+          python tools/compliance_guard.py --base "origin/${{ github.base_ref }}" --head "${{ github.event.pull_request.head.sha }}" \
+            --head-ref "${{ github.head_ref }}" --author "${{ github.event.pull_request.user.login }}"
+      - run: pip install requests anthropic pytest
+      - name: Compliance tests
+        run: python -m pytest -q tests/test_compliance_guard.py

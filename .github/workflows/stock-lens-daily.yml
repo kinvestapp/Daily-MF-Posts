@@ -16,6 +16,10 @@ on:
       symbol:
         description: "Force an NSE symbol (optional, e.g. TATAPOWER)"
         required: false
+      scheduled_for:
+        description: "Set by the clock (config/clock.json); makes the run skip if today's post is already live"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -34,11 +38,11 @@ jobs:
       - id: g
         name: Skip scheduled backups when today's stock post is already live
         env:
-          EVENT: ${{ github.event_name }}
+          AUTO: ${{ github.event_name == 'schedule' || inputs.scheduled_for != '' }}
         run: |
           D=$(TZ=Asia/Kolkata date +%F)
           F="public/stock_lens/$D.json"
-          if [ "$EVENT" = "schedule" ] && [ -f "$F" ] && \
+          if [ "$AUTO" = "true" ] && [ -f "$F" ] && \
              python3 -c "import json,sys;sys.exit(0 if json.load(open('$F'))['published'].get('instagram_media_id') else 1)"; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Already published for $D, skipping"
           else
@@ -104,11 +108,16 @@ jobs:
       - name: Publish to Instagram
         if: ${{ env.LIVE == 'true' }}
         env:
+          AGENT_PAUSED: ${{ vars.AGENT_PAUSED }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           PUBLISH_BRANCH: ${{ github.ref_name }}
-        run: python -m stock_lens.main publish
+        run: |
+          if python -c "from agent_v2.flags import is_paused; import sys; sys.exit(0 if is_paused() else 1)"; then
+            echo "Kill switch on (PAUSE file or AGENT_PAUSED): not publishing"; exit 0
+          fi
+          python -m stock_lens.main publish
 
       - name: Save publish id and posting history
         if: ${{ always() && env.LIVE == 'true' }}

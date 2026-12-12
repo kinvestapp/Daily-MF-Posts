@@ -1,13 +1,23 @@
 name: collect-insights
 
 # Read-only: pulls Instagram/Facebook performance for published v2 posts at 24h / 72h / 7d.
+# The clock dispatches it twice a day on time; the cron is a late fallback. A push that changes the collector
+# runs it once straight away (this also backfills Facebook metrics after a fix).
 on:
   schedule:
-    - cron: '30 5 * * *'   # daily, after the morning post has had time to collect data
+    - cron: '30 5 * * *'
+  push:
+    branches: [main]
+    paths: ['agent_v2/insights.py', 'agent_v2/meta.py']
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  issues: write   # agent-alert issues
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -22,8 +32,12 @@ jobs:
         run: python -m agent_v2.insights
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Commit metrics log
+        if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Insights snapshot (agent v2)"
-          file_pattern: "data/metrics.jsonl"
+          file_pattern: "data/metrics.jsonl data/account_metrics.jsonl data/meta_capabilities.json data/api_errors.jsonl"

@@ -4,3 +4,4 @@ __pycache__/
 # stock_lens local previews
 output/
 .env
+.agent_run_errors

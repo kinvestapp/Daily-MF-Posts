@@ -10,7 +10,40 @@ import time
 
 import requests
 
+from agent_v2.alerts import Alerts
+from agent_v2.flags import is_paused, now_ist, parse_ts, pause_reason, today_ist
+
 API = "https://graph.facebook.com/v21.0"
+MAX_EARLY_WAIT_MIN = 45     # wait for SCHEDULED_FOR if the run starts this early (the clock dispatches ~20 min ahead)
+PUBLISH_WINDOW_IST = (7, 22)  # a late fallback run never posts at night; it alerts instead
+
+
+def utcnow_iso():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def wait_for_schedule(scheduled_for, now=None, sleep=time.sleep, max_wait_min=MAX_EARLY_WAIT_MIN):
+    """Sleep until `scheduled_for` if it is a little in the future. Returns minutes waited."""
+    if not scheduled_for:
+        return 0
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    wait = (parse_ts(scheduled_for) - now).total_seconds()
+    if 0 < wait <= max_wait_min * 60:
+        print(f"[publish] waiting {wait / 60:.1f} min for the scheduled time {scheduled_for}")
+        sleep(wait)
+        return round(wait / 60, 1)
+    return 0
+
+
+def in_publish_window(now_local=None):
+    h = (now_local or now_ist()).hour
+    return PUBLISH_WINDOW_IST[0] <= h < PUBLISH_WINDOW_IST[1]
+
+
+def lateness_min(scheduled_for, published_at):
+    if not scheduled_for or not published_at:
+        return None
+    return round((parse_ts(published_at) - parse_ts(scheduled_for)).total_seconds() / 60, 1)
 
 
 def wait_for_url(url, tries=8, delay=5):
@@ -59,7 +92,17 @@ def publish_reel(ig_id, token, path, caption):
 
 
 def main():
-    date_str = os.environ.get("POST_DATE", datetime.date.today().isoformat())
+    if is_paused():
+        print(f"[publish] PAUSED ({pause_reason()}): nothing published")
+        return
+    al = Alerts("publish")
+    date_str = os.environ.get("POST_DATE") or today_ist()
+    scheduled_for = os.environ.get("SCHEDULED_FOR", "").strip()
+    if not scheduled_for and not os.environ.get("MANUAL_RUN") and not in_publish_window():
+        al.error("late_fallback_run", f"a fallback run started at {now_ist():%H:%M} IST, outside the publish window; "
+                 "nothing published. The clock workflow missed today's slot: check the clock runs.")
+        al.finish()
+        return
     meta_path = f"public/posts_v2/{date_str}.json"
     meta = json.load(open(meta_path, encoding="utf-8"))
     repo = os.environ.get("GITHUB_REPOSITORY", "kinvestapp/Daily-MF-Posts")
@@ -79,6 +122,9 @@ def main():
             json.dump(meta, f, indent=2, ensure_ascii=False)
 
     pub = meta["published"]
+    wait_for_schedule(scheduled_for)
+    if scheduled_for:
+        pub["scheduled_for"] = scheduled_for
 
     # --- Instagram carousel (skipped if an earlier run of the day already published it) ---
     if pub.get("instagram_media_id"):
@@ -101,7 +147,10 @@ def main():
             raise RuntimeError("IG carousel never finished")
         ig = requests.post(f"{API}/{ig_id}/media_publish", data={"creation_id": parent["id"], "access_token": token}).json()
         print("IG:", ig)
+        if "id" not in ig:
+            raise RuntimeError(f"IG carousel publish failed: {ig}")
         pub["instagram_media_id"] = ig.get("id")
+        pub["instagram_published_at"] = utcnow_iso()
         save()   # record the id immediately so a later failure can never cause a duplicate post
 
     # --- Facebook multi-photo post (needs the PAGE token, derived from the system-user token) ---
@@ -127,27 +176,34 @@ def main():
             if "id" not in fb:
                 raise RuntimeError(f"FB feed post failed: {fb}")
             pub["facebook_post_id"] = fb["id"]
-        except Exception as e:   # Facebook trouble must not block the Reel
-            print("Facebook failed:", e)
+            pub["facebook_published_at"] = utcnow_iso()
+            pub.pop("facebook_error", None)
+        except Exception as e:   # Facebook trouble must not block the Reel, but it is never silent
             pub["facebook_error"] = str(e)[:300]
+            al.error("facebook_publish", e, date=date_str)
         save()
 
-    pub["published_at"] = datetime.datetime.utcnow().isoformat() + "Z"
-    with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump(meta, f, indent=2, ensure_ascii=False)
+    # published_at = when the post first went live (the Instagram carousel); kept for older readers.
+    if not pub.get("published_at"):
+        pub["published_at"] = pub.get("instagram_published_at") or utcnow_iso()
+    pub["lateness_min"] = lateness_min(pub.get("scheduled_for"), pub["published_at"])
+    save()
 
     # --- Instagram Reel (a failure here must not undo the carousel) ---
     reel = meta.get("reel")
     if reel and os.path.exists(reel) and os.environ.get("PUBLISH_REEL", "1") == "1" and not meta["published"].get("instagram_reel_id"):
         try:
             meta["published"]["instagram_reel_id"] = publish_reel(ig_id, token, reel, caption)
+            meta["published"]["reel_published_at"] = utcnow_iso()
+            meta["published"].pop("reel_error", None)
             print("Reel:", meta["published"]["instagram_reel_id"])
         except Exception as e:
-            print("Reel failed:", e)
             meta["published"]["reel_error"] = str(e)[:300]
-        with open(meta_path, "w", encoding="utf-8") as f:
-            json.dump(meta, f, indent=2, ensure_ascii=False)
+            al.error("reel_publish", e, date=date_str)
+        save()
+    al.finish()
 
 
 if __name__ == "__main__":
-    main()
+    from agent_v2.alerts import run_guarded
+    run_guarded("publish", main)

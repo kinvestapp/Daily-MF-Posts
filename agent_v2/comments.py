@@ -15,6 +15,8 @@ from pathlib import Path
 import requests
 
 from . import llm
+from .alerts import Alerts
+from .flags import is_paused, pause_reason
 from .compliance import lint_text
 
 API = "https://graph.facebook.com/v21.0"
@@ -55,6 +57,10 @@ def recent_media():
 
 
 def main():
+    if is_paused():
+        print(f"[comments] PAUSED ({pause_reason()}): no replies sent")
+        return
+    al = Alerts("comments")
     token, ig_id = os.environ["META_ACCESS_TOKEN"], os.environ["META_IG_USER_ID"]
     done = set(json.loads(STATE.read_text())) if STATE.exists() else set()
     try:
@@ -68,7 +74,9 @@ def main():
                     continue
                 pending.append({"id": c["id"], "text": c["text"][:300], "post_headline": meta["slides"][0]["headline"]})
     except PermissionError as e:
-        print(f"[comments] cannot read comments yet (add instagram_manage_comments to the token): {e}")
+        al.error("read_comments", f"cannot read comments (the token may need instagram_manage_comments; "
+                 f"adding it needs owner approval): {e}")
+        al.finish()
         return
     if not pending:
         print("[comments] no new comments")
@@ -86,7 +94,7 @@ def main():
             if "id" in r:
                 sent += 1
             else:
-                print(f"[comments] reply failed for {c['id']}: {r}")
+                al.error("reply_failed", str(r), comment_id=c["id"])
                 continue
         elif reply:
             print(f"[comments] reply blocked by linter or length: {reply!r}")
@@ -94,7 +102,9 @@ def main():
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(sorted(done)) + "\n")
     print(f"[comments] {len(pending)} new, {sent} replied")
+    al.finish()
 
 
 if __name__ == "__main__":
-    main()
+    from .alerts import run_guarded
+    run_guarded("comments", main)

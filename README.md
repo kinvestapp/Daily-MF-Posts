@@ -26,3 +26,11 @@ Roadmap: Phase 2 insights logging, Phase 3 learner/strategist, Phase 4 Reel + ro
 - **Guardrails** (`agent_v2/llm.py`): per-run call cap, monthly budget cap (`MONTHLY_BUDGET_USD`, default $3, estimated from reported tokens), every call logged in `data/api_usage.jsonl`. Check real spend in the Anthropic Console.
 - **Models**: writer `WRITER_MODEL` (default Sonnet, falls back to Haiku), reviewer `REVIEW_MODEL` (default Haiku).
 - Posts in `content_queue/*.json` are used in filename order; a post counts as used once `public/posts_v2/<date>.json` records its `queue_id`.
+
+## v3: autonomous growth agent (see `docs/v3-plan.md`)
+- **Clock** (`clock.yml`, `config/clock.json`): fires every workflow on time; GitHub's own cron runs hours late here.
+- **Kill switch**: create a `PAUSE` file in the repo root, or set the repository variable `AGENT_PAUSED=true`. Nothing publishes.
+- **Alerts**: API errors go to `data/api_errors.jsonl`; new ones fail the run and open an `agent-alert` issue.
+- **Measurement**: Instagram + Facebook per-post snapshots in `data/metrics.jsonl`, daily follower/non-follower reach in `data/account_metrics.jsonl`.
+- **Memory**: `data/agent_journal.md`. **Experiments**: `data/experiments.json`.
+- **Compliance guard**: `tests/test_compliance_guard.py` + `compliance-guard.yml`; agent PRs cannot loosen the rules.
