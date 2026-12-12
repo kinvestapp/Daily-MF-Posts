@@ -145,4 +145,14 @@ question per decision).
 
 ## Status
 
+| Phase | State |
+|-------|-------|
+| 0 measurement | PR #18: clock, Facebook + follower-split insights, alerts, kill switch, guard |
+| 1 honest learning | learner, registry, honest strategist, weekly report |
+| 2 reach first | E1 kinetic Reel opening + E2 language test running from 13 Dec; E3 to E8 in backlog |
+| 3 self-improvement | flags, sandbox, guard and auto-rollback via experiments in place; weekly change PRs start next week |
+
+Not built yet (next sessions): weekly trend scan (needs a source the network policy allows), location tags (E5
+needs a Pages search permission check), automatic comment replies until `instagram_manage_comments` is confirmed.
+
 See `data/agent_journal.md` for the running log.

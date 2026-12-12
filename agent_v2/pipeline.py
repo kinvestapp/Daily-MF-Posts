@@ -15,9 +15,10 @@ from .content import generate_post
 from .post_queue import next_item, remaining
 from .hooks import pick_hook, pick_topic
 from .reel import build_reel
+from . import experiments
 from .experiments import choose_theme
 from .alerts import Alerts
-from .flags import today_ist
+from .flags import flag, today_ist
 from .render import render_slides
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +40,25 @@ def load_history():
         except (OSError, json.JSONDecodeError):
             continue
     return hooks, topics
+
+
+def render_variants(post, date_str):
+    """Render-time experiment arms for today's post (E1 reel opening), balanced within its language."""
+    d = experiments.load()
+    experiments.start_queued(d, date_str)
+    published = []
+    for f in sorted(glob.glob(str(OUT / "*.json"))):
+        if Path(f).stem == date_str:
+            continue
+        try:
+            published.append(json.load(open(f, encoding="utf-8")))
+        except (OSError, json.JSONDecodeError):
+            continue
+    v = experiments.assign_render(d, post, [], published)
+    ran = v.pop("experiment", [])
+    if not flag("kinetic_reel", True):
+        v["reel_opening"], ran = "slide_zoom", []
+    return v, ran
 
 
 def main():
@@ -94,9 +114,20 @@ def main():
         raise RuntimeError(f"Quality gate failed after {MAX_RENDER_ATTEMPTS} attempts: {issues}")
 
     rel = [str(Path(p).relative_to(ROOT)) for p in paths]
-    reel_rel, reel_audio, reel_error = None, None, None
+    variants, ran = render_variants(post, date_str)
+    reel_rel, reel_audio, reel_error, hook_card = None, None, None, None
+    if variants["reel_opening"] == "kinetic_hook":
+        try:
+            from .reel_opening import render_hook_card
+            hook_card, card_issues = render_hook_card(post["slides"][0], day_dir / f"{date_str}-hook.jpg", theme)
+            if card_issues:
+                raise RuntimeError(f"hook card QA failed: {card_issues}")
+        except Exception as e:   # fall back to the control opening, and record what actually ran
+            Alerts("pipeline").error("hook_card", e, date=date_str)
+            variants["reel_opening"], hook_card = "slide_zoom", None
+    print(f"[pipeline] variants: {variants} (experiments: {ran})")
     try:
-        reel_abs, reel_audio = build_reel(paths, day_dir / "reel.mp4")
+        reel_abs, reel_audio = build_reel(paths, day_dir / "reel.mp4", opening=variants["reel_opening"], hook_card=hook_card)
         reel_rel = str(Path(reel_abs).relative_to(ROOT))
     except Exception as e:  # a failed Reel must never block the carousel, but it is never silent either
         reel_error = e
@@ -118,6 +149,8 @@ def main():
         "theme": theme,
         "reel": reel_rel,
         "reel_audio": reel_audio,
+        "variants": variants,
+        "experiments": ran,
         "published": {},
     }
     OUT.mkdir(parents=True, exist_ok=True)

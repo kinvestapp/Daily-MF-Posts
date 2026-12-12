@@ -11,6 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "assets" / "audio"
 SLIDE_SECONDS = [4.5, 4.5, 5.0]
+# E1 challenger: full-bleed hook card, then slides 2 and 3, stretched so BOTH arms last exactly 13.0 s
+# (average watch time in seconds would otherwise favour the longer video).
+KINETIC_SECONDS = [2.8, 5.35, 5.85]
+PUNCH_FRAMES = 18              # ease-out zoom from 1.10x to 1.0x over the first 0.6 s: motion from frame 0
+PUNCH = 0.10                   # 1.10x keeps the 72 px text margin on screen at frame 0
 FADE = 0.5
 FPS = 30
 
@@ -22,11 +27,25 @@ def pick_track(rng=None):
     return (rng or random).choice(tracks)
 
 
-def build_reel(slide_paths, out_path, track=None):
-    """Returns (out_path, track_used)."""
+def _kinetic_filter(i, d):
+    """Full-bleed 9:16 card: fast ease-out zoom punch, then a slow push. Upscaled first so the zoom stays sharp."""
+    frames = int((d + FADE) * FPS)
+    z = f"1+{PUNCH}*pow(max(0,1-on/{PUNCH_FRAMES}),3)+0.0005*on"
+    return (f"[{i}:v]scale=2160:3840,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+            f":d={frames}:s=1080x1920:fps={FPS},format=yuv420p,setsar=1,fps={FPS},settb=1/{FPS}[v{i}]")
+
+
+def build_reel(slide_paths, out_path, track=None, opening="slide_zoom", hook_card=None):
+    """Returns (out_path, track_used). opening="kinetic_hook" with a hook_card image replaces the first slide
+    by the full-bleed animated card (E1 challenger)."""
     track = track or pick_track()
+    kinetic = opening == "kinetic_hook" and hook_card is not None
+    if kinetic:
+        slide_paths = [hook_card] + list(slide_paths[1:])
+        durs = KINETIC_SECONDS[:len(slide_paths)]
+    else:
+        durs = SLIDE_SECONDS[:len(slide_paths)]
     n = len(slide_paths)
-    durs = SLIDE_SECONDS[:n]
     total = sum(durs) - FADE * (n - 1)
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for p, d in zip(slide_paths, durs):
@@ -35,6 +54,9 @@ def build_reel(slide_paths, out_path, track=None):
         cmd += ["-stream_loop", "-1", "-i", str(track)]
     f = []
     for i, d in enumerate(durs):
+        if kinetic and i == 0:
+            f.append(_kinetic_filter(i, d))
+            continue
         frames = int((d + FADE) * FPS)
         # blurred copy of the slide fills the 9:16 canvas; the sharp slide zooms slowly on top
         f.append(
@@ -42,7 +64,7 @@ def build_reel(slide_paths, out_path, track=None):
             f"[a{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=60:6,eq=brightness=0.03,format=yuv420p[bg{i}];"
             f"[b{i}]scale=1440:1800,zoompan=z='min(1.0+0.0007*on,1.07)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
             f":d={frames}:s=1080x1350:fps={FPS},format=yuv420p[fg{i}];"
-            f"[bg{i}][fg{i}]overlay=0:(H-h)/2-60,setsar=1[v{i}]"
+            f"[bg{i}][fg{i}]overlay=0:(H-h)/2-60,setsar=1,fps={FPS},settb=1/{FPS}[v{i}]"
         )
     last, offset = "v0", 0.0
     for i in range(1, n):
