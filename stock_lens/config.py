@@ -38,7 +38,7 @@ REEL_W, REEL_H = 1080, 1920
 
 # "standard" -> Undervalued / Fairly Valued / Overvalued
 # "soft"     -> Below model value / Near model value / Above model value (lower regulatory risk)
-VERDICT_STYLE = os.getenv("VERDICT_STYLE", "standard").lower()
+VERDICT_STYLE = os.getenv("VERDICT_STYLE", "soft").lower()
 
 CAPTION_CTA = os.getenv(
     "CAPTION_CTA",

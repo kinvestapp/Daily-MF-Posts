@@ -185,7 +185,7 @@
       <ul>{% for b in copy.what_they_do if b %}<li>{{ b }}</li>{% endfor %}</ul>
     </div>
   </div>
-  <div class="cta">Swipe to see if it's overvalued <span>→</span></div>
+  <div class="cta">{{ 'Swipe to see the model value' if v.style == 'soft' else "Swipe to see if it's overvalued" }} <span>→</span></div>
 
 {% elif slide == 2 %}
   <div class="kicker">The numbers & valuation</div>
@@ -225,7 +225,7 @@
       <div class="fv-tick" style="left: {{ gauge.fv_pos }}%"><span>Fair ₹{{ inr(v.fair_value) }}</span></div>
       <div class="cmp-mark" style="left: {{ gauge.cmp_pos }}%"><span>CMP ₹{{ inr(m.price) }}</span></div>
     </div>
-    <div class="zones"><span>Cheap</span><span>Fair</span><span>Pricey</span></div>
+    <div class="zones">{% if v.style == 'soft' %}<span>Below</span><span>Near</span><span>Above</span>{% else %}<span>Cheap</span><span>Fair</span><span>Pricey</span>{% endif %}</div>
     <div class="meter-foot">
       <div class="gap {{ 'up' if v.gap_pct >= 0 else 'down' }}">{{ '%+.1f'|format(v.gap_pct) }}% <span style="font-size:24px;color:var(--sub)">{{ 'upside' if v.gap_pct >= 0 else 'downside' }} to model</span></div>
       <div class="models">Blend: {{ v.used|join(' · ') }}<br>Model estimate, not a target</div>

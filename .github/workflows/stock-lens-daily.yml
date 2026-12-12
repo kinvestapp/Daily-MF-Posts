@@ -76,7 +76,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_API_CALLS_PER_RUN: "1"
           MONTHLY_BUDGET_USD: "6"
-          VERDICT_STYLE: ${{ vars.VERDICT_STYLE || 'standard' }}
+          VERDICT_STYLE: ${{ vars.VERDICT_STYLE || 'soft' }}  # owner approved soft labels 2026-12-12 (A2)
         run: |
           ARGS=(render)
           if [ "$LIVE" != "true" ]; then ARGS+=(--dry-run); fi

@@ -68,3 +68,7 @@ git-auto-commit-action does not rebase, so the slides were not pushed and the po
 
 **Changed:** every workflow commits through `tools/commit_push.sh` (rebase + retry), and append-only logs
 merge with the union driver. The clock fires several workflows close together, so this race would have recurred.
+
+## 2026-12-12: owner approvals
+- A1 approved: keep proposing 2 Chennai boosts a month on the Reel with the most non-follower reach. Proposals only; the owner presses Boost.
+- A2 approved: Stock Lens switches to "Below / Near / Above model value". The slide CTA ("Swipe to see the model value") and meter zones (Below / Near / Above) follow, so no "overvalued / cheap / pricey" wording remains in soft mode.
