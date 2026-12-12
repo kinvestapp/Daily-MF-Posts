@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "hook": "curiosity",
+  "topic": "Women of the family leading household money goals, explained respectfully",
+  "segment": "chennai_tn",
+  "queue_id": "031-curiosity-women-of-the-family-leading-household-mo",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "The school fee arrived. Amma was already ready.",
+      "subhead": "She tracks school, wedding and home goals early. Here is her simple three step habit.",
+      "icon": "home"
+    },
+    {
+      "kind": "value",
+      "title": "Three Habits of the Family Planner",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Sees the timeline first",
+          "text": "School fees in June, wedding next year, home loan in five. Write each goal down."
+        },
+        {
+          "title": "Asks early questions",
+          "text": "What does college cost today? How much to set aside monthly? Can we add more?"
+        },
+        {
+          "title": "Keeps the habit going",
+          "text": "Same date, same amount, every month. She notices fast if one is missed."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Share this with the family planner.",
+      "cta": "Save it and send it on a quiet day.",
+      "footnote": "K-Invest.app. AMFI registered MFD. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "She sees every fee, every function, every deadline coming.\n\nPlanning for school, weddings and homes starts with writing the goals down.\n\nWhich goal is the planner in your home tracking?\n\n#FamilyPlanning #Money #Chennai #TamilNadu #MoneyGoals #Family",
+  "caption_full": "She sees every fee, every function, every deadline coming.\n\nPlanning for school, weddings and homes starts with writing the goals down.\n\nWhich goal is the planner in your home tracking?\n\n#FamilyPlanning #Money #Chennai #TamilNadu #MoneyGoals #Family\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-13/2026-12-13-1.jpg",
+    "public/posts_v2/2026-12-13/2026-12-13-2.jpg",
+    "public/posts_v2/2026-12-13/2026-12-13-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-13/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
