@@ -27,7 +27,4 @@ jobs:
           MONTHLY_BUDGET_USD: "6"
       - name: Commit
         if: always()
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "Agent improver: experiment decisions (agent v2)"
-          file_pattern: "themes/*.json data/experiments.json data/improver_log.md data/api_usage.jsonl"
+        run: bash tools/commit_push.sh "Agent improver: experiment decisions (agent v2)" 'themes/*.json' 'data/experiments.json' 'data/improver_log.md' 'data/api_usage.jsonl'

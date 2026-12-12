@@ -57,3 +57,14 @@ Tanglish is the strongest early reach signal. Both are free.
 
 **Watch next week:** that the clock fires on time (lateness_min near 0), that Facebook rows appear in
 metrics.jsonl, and which Meta metrics ended up in data/meta_capabilities.json as unsupported.
+
+## 2026-12-12: first live runs after merging Phase 0 to 2
+
+**Data showed:** the clock started on merge and dispatched the missed 12 Dec post at once (catch-up worked).
+The Facebook collector authenticated with the Page token. The only errors were three post metrics Meta no longer
+offers (`post_impressions_organic_unique`, `_paid_unique`, `_fan_unique`), now cached as unsupported.
+Both runs then failed at the commit step: `main` had moved during the run (my own merges), and
+git-auto-commit-action does not rebase, so the slides were not pushed and the post was skipped.
+
+**Changed:** every workflow commits through `tools/commit_push.sh` (rebase + retry), and append-only logs
+merge with the union driver. The clock fires several workflows close together, so this race would have recurred.
