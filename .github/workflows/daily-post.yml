@@ -25,7 +25,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Commit and push image so it's publicly reachable
-        run: bash tools/commit_push.sh "Daily illustrated post image" 'public/posts/*'
+        run: |
+          bash tools/commit_push.sh "Daily illustrated post image" 'public/posts/*'
 
       - name: Publish to Instagram + Facebook
         run: python publish.py
