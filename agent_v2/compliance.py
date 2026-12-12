@@ -36,7 +36,18 @@ BANNED_PATTERNS = [
     r"\bpermanent\b",
     # House style: no em or en dashes (they render awkwardly in headlines).
     r"[\u2014\u2013]",
+    # v3 (stricter only): buy/sell calls, market timing, fund predictions, NAV updates.
+    r"\b(buy|sell|switch out|exit) now\b",
+    r"\bright time to (buy|sell|invest|enter|exit)\b",
+    r"\b(this|that) fund will\b",
+    r"\bnav (is|was|today|update)",
 ]
+
+# Any rupee arithmetic example (Rs 5,000 x 12 = ...) must carry "For illustration only".
+NUMBER_EXAMPLE = re.compile(
+    r"(?:\u20b9|\bRs\.?)\s?\d[\d,]*(?:\s*(?:lakh|crore|k))?\s*(?:x|\u00d7|\*|=)|(?:x|\u00d7|=)\s*(?:\u20b9|\bRs\.?)\s?\d",
+    re.IGNORECASE)
+ILLUSTRATION = re.compile(r"for illustration only", re.IGNORECASE)
 
 REQUIRED_FOOTER = [
     "ARN-366802",
@@ -59,7 +70,11 @@ def lint_post(post):
         for point in slide.get("points", []) or []:
             chunks.append(str(point.get("title", "")))
             chunks.append(str(point.get("text", "")))
-    return lint_text(" \n".join(chunks))
+    text = " \n".join(chunks)
+    issues = lint_text(text)
+    if NUMBER_EXAMPLE.search(text) and not ILLUSTRATION.search(text):
+        issues.append("number example without 'For illustration only'")
+    return issues
 
 
 def check_footer_present(rendered_text):

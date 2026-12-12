@@ -1,0 +1,40 @@
+# Agent journal
+
+Long-term memory of the K-Invest growth agent. Read it at the start of every run. Each week records: what I
+believed, what the data showed, what I changed and why. Newest entry at the bottom.
+
+## 2026-12-12: taking ownership (v3, Phase 0)
+
+**Believed (inherited from v2):** hooks were the lever. The weekly planner ranked hooks, themes and language by
+score per 1,000 reached and exploited the "winners".
+
+**Data showed (27 Nov to 11 Dec, 28 Instagram items with insights):**
+- Reach is the bottleneck: carousels 2 to 5 accounts each, Reels 1 to 23. 7 likes in total, zero saves,
+  shares, comments, follows or profile visits.
+- Reels out-reach carousels about 2.6x. Tanglish Reels: 15, 10, 9, 23. English Reels: mostly under 10, with two
+  exceptions (16 on 3 Dec, 11 on 9 Dec). This is suggestive, not proven: n is tiny.
+- Reel average watch time fell from about 20 s (27 and 28 Nov, 2 to 3 viewers) to 1 to 4 s. The opening is a slow
+  zoom on a static slide, which gives a scrolling viewer no reason to stay past the first second.
+- The old rankings were noise. Every "winner" was one like on 2 to 5 accounts. Tanglish scored 0 because likes
+  were the only non-zero signal, although Tanglish led on reach.
+- Facebook: 15 posts, no metrics ever logged. Cause: `fb_stats` used the system-user token for Page post fields
+  (a Page token is required), and returned `{}` on error without a word.
+- Publish drift: GitHub's scheduler started this repo's cron jobs 11 to 17 hours late, growing about 1.5 h a day.
+  The published_at stamps were accurate. Posts went out between 13:30 and 00:00 IST, when the Chennai audience
+  is least likely to be scrolling. This alone may explain part of the low reach, and it confounds every comparison
+  so far (later posts also had less time inside their 24h window before the late insights run).
+
+**Changed (PR: Phase 0):**
+- On-time clock workflow (dispatch is not delayed; cron kept only as a late fallback that never posts at night).
+- IST dates everywhere; scheduled vs actual publish time logged per platform.
+- Facebook insights through the Page token, with a backfill of all existing posts (marked `backfill: true`).
+- Follower / non-follower reach: media-level where Meta allows it, plus a daily account-level split.
+- Every API error is logged in `data/api_errors.jsonl`. New errors fail the run and open an `agent-alert` issue.
+- Kill switch (`PAUSE` file / `AGENT_PAUSED`), feature flags, CI tests, sandbox dry run, compliance guard.
+- Linter made stricter: buy/sell-now, "right time to invest", fund predictions, NAV updates, and a check that
+  any rupee arithmetic example carries "For illustration only".
+
+**Why:** none of the learning in Phase 1 is honest until the inputs are complete and on time.
+
+**Next:** Phase 1 (Bayesian learner, uncertainty in the report), then the first two reach experiments: Reel
+opening redesign (E1) and Tanglish vs English Reels (E2).

@@ -1,0 +1,4 @@
+{
+  "_doc": "Feature flags (agent_v2/flags.py). Set a flag to false to switch a behaviour off without a code change; override per run with env FLAG_<NAME>=0|1.",
+  "clock_dispatch": true
+}

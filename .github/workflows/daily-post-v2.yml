@@ -1,20 +1,26 @@
 name: daily-post-v2
 
-# v2 is the live daily poster. Scheduled runs publish; manual runs publish only when ticked.
+# v2 is the live daily poster. The clock workflow (config/clock.json) dispatches it on time with scheduled_for;
+# the crons are late fallbacks only (GitHub runs them hours late) and never publish outside 07:00-22:00 IST.
 on:
   schedule:
-    - cron: '30 2 * * *'   # 8:00 AM IST daily
-    - cron: '50 3 * * *'   # backup: GitHub often delays or drops scheduled runs; the guard job skips if already posted
-    - cron: '50 5 * * *'   # second backup
+    - cron: '30 2 * * *'
+    - cron: '50 3 * * *'
+    - cron: '50 5 * * *'
   workflow_dispatch:
     inputs:
       publish:
         description: "Publish to Instagram + Facebook (false = render and commit only)"
         type: boolean
         default: false
+      scheduled_for:
+        description: "Set by the clock: ISO time the post should go live (the run waits for it)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  issues: write   # agent-alert issues
 
 concurrency:
   group: daily-post-v2
@@ -28,10 +34,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: g
-        name: Skip scheduled backups when today's post is already live
+        name: Skip automatic runs when today's (IST) post is already live
+        env:
+          AUTO: ${{ github.event_name == 'schedule' || inputs.scheduled_for != '' }}
         run: |
-          D=$(date -u +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "public/posts_v2/$D.json" ] && \
+          D=$(TZ=Asia/Kolkata date +%F)
+          if [ "$AUTO" = "true" ] && [ -f "public/posts_v2/$D.json" ] && \
              python3 -c "import json,sys;p=json.load(open('public/posts_v2/$D.json'))['published'];sys.exit(0 if p.get('instagram_media_id') else 1)"; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Already published for $D, skipping"
           else
@@ -59,6 +67,7 @@ jobs:
       - name: Generate 3-slide carousel (hook -> write -> lint -> render -> QA)
         run: python -m agent_v2.pipeline
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           # auto = take the next post from content_queue/ (no API call). Only if the queue is empty does it
           # write ONE post with the API, capped at 2 calls.
           CONTENT_SOURCE: auto
@@ -77,12 +86,16 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Daily carousel (agent v2)"
-          file_pattern: "public/posts_v2/*.json public/posts_v2/*/*.jpg data/api_usage.jsonl"
+          file_pattern: "public/posts_v2/*.json public/posts_v2/*/*.jpg data/api_usage.jsonl data/api_errors.jsonl"
 
       - name: Publish carousel to Instagram + Facebook
         if: ${{ github.event_name == 'schedule' || inputs.publish }}
         run: python publish_v2.py
         env:
+          SCHEDULED_FOR: ${{ inputs.scheduled_for }}
+          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduled_for == '' && '1' || '' }}
+          AGENT_PAUSED: ${{ vars.AGENT_PAUSED }}
+          GITHUB_TOKEN: ${{ github.token }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
@@ -94,4 +107,8 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Record published media ids (agent v2)"
-          file_pattern: "public/posts_v2/*.json"
+          file_pattern: "public/posts_v2/*.json data/api_errors.jsonl"
+
+      - name: Fail the run if any step recorded a new error
+        if: always()
+        run: python -m agent_v2.alerts

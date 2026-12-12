@@ -5,7 +5,6 @@ Usage:
   python -m agent_v2.pipeline --sample     # offline: render the fixture post (no API calls)
 """
 import argparse
-import datetime
 import glob
 import json
 import os
@@ -17,6 +16,8 @@ from .post_queue import next_item, remaining
 from .hooks import pick_hook, pick_topic
 from .reel import build_reel
 from .experiments import choose_theme
+from .alerts import Alerts
+from .flags import today_ist
 from .render import render_slides
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,10 +44,10 @@ def load_history():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true")
-    ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--date", default=None)
     args = ap.parse_args()
 
-    date_str = args.date
+    date_str = args.date or today_ist()
     day_dir = OUT / date_str
     if day_dir.exists():
         shutil.rmtree(day_dir)
@@ -93,12 +94,12 @@ def main():
         raise RuntimeError(f"Quality gate failed after {MAX_RENDER_ATTEMPTS} attempts: {issues}")
 
     rel = [str(Path(p).relative_to(ROOT)) for p in paths]
-    reel_rel, reel_audio = None, None
+    reel_rel, reel_audio, reel_error = None, None, None
     try:
         reel_abs, reel_audio = build_reel(paths, day_dir / "reel.mp4")
         reel_rel = str(Path(reel_abs).relative_to(ROOT))
-    except Exception as e:  # a failed Reel must never block the carousel
-        print(f"[reel] skipped: {e}")
+    except Exception as e:  # a failed Reel must never block the carousel, but it is never silent either
+        reel_error = e
     meta = {
         "date": date_str,
         "hook": post.get("hook", hook_key),
@@ -128,6 +129,10 @@ def main():
             pass
     with open(OUT / f"{date_str}.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
+    if reel_error is not None:
+        al = Alerts("pipeline")
+        al.error("reel_build", reel_error, date=date_str)
+        al.finish(exit=False)   # alert now; the workflow's last step fails the run after the carousel is out
     print(f"Generated {len(rel)} slides for {date_str} (hook={meta['hook']}): {rel}")
 
 

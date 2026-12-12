@@ -225,7 +225,8 @@ def render_slides(post, out_dir, stem, theme=None):
     slides = post["slides"]
     paths, all_issues = [], []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        exe = os.environ.get("CHROMIUM_PATH")   # local runs with a pre-installed browser
+        browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
         ctx = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=SCALE)
         page = ctx.new_page()
         for i, slide in enumerate(slides):

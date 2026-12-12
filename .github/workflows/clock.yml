@@ -1,0 +1,44 @@
+name: clock
+
+# On-time scheduler. GitHub runs this repo's cron jobs 11-17 hours late, so publishing times drifted into the
+# night. One link of this workflow sleeps on a runner, dispatches each event in config/clock.json on time,
+# then dispatches the next link (~every 5.5 h). The repo is public, so runner minutes are free.
+# The cron below only restarts the chain if it ever breaks; the concurrency group keeps a single chain.
+on:
+  push:
+    branches: [main]
+    paths: ['config/clock.json', 'tools/clock.py', '.github/workflows/clock.yml']
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Start of this link's window (set by the previous link)"
+        required: false
+        default: ""
+
+permissions:
+  actions: write     # dispatch the scheduled workflows and the next link
+  contents: read
+  issues: write      # alert issue if a dispatch fails
+
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Fire events on time, then start the next link
+        run: python tools/clock.py --since "${{ inputs.since }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOCK_REF: ${{ github.event.repository.default_branch }}
