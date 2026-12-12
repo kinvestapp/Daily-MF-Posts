@@ -1,0 +1,6 @@
+[
+  {"id": "A1", "status": "pending", "raised": "2026-12-12", "cost": "Rs 600 to 1,000 a month",
+   "question": "May I keep proposing 2 boosts a month (Rs 300 to 500 each, 3 days, Chennai + 25 km, age 25 to 45, goal: profile visits) on the Reel with the most non-follower reach? You press Boost each time; I never spend."},
+  {"id": "A2", "status": "pending", "raised": "2026-12-12", "cost": "none",
+   "question": "Stock Lens posts label individual stocks 'Undervalued' or 'Overvalued'. For an AMFI-registered MFD this can read as buy/sell advice. May I switch the label to the softer 'Below / Near / Above model value' (repository variable VERDICT_STYLE=soft), or would you rather pause Stock Lens?"}
+]

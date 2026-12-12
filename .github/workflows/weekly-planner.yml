@@ -39,4 +39,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Weekly planner: refill content queue"
-          file_pattern: "content_queue/*.json data/weekly_report.md data/api_usage.jsonl"
+          file_pattern: "content_queue/*.json data/planner_report.md data/api_usage.jsonl"

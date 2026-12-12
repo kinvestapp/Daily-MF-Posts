@@ -1,0 +1,38 @@
+name: weekly-report
+
+# Sundays: judge experiments, write data/weekly_report.md + a journal entry, open a weekly-report issue
+# (GitHub emails it to the owner). No model calls. The clock fires it on time; the cron is a late fallback.
+on:
+  schedule:
+    - cron: '30 12 * * 0'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300     # the report lists this week's changes from git history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Judge experiments and write the report
+        run: python -m agent_v2.report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit
+        if: always()
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Weekly report (agent v3)"
+          file_pattern: "data/weekly_report.md data/agent_journal.md data/experiments.json themes/*.json data/api_errors.jsonl"

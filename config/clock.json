@@ -68,6 +68,16 @@
       "days": [
         "sun"
       ]
+    },
+    {
+      "name": "weekly-report",
+      "workflow": "weekly-report.yml",
+      "at": [
+        "18:00"
+      ],
+      "days": [
+        "sun"
+      ]
     }
   ]
 }

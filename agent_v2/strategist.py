@@ -1,8 +1,8 @@
 """Strategist: decides WHAT to write next, in plain code (no API calls).
 
-Reads data/metrics.jsonl (Phase 2 collector), ranks hooks by score per 1,000 accounts reached,
-and plans the next batch: ~70% of slots exploit the best hooks, ~30% explore the least-tested ones.
-Until there is enough data (MIN_SCORED posts) it rotates hooks evenly. Audience mix follows SEGMENTS weights.
+v3: uses agent_v2.learner (Bayesian, with uncertainty) instead of per-1,000-reach means. Nothing is exploited
+until it clears the decision rule; the language mix follows the running experiment. Audience mix follows SEGMENTS.
+load_scores/table are kept only for older callers and reports.
 """
 import glob
 import json
@@ -13,9 +13,6 @@ from .hooks import HOOK_PRIOR, HOOKS, SEGMENTS, TOPICS
 
 ROOT = Path(__file__).resolve().parent.parent
 METRICS = ROOT / "data" / "metrics.jsonl"
-MIN_SCORED = 6
-EXPLORE_SHARE = 0.3
-TANGLISH_SHARE = 1 / 3
 
 
 def load_scores():
@@ -82,11 +79,18 @@ def nri_recent(days=30):
 
 
 def plan(n, recent_hooks, recent_topics, rng=None):
-    """Return (assignments, hook_table). assignments = [{hook, segment, topic, mode}]."""
+    """Return (assignments, hook_comparison). assignments = [{hook, segment, topic, mode, lang}].
+
+    Honest version (v3): hooks are only exploited once the learner calls one a winner (P >= 90% of beating the
+    most-used hook, with >= 300 reach and >= 5 posts behind each). Until then hooks rotate evenly, least-used
+    first, weighted by the owner's priors. Languages for Chennai posts come from the running language experiment
+    (balanced) or, once it is decided, from its result.
+    """
+    from . import experiments, learner
     rng = rng or random.Random()
-    rows = load_scores()
-    htable = table(rows, "hook")
-    cold = len(rows) < MIN_SCORED
+    rows = learner.load_posts()
+    hcmp = learner.compare(rows, "hook", "reach")
+    winners = [h for h, s in hcmp["arms"].items() if s["verdict"] == "winner" and h in HOOKS]
     quota = segment_quota(n)
     if quota.get("nri", 0) and nri_recent():
         quota["chennai_tn"] += quota.pop("nri")
@@ -95,38 +99,27 @@ def plan(n, recent_hooks, recent_topics, rng=None):
         quota["nri"] = 1
     slots = [seg for seg, q in quota.items() for _ in range(q)]
     rng.shuffle(slots)
+    langs = iter(experiments.lang_plan(experiments.load(), sum(1 for s in slots if s == "chennai_tn"), rng.randrange(2)))
 
-    # Exploit only hooks with at least 2 results (when any qualify) that score within 60% of the best one.
-    proven = [h for h in htable if htable[h]["n"] >= 2] or list(htable)
-    ranked = sorted(proven, key=lambda h: htable[h]["mean"], reverse=True)
-    best = htable[ranked[0]]["mean"] if ranked else 0
-    top = [h for h in ranked[:3] if htable[h]["mean"] >= 0.6 * best] or ranked[:1]
-    seen_count = {h: htable.get(h, {}).get("n", 0) for h in HOOKS}
+    seen_count = {h: hcmp["arms"].get(h, {}).get("posts", 0) for h in HOOKS}
     used_hooks, used_topics, out = list(recent_hooks), set(recent_topics), []
-    chennai_seen = rng.randrange(3)   # random phase so Tanglish does not always land on the same weekday
     for seg in slots:
-        if cold:
-            pool = [h for h in HOOKS if h not in used_hooks[-3:]] or list(HOOKS)
-            hook, mode = rng.choices(pool, weights=[HOOK_PRIOR.get(x, 1) for x in pool])[0], "rotate"
-        elif rng.random() < EXPLORE_SHARE:
-            least = min(seen_count[h] for h in HOOKS if h not in used_hooks[-3:] or len(HOOKS) < 5)
-            pool = [h for h in HOOKS if seen_count[h] == least and h not in used_hooks[-3:]] or list(HOOKS)
-            hook, mode = rng.choices(pool, weights=[HOOK_PRIOR.get(x, 1) for x in pool])[0], "explore"
+        if winners and rng.random() < 0.5:
+            pool = [h for h in winners if h not in used_hooks[-2:]] or winners
+            hook, mode = rng.choice(pool), "winner"
         else:
-            pool = [h for h in top if h not in used_hooks[-2:]] or top
-            hook, mode = rng.choice(pool), "exploit"
+            fresh = [h for h in HOOKS if h not in used_hooks[-3:]] or list(HOOKS)
+            least = min(seen_count[h] for h in fresh)
+            pool = [h for h in fresh if seen_count[h] <= least + 1]
+            hook, mode = rng.choices(pool, weights=[HOOK_PRIOR.get(x, 1) for x in pool])[0], "rotate"
+        seen_count[hook] += 1
         topics = [t for t, s in TOPICS if s == seg and t not in used_topics] or [t for t, s in TOPICS if s == seg]
         topic = rng.choice(topics)
         used_hooks.append(hook)
         used_topics.add(topic)
-        # Owner-approved language test: every third Chennai post gets a Tanglish hook.
-        lang = "en"
-        if seg == "chennai_tn":
-            chennai_seen += 1
-            if chennai_seen % round(1 / TANGLISH_SHARE) == 0:
-                lang = "tanglish"
+        lang = next(langs) if seg == "chennai_tn" else "en"
         out.append({"hook": hook, "segment": seg, "topic": topic, "mode": mode, "lang": lang})
-    return out, htable
+    return out, hcmp
 
 
 def history():

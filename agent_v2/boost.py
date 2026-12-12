@@ -12,7 +12,7 @@ from pathlib import Path
 import requests
 
 from .flags import today_ist
-from .strategist import load_scores
+from . import learner
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://graph.facebook.com/v21.0"
@@ -20,19 +20,21 @@ WINDOW_DAYS = 14
 
 
 def candidates():
-    cutoff = (datetime.date.today() - datetime.timedelta(days=WINDOW_DAYS)).isoformat()
-    scores = {r["media_id"]: r for r in load_scores().values()}
+    cutoff = (datetime.date.fromisoformat(today_ist()) - datetime.timedelta(days=WINDOW_DAYS)).isoformat()
+    # v3: boost the Reel that reached the most NON-followers (falls back to total reach until that is logged)
+    scores = {r["media_id"]: r for r in learner.load_posts(fmt="reel")}
     out = []
     for f in sorted(glob.glob(str(ROOT / "public" / "posts_v2" / "*.json"))):
         if Path(f).stem < cutoff:
             continue
         meta = json.load(open(f, encoding="utf-8"))
-        mid = meta.get("published", {}).get("instagram_media_id")
+        mid = meta.get("published", {}).get("instagram_reel_id")
         if not mid or meta.get("segment") == "nri":
             continue
         row = scores.get(mid)
         # measured engagement first; the editor's hook score breaks ties and covers posts without data yet
-        out.append(((row or {}).get("score_per_1k_reach", -1), meta.get("hook_score") or 0, meta, mid, row))
+        m = (row or {}).get("m", {})
+        out.append((m.get("reach_non_followers", m.get("reach", -1)), meta.get("hook_score") or 0, meta, mid, row))
     return sorted(out, key=lambda x: (x[0], x[1]), reverse=True)
 
 
@@ -48,7 +50,10 @@ def issue_body(meta, mid, row, link):
     seg = meta.get("segment", "chennai_tn")
     place = "Chennai (+25 km)" if seg == "chennai_tn" else "Tamil Nadu, Karnataka, Kerala, Andhra Pradesh, Telangana" if seg == "south_india" else "India"
     if row:
-        why = f"measured {row['score_per_1k_reach']} engagement points per 1,000 reached, the best of the last two weeks"
+        m = row["m"]
+        nf = m.get("reach_non_followers")
+        why = (f"reached {nf} non-followers ({m.get('reach')} accounts in total), the most of any Reel in the last two weeks"
+               if nf is not None else f"reached {m.get('reach')} accounts, the most of any Reel in the last two weeks")
     elif meta.get("hook_score"):
         why = f"no engagement data yet; the editor scored its hook {meta['hook_score']}/10, the strongest available"
     else:
