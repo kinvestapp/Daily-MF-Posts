@@ -28,7 +28,7 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "latest": {
-        "on": "2026-12-12",
+        "on": "2026-12-13",
         "arms": {},
         "guard": {}
       },
@@ -58,7 +58,7 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "latest": {
-        "on": "2026-12-12",
+        "on": "2026-12-13",
         "arms": {},
         "guard": {}
       }
@@ -66,7 +66,7 @@
     {
       "id": "E9",
       "variable": "reel_slot",
-      "status": "queued",
+      "status": "running",
       "start": "2026-12-13",
       "hypothesis": "Publishing the Reel on its own at 19:30 IST (Chennai after-work scrolling, and not competing with the 08:00 carousel for the same first audience) reaches more non-followers than publishing it with the carousel at 08:00.",
       "arms": [
@@ -85,7 +85,8 @@
       "stopping_rule": "winner/loser per the decision rule on Reel reach (switch to non-follower reach once the per-post split is logged); guard: evening must not be a watch-time loser; inconclusive after 28 days or 14 Reels per arm",
       "max_days": 28,
       "max_posts_per_arm": 14,
-      "self_change": "C2"
+      "self_change": "C2",
+      "started_on": "2026-12-13"
     },
     {
       "id": "E3",
@@ -166,30 +167,30 @@
     "champion": "midnight_gold",
     "arms": {
       "midnight_gold": {
-        "posts": 24,
-        "total_reach": 128,
-        "observed_mean": 5.33,
-        "estimate": 3.91,
+        "posts": 26,
+        "total_reach": 150,
+        "observed_mean": 5.77,
+        "estimate": 4.25,
         "ci90": [
-          2.89,
-          5.21
+          3.19,
+          5.59
         ],
         "unit": "accounts per post (typical)",
-        "p_best": 0.766,
+        "p_best": 0.802,
         "verdict": "baseline"
       },
       "warm_saffron": {
         "posts": 4,
         "total_reach": 14,
         "observed_mean": 3.5,
-        "estimate": 2.64,
+        "estimate": 2.68,
         "ci90": [
-          0.78,
-          6.4
+          0.8,
+          6.51
         ],
         "unit": "accounts per post (typical)",
-        "p_best": 0.234,
-        "p_beats_baseline": 0.234,
+        "p_best": 0.198,
+        "p_beats_baseline": 0.198,
         "verdict": "not enough evidence"
       }
     },

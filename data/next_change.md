@@ -1,4 +1,4 @@
-# Next self-change (written 2026-12-12 by the weekly improver)
+# Next self-change (written 2026-12-13 by the weekly improver)
 
 **Pick: C5 Share Reels to the main feed** (priority 1.0: impact 2 x confidence 0.5 / effort 1)
 

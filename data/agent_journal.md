@@ -93,3 +93,7 @@ carousel, so both compete for the same first audience. Nothing measured yet says
 touching the content or the Reel itself, so E1 stays a clean test of the opening.
 
 **Next pick (brief):** C5, share Reels to the main feed (E3), once the brief is re-ranked on Sunday.
+
+## 2026-12-13: self-change decisions (automatic)
+
+- next self-change: C5 Share Reels to the main feed

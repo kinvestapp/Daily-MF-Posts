@@ -9,7 +9,10 @@
       "shipped": "2026-12-12",
       "pr": 18,
       "metric": "lateness_min",
-      "evaluation": {"type": "none", "why": "infrastructure: fixes the 1-2 h a day publish drift; checked by lateness_min in every post, not by reach"},
+      "evaluation": {
+        "type": "none",
+        "why": "infrastructure: fixes the 1-2 h a day publish drift; checked by lateness_min in every post, not by reach"
+      },
       "rollback": "Set clock_dispatch=false in config/flags.json: the clock stops dispatching and the late cron fallbacks take over (they never post outside 07:00-22:00 IST)."
     },
     {
@@ -21,7 +24,11 @@
       "pr": 20,
       "metric": "watch_time",
       "guard": "reach",
-      "evaluation": {"type": "experiment", "experiment": "E1", "on_arm": "kinetic_hook"},
+      "evaluation": {
+        "type": "experiment",
+        "experiment": "E1",
+        "on_arm": "kinetic_hook"
+      },
       "rollback": "Set kinetic_reel=false in config/flags.json (or env FLAG_KINETIC_REEL=0 for one run): every Reel opens with slide_zoom again. Code: agent_v2/reel_opening.py and reel.kinetic_hook."
     },
     {
@@ -33,7 +40,11 @@
       "pr": null,
       "metric": "reach",
       "guard": "watch_time",
-      "evaluation": {"type": "experiment", "experiment": "E9", "on_arm": "evening"},
+      "evaluation": {
+        "type": "experiment",
+        "experiment": "E9",
+        "on_arm": "evening"
+      },
       "rollback": "Set reel_evening_slot=false in config/flags.json: every Reel goes out with the 08:00 carousel again, and the 19:30 reel-evening run exits without publishing. An evening container already uploaded that day is simply never published (it expires after 24 h). Code: publish_v2.py (upload_reel, reel_only), .github/workflows/reel-evening.yml, the reel-evening event in config/clock.json."
     },
     {
@@ -43,7 +54,10 @@
       "status": "off",
       "shipped": "2026-12-10",
       "metric": "reach",
-      "evaluation": {"type": "none", "why": "paused in Phase 1 (one main variable at a time while the reach tests run); judged by experiments.judge_themes when switched on"},
+      "evaluation": {
+        "type": "none",
+        "why": "paused in Phase 1 (one main variable at a time while the reach tests run); judged by experiments.judge_themes when switched on"
+      },
       "rollback": "Already off. theme_test=false keeps every carousel on the champion theme."
     }
   ],
@@ -54,7 +68,9 @@
       "flag": "reel_cover",
       "experiment": "E6",
       "scope_format": "reel",
-      "impact": 3, "confidence": 0.4, "effort": 2,
+      "impact": 3,
+      "confidence": 0.4,
+      "effort": 2,
       "spec": "Render a 1080x1920 cover in code (reel_opening.py style, footer inside the safe area) and pass it as cover_url on the REELS container (needs a public URL: commit it with the slides). Arms slide_1 (control) vs bold_question, assigned at render time."
     },
     {
@@ -63,7 +79,9 @@
       "flag": "hashtag_sets",
       "experiment": "E4",
       "scope_format": "reel",
-      "impact": 3, "confidence": 0.3, "effort": 2,
+      "impact": 3,
+      "confidence": 0.3,
+      "effort": 2,
       "spec": "Three fixed, linted hashtag sets in config (local_mix control, chennai_heavy, finance_education), chosen at render time and appended to the caption before the hard-coded footer. Metric: non-follower reach once logged per post, else reach."
     },
     {
@@ -72,7 +90,9 @@
       "flag": "reel_share_to_feed",
       "experiment": "E3",
       "scope_format": "reel",
-      "impact": 2, "confidence": 0.5, "effort": 1,
+      "impact": 2,
+      "confidence": 0.5,
+      "effort": 1,
       "spec": "Per-post share_to_feed arm (false control, true) assigned at render time; upload_reel reads it from meta variants instead of the REEL_SHARE_TO_FEED env."
     },
     {
@@ -81,7 +101,9 @@
       "flag": "short_loop_reel",
       "experiment": "E10",
       "scope_format": "reel",
-      "impact": 4, "confidence": 0.4, "effort": 3,
+      "impact": 4,
+      "confidence": 0.4,
+      "effort": 3,
       "spec": "A second Reel structure: hook card, one key line, back to the hook frame so the loop is seamless; 8 s vs the 13 s control. Metric: watch-through (avg watch time / length) and reach; both arms must keep the footer on screen."
     },
     {
@@ -90,7 +112,9 @@
       "flag": "reel_location",
       "experiment": "E5",
       "scope_format": "reel",
-      "impact": 3, "confidence": 0.3, "effort": 2,
+      "impact": 3,
+      "confidence": 0.3,
+      "effort": 2,
       "needs_check": "Look up a Chennai location_id with the current token first. If that needs a new Meta permission, raise an approval (data/approvals.json) and do not ship until approved.",
       "spec": "location_id on the REELS container, arms none (control) vs chennai."
     },
@@ -100,7 +124,9 @@
       "flag": "caption_length",
       "experiment": "E7",
       "scope_format": "carousel",
-      "impact": 1, "confidence": 0.3, "effort": 1,
+      "impact": 1,
+      "confidence": 0.3,
+      "effort": 1,
       "spec": "Long arm adds 3 short how-to lines (linted) before the footer. Metric: saves per account reached on carousels."
     },
     {
@@ -109,7 +135,9 @@
       "flag": "swipe_cue",
       "experiment": "E11",
       "scope_format": "carousel",
-      "impact": 2, "confidence": 0.3, "effort": 2,
+      "impact": 2,
+      "confidence": 0.3,
+      "effort": 2,
       "spec": "Slide 1 shows a partial slide-2 edge and an arrow so carousels get second-slide impressions (Instagram re-serves carousels to people who did not swipe). Metric: carousel reach."
     }
   ]

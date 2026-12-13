@@ -4,3 +4,10 @@
 
 ## 2026-12-06
 - warm_saffron: still testing (2 vs 7 scored posts, need 4 each)
+
+## 2026-12-13
+- E1 running (reel_opening on watch_time): no data yet
+- E2 running (lang on reach): no data yet
+- theme warm_saffron: not enough evidence (test paused while reach experiments run)
+- next self-change: C5 Share Reels to the main feed
+- theme proposals paused (flag theme_test=false): one main variable at a time
