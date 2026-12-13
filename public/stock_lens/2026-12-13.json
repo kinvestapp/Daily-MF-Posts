@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-13",
+  "symbol": "POWERGRID",
+  "name": "Power Grid Corporation of India Limited",
+  "valuation": {
+    "fair_value": 285.76,
+    "models": {
+      "Graham": 214.72,
+      "P/E multiple": 356.8,
+      "DCF": 71.7
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [
+      "DCF"
+    ],
+    "growth_assumption": 0.057,
+    "sector_pe": 20,
+    "key": "fair",
+    "label": "Near model value",
+    "style": "soft",
+    "gap_pct": 7.7,
+    "ratio": 0.9289228579673301
+  },
+  "images": [
+    "public/stock_lens/2026-12-13/slide_1.jpg",
+    "public/stock_lens/2026-12-13/slide_2.jpg",
+    "public/stock_lens/2026-12-13/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Power Grid is the quiet giant moving India's electricity. We ran the numbers: price ₹265.45, P/E 14.9 vs industry 20, ROE 15.7%, revenue growth 3%, debt-to-equity 1.46. Fair value sits near ₹285.76, so the stock looks close to where the model says it should be. Slow and steady, but the grid is only getting bigger. Swipe for the full breakdown.\n\n📊 CMP ₹265.45 | Fair value (model) ₹285.76 | Near model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#PowerGrid #IndianStocks #StockMarketIndia #Investing #FinTokIndia #ValueInvesting #Utilities #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Power Grid Corporation of India Share Price, Stock Price Today - NSE/BSE Live",
+      "Power Grid Corp Share Price - Live NSE: POWERGRID Stock Price & Chart"
+    ],
+    "sector": [
+      "Jharkhand utilities propose major power tariff hikes for FY 2027-28",
+      "POWERGRID Forms 51:49 Joint Venture With Nepal Electricity Authority For Cross-Border Transmission L"
+    ],
+    "macro": []
+  },
+  "published": {}
+}
