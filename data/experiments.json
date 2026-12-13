@@ -86,7 +86,12 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "self_change": "C2",
-      "started_on": "2026-12-13"
+      "started_on": "2026-12-13",
+      "latest": {
+        "on": "2026-12-13",
+        "arms": {},
+        "guard": {}
+      }
     },
     {
       "id": "E3",
