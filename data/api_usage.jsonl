@@ -44,3 +44,9 @@
 {"ts": "2026-12-11T06:23:17.288731+00:00", "model": "claude-haiku-5-5", "purpose": "stock_lens_copy", "input_tokens": 1161, "output_tokens": 549, "est_usd": 0.00391}
 {"ts": "2026-12-12T06:20:32.578451+00:00", "model": "claude-haiku-5-5", "purpose": "stock_lens_copy", "input_tokens": 1142, "output_tokens": 538, "est_usd": 0.00383}
 {"ts": "2026-12-13T05:01:18.196281+00:00", "model": "claude-haiku-5-5", "purpose": "stock_lens_copy", "input_tokens": 1126, "output_tokens": 632, "est_usd": 0.00429}
+{"ts": "2026-12-13T11:01:28.368979+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 2370, "output_tokens": 3555, "est_usd": 0.02014}
+{"ts": "2026-12-13T11:01:42.126708+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 1852, "output_tokens": 1263, "est_usd": 0.00817}
+{"ts": "2026-12-13T11:02:54.066655+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 4336, "output_tokens": 10391, "est_usd": 0.16887}
+{"ts": "2026-12-13T11:03:06.911998+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 1599, "output_tokens": 1936, "est_usd": 0.03384}
+{"ts": "2026-12-13T11:03:37.685794+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 2297, "output_tokens": 2836, "est_usd": 0.01648}
+{"ts": "2026-12-13T11:04:39.297338+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 3798, "output_tokens": 9472, "est_usd": 0.15347}

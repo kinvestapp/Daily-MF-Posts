@@ -1,0 +1,45 @@
+{
+  "hook": "scarcity_of_time",
+  "topic": "Freelancers and gig workers in Chennai: keeping a SIP with irregular income",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "judge_note": "A real freelancer moment with a curiosity gap, easy to read in one second, though not very Chennai-specific.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "Cheque landed after three months. Now what?",
+      "subhead": "Set aside a fixed slice the same day. Let your SIP follow.",
+      "icon": "clock"
+    },
+    {
+      "kind": "value",
+      "title": "SIPs can work around irregular income",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Pick a smart date",
+          "text": "Pick a SIP date after cheques usually land. Top up with lump sums anytime."
+        },
+        {
+          "title": "Start small, stay steady",
+          "text": "Rs 1,000 or Rs 2,500. The habit matters more than the amount."
+        },
+        {
+          "title": "Pause if needed",
+          "text": "Many fund houses let you pause a SIP. Check your fund's rules first."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your freelancer friend.",
+      "cta": "The one who says 'I will start when income steadies.'",
+      "footnote": "Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Irregular cheque, regular saving habit.\n\nEven a small fixed slice, set aside the same day, builds the routine.\n\nWhat's your trigger, project end or account alert?\n\n#Freelance #SIP #Chennai #MoneyHabits #NammaChennai #ChennaiFamilies #SelfEmployed",
+  "translation_en": ""
+}

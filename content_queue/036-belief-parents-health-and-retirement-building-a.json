@@ -1,0 +1,45 @@
+{
+  "hook": "belief",
+  "topic": "Parents' health and retirement: building a calm plan step by step",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "SALARY DAY",
+  "hook_score": 8,
+  "judge_note": "A specific family scene (Paati and the 5th) with a gentle challenge in Tanglish. It feels local and personal without any fear.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "Paati oru 5th-um miss pannadhillai. Neenga?",
+      "subhead": "Amma Appa-voda nimmadhiyaana varushangalukku, maadha maadham oru chinna step. Neenga ready-aa?",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three quiet moves parents respect",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Pick a date",
+          "text": "The 5th, the 10th, salary day. Same date monthly. Note it where you'll see it."
+        },
+        {
+          "title": "Start small. Stay consistent.",
+          "text": "Rs 500, 1000 or 2000. Rhythm matters more than the amount. Keep every month."
+        },
+        {
+          "title": "Review once a year",
+          "text": "Once a year, check: does this still fit my parents' timeline and needs?"
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to the 'next month' sibling.",
+      "cta": "Save and share when salary lands.",
+      "footnote": "An idea, not advice. Discuss your parents' timeline with family first."
+    }
+  ],
+  "caption": "Salary vandhachu.\n\n5th fix pannitteengala? The savers we know don't post about it. They just never skip.\n\nWhat date does your family use?\n\n#Chennai #NammaChennai #TamilNadu #ChennaiFamilies #MoneyHabits #Discipline",
+  "translation_en": "Headline: Paati never missed a single 5th. What about you? Subhead: For Amma and Appa's peaceful years, one small step every month. Are you ready? Caption line 1: Salary has come. Have you fixed the 5th?"
+}

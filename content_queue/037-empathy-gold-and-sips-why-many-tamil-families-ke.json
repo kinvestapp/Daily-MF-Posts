@@ -1,0 +1,45 @@
+{
+  "hook": "empathy",
+  "topic": "Gold and SIPs: why many Tamil families keep both, explained neutrally",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 7,
+  "judge_note": "Names real pressures (rent, wedding gold, parents) and reframes them as 'thinking ahead'.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "Rent, bills, wedding gold. You are still thinking ahead.",
+      "subhead": "Worried about parents' health and kids' college? A small start is still a start.",
+      "icon": "home"
+    },
+    {
+      "kind": "value",
+      "title": "Start even when budgets feel tight",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Any amount counts",
+          "text": "Many funds allow small SIPs. Check the minimum, then start with what suits you."
+        },
+        {
+          "title": "Pause if needed",
+          "text": "Unexpected cost? Many fund houses let you pause a SIP and restart later. Check rules."
+        },
+        {
+          "title": "Emergency fund first",
+          "text": "Keep a few months of expenses in savings before investing. SIP is for longer goals."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next tight month.",
+      "cta": "Feeling you cannot afford to invest? Read this again.",
+      "footnote": "Start with what suits your budget. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Tight budget, real worry, small start.\n\nRs 500 a month is not nothing. It shows you are thinking ahead.\n\nWhat amount feels doable for you right now?\n\n#MoneyHabits #SIP #Chennai #ChennaiFamilies #TamilNadu #NammaChennai #BudgetSmartly",
+  "translation_en": ""
+}

@@ -1,0 +1,45 @@
+{
+  "hook": "surprise_fact",
+  "topic": "Gold and SIPs: why many Tamil families keep both, explained neutrally",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "judge_note": "Amma's gold chain next to a SIP is a warm, local scene, and the headline is written in Tanglish.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Ammavoda gold chain, ungal SIP. Rendukkum idam irukku.",
+      "subhead": "Gold anbukku, SIP naalaikku. Neenga rendaiyum plan pannalaam.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Gold and SIPs serve different needs",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Gold: familiar and personal",
+          "text": "Many families hold it for weddings and festivals. Value moves with gold prices."
+        },
+        {
+          "title": "SIP: steady monthly investing",
+          "text": "Units can be redeemed on business days. Some funds charge exit load; check first."
+        },
+        {
+          "title": "Not rivals, different jobs",
+          "text": "Many families keep both. Decide each goal's role before choosing."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send to the friend torn between both.",
+      "cta": "The one buying gold and wondering about SIPs.",
+      "footnote": "Both can have a place. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Deepavalikku gold, 5th thethikku SIP.\n\nNamma veetula rendum irukku. Amma's tradition and your plan can share one household budget.\n\nWhat does your family balance?\n\n#Gold #SIP #TamilNadu #Deepavali #MoneyHabits #NammaChennai #ChennaiFamilies",
+  "translation_en": "Amma's gold chain, your SIP. There is room for both. Gold for love, SIP for tomorrow. You can plan both. Gold for Deepavali, SIP on the 5th. Both are there in our home."
+}
