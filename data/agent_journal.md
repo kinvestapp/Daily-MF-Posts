@@ -102,3 +102,7 @@ touching the content or the Reel itself, so E1 stays a clean test of the opening
 **Data showed:** E1 reel_opening: no data yet; E2 lang: no data yet; E9 reel_slot: no data yet
 **Decided:** nothing cleared the decision rule
 **Belief now:** the defaults in data/experiments.json (reel_opening=slide_zoom, lang_tanglish_share=0.34, reel_slot=morning).
+
+## 2026-12-14: self-change decisions (automatic)
+
+- next self-change: C5 Share Reels to the main feed

@@ -28,7 +28,7 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "latest": {
-        "on": "2026-12-13",
+        "on": "2026-12-14",
         "arms": {},
         "guard": {}
       },
@@ -58,7 +58,7 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "latest": {
-        "on": "2026-12-13",
+        "on": "2026-12-14",
         "arms": {},
         "guard": {}
       }
@@ -88,7 +88,7 @@
       "self_change": "C2",
       "started_on": "2026-12-13",
       "latest": {
-        "on": "2026-12-13",
+        "on": "2026-12-14",
         "arms": {},
         "guard": {}
       }
@@ -172,16 +172,16 @@
     "champion": "midnight_gold",
     "arms": {
       "midnight_gold": {
-        "posts": 26,
-        "total_reach": 150,
-        "observed_mean": 5.77,
-        "estimate": 4.25,
+        "posts": 28,
+        "total_reach": 158,
+        "observed_mean": 5.64,
+        "estimate": 4.24,
         "ci90": [
-          3.19,
-          5.59
+          3.25,
+          5.47
         ],
         "unit": "accounts per post (typical)",
-        "p_best": 0.802,
+        "p_best": 0.803,
         "verdict": "baseline"
       },
       "warm_saffron": {
@@ -191,11 +191,11 @@
         "estimate": 2.68,
         "ci90": [
           0.8,
-          6.51
+          6.52
         ],
         "unit": "accounts per post (typical)",
-        "p_best": 0.198,
-        "p_beats_baseline": 0.198,
+        "p_best": 0.197,
+        "p_beats_baseline": 0.197,
         "verdict": "not enough evidence"
       }
     },
