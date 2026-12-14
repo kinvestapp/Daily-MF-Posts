@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "symbol": "UNITDSPR",
+  "name": "United Spirits Limited",
+  "valuation": {
+    "fair_value": 262.86,
+    "models": {
+      "Graham": 260.91,
+      "P/E multiple": 1066.5,
+      "DCF": 264.82
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.0,
+    "sector_pe": 45,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -81.6,
+    "ratio": 5.445770601488081
+  },
+  "images": [
+    "public/stock_lens/2026-12-14/slide_1.jpg",
+    "public/stock_lens/2026-12-14/slide_2.jpg",
+    "public/stock_lens/2026-12-14/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "United Spirits trades at a P/E of 60.4 against an industry 45, with revenue growth at just 2.9%. Strong ROE and low debt, but the price is running ahead of the numbers. Swipe for the full breakdown.\n\n📊 CMP ₹1,431.5 | Fair value (model) ₹262.86 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#Investing #StockMarketIndia #UnitedSpirits #IndianStocks #FinTech #Finance #ValueInvesting #Markets",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "United Spirits Share Price, Stock Price Today - NSE/BSE Live",
+      "Radico Khaitan, United Spirits among other liquor shares to remain in focus as Delhi govt approves n"
+    ],
+    "sector": [
+      "Pernod Ricard SA (PRNDY) stock price, news, quote and history",
+      "Pernod Ricard SA (PER.DE) Stock Price, News, Quote & History"
+    ],
+    "macro": [
+      "Foreign investors return to India but its economy faces fresh challenges"
+    ]
+  },
+  "published": {}
+}
