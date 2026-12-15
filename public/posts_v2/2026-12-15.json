@@ -52,7 +52,7 @@
   "format": "carousel_3",
   "theme": "midnight_gold",
   "reel": "public/posts_v2/2026-12-15/reel.mp4",
-  "reel_audio": "bright-start.m4a",
+  "reel_audio": "calm-growth.m4a",
   "variants": {
     "reel_opening": "kinetic_hook",
     "reel_slot": "morning"
