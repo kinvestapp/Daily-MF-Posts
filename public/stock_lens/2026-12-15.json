@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "symbol": "BANKINDIA",
+  "name": "Bank of India",
+  "valuation": {
+    "fair_value": 426.04,
+    "models": {
+      "Graham": 357.43,
+      "P/E multiple": 494.64,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 18,
+    "key": "under",
+    "label": "Below model value",
+    "style": "soft",
+    "gap_pct": 144.3,
+    "ratio": 0.40933254466542895
+  },
+  "images": [
+    "public/stock_lens/2026-12-15/slide_1.jpg",
+    "public/stock_lens/2026-12-15/slide_2.jpg",
+    "public/stock_lens/2026-12-15/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Bank of India at 6.3x P/E vs 18x industry. 14.1% ROE, 17.4% revenue growth, stock up 23% in a year. Is this a PSU bank discount that's about to close, or a value trap? Swipe through the numbers and the big picture.\n\n📊 CMP ₹174.39 | Fair value (model) ₹426.04 | Below model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #BankOfIndia #PSUBanks #IndianStocks #ValueInvesting #StockMarketIndia #InvestingForBeginners #FinTechIndia #SharePriceIndia #Fundamentals",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Bank of India Share Price - Live NSE: BANKINDIA Stock Price & Chart",
+      "PSU Bank Stocks End Mixed as Central Bank of India Gains Nearly 6% While PNB and SBI Shares Slip"
+    ],
+    "sector": [
+      "State Bank of India (SBIN.NS) stock price, news, quote and history",
+      "SBI and PFRDA organise special outreach programme on Atal Pension Yojana in Guwahati"
+    ],
+    "macro": [
+      "Weekly Review: Global equity markets under pressure, India holds firm on domestic buying"
+    ]
+  },
+  "published": {}
+}
