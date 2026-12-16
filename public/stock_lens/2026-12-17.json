@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-17",
+  "symbol": "LODHA",
+  "name": "Lodha Developers Limited",
+  "valuation": {
+    "fair_value": 425.71,
+    "models": {
+      "Graham": 496.99,
+      "P/E multiple": 1517.95,
+      "DCF": 354.42
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.18,
+    "sector_pe": 35,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -65.9,
+    "ratio": 2.9339520807660344
+  },
+  "images": [
+    "public/stock_lens/2026-12-17/slide_1.jpg",
+    "public/stock_lens/2026-12-17/slide_2.jpg",
+    "public/stock_lens/2026-12-17/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Lodha Developers: solid growth, healthy ROE and a sector riding real tailwinds. But our model puts fair value at Rs 425.71 vs a Rs 1,249 share price. Strong business, stretched price. Swipe for the numbers and the big picture.\n\n📊 CMP ₹1,249.0 | Fair value (model) ₹425.71 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #IndianStocks #LodhaDevelopers #RealEstate #StockMarketIndia #Investing #Fintech #PersonalFinance #GenZInvestors",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Lodha Developers (BSE:543287) - Stock Analysis",
+      "Stock Picks Today: BEL, Data Patterns, Titan, Dixon Tech, Paytm And More On Brokerages' Radar"
+    ],
+    "sector": [
+      "India's Real Estate Market In 2027: Five Trends Homebuyers Should Watch",
+      "Year-ender 2026: Japanese investors deepen India real estate bet, Mumbai emerges as key destination "
+    ],
+    "macro": [
+      "India FX derivatives volumes shrink after RBI's rupee-support move"
+    ]
+  },
+  "published": {}
+}
