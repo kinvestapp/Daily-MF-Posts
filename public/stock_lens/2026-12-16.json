@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-16",
+  "symbol": "DLF",
+  "name": "DLF Limited",
+  "valuation": {
+    "fair_value": 396.59,
+    "models": {
+      "Graham": 276.23,
+      "P/E multiple": 645.4,
+      "DCF": 268.15
+    },
+    "used": [
+      "DCF",
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.0,
+    "sector_pe": 35,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -50.4,
+    "ratio": 2.0156643427096963
+  },
+  "images": [
+    "public/stock_lens/2026-12-16/slide_1.jpg",
+    "public/stock_lens/2026-12-16/slide_2.jpg",
+    "public/stock_lens/2026-12-16/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "DLF at ₹799 vs our ₹397 fair value estimate. Strong brand, light debt, but falling revenue and a rich 43x P/E raise the bar. Swipe for the numbers and the big picture behind the price. Not a buy or sell call, just a lens to think with.\n\n📊 CMP ₹799.4 | Fair value (model) ₹396.59 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#IndianStocks #DLF #RealEstate #StockMarket #InvestingIndia #FinTok #ValueInvesting #MutualFunds #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "DLF Share Price, Stock Price Today - NSE/BSE Live",
+      "PPFAS Mutual Fund Cuts Cash Holdings to 7.5%. DLF, Medi Assist and AIA Engineering Among Recent Buys"
+    ],
+    "sector": [
+      "Can Industrial Parks Create India's Next Real Estate Growth Corridors?",
+      "India's Real Estate Market In 2027: Five Trends Homebuyers Should Watch"
+    ],
+    "macro": [
+      "NITI Aayog Launches Tenth Edition of “Trade Watch Quarterly”"
+    ]
+  },
+  "published": {}
+}
