@@ -72,6 +72,19 @@
         "why": "content library, not a behaviour change by itself; nothing renders or publishes until the owner approves the first post (A3) and the pending SEBI advertisement-code review (A4) is resolved. The content is evaluated by experiments E10 to E14."
       },
       "rollback": "Set anjali_templates=false in config/flags.json (the default). The templates and library are inert data; the daily pipeline never reads them. To remove entirely, delete content/, templates/ and agent_v2/anjali*.py."
+    },
+    {
+      "id": "C11",
+      "title": "Fund-category explainer format and fund-content rules (no AMC or scheme names, no fund calls, contributions only, labelled hypothetical splits)",
+      "flag": "fund_explainer",
+      "status": "off",
+      "shipped": "2026-12-17",
+      "metric": "saves",
+      "evaluation": {
+        "type": "none",
+        "why": "a compliance format and linter: judged by owner review, not by reach. The explainer carousel joins the save-bait tests once approved."
+      },
+      "rollback": "Set fund_explainer=false in config/flags.json (the default): the explainer template cannot be published. agent_v2/fund_rules.py only blocks content, so it has nothing to roll back; delete templates/fund_category_explainer.yaml to remove the format."
     }
   ],
   "backlog": [

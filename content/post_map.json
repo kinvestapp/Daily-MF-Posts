@@ -75,6 +75,31 @@
       "en"
     ]
   },
+  "fund_category_explainer.mixed_asset": {
+    "template": "fund_category_explainer",
+    "format": "carousel",
+    "hooks": [
+      "curiosity",
+      "surprise",
+      "authority",
+      "relief",
+      "contrarianism",
+      "belief"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "payoff",
+      "micro_payoffs",
+      "save_bait",
+      "share_trigger",
+      "call_to_action"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
   "reel_anjali_30s": {
     "template": "reel_anjali_30s",
     "format": "reel",

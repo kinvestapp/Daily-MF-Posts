@@ -1,0 +1,39 @@
+# Fund-category explainer: the only approved format for fund-related content. Replaces any request to name a
+# fund, show a fund, or show past performance. Enforced by agent_v2/fund_rules.py.
+version: 1
+rules:
+  - Explain categories generically ("what a mixed-asset category fund usually holds").
+  - Hypothetical splits only, labelled "Hypothetical category split, not any fund or recommendation" and "For illustration only".
+  - Contributions only (Rs 500 x 12 = Rs 6,000 invested). Never returns, CAGR, growth projections or past performance.
+  - A "questions to ask before choosing any fund" checklist instead of recommendations.
+  - Never name an AMC or scheme. Never "buy", "sell", "best", "top", "pick" or "recommend" about a fund.
+labels:
+  split: "Hypothetical category split, not any fund or recommendation"
+  illustration: "For illustration only"
+# Generic, "usually" wording. Category names are SEBI category names, not scheme names.
+categories:
+  mixed_asset:
+    name: Multi asset allocation (a mixed-asset category)
+    usually_holds: More than one asset type, usually equity, debt and gold together.
+  large_cap:
+    name: Large cap
+    usually_holds: Shares of very large listed companies.
+  flexi_cap:
+    name: Flexi cap
+    usually_holds: Shares of companies of any size, in proportions the fund manager decides.
+  index:
+    name: Index fund
+    usually_holds: The same shares as a market index, in the same proportions, without choosing shares one by one.
+  liquid:
+    name: Liquid
+    usually_holds: Very short-term debt instruments.
+  gold:
+    name: Gold fund of funds or gold ETF
+    usually_holds: Gold, through units that track the price of gold.
+questions_before_choosing_any_fund:
+  - What is my goal, and when will I need this money?
+  - What does this category usually hold?
+  - How much up and down can I sit through without stopping?
+  - What are the costs, such as the expense ratio and exit load?
+  - Have I read the scheme information document?
+  - Who will I ask when I have a question later?

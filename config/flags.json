@@ -4,5 +4,6 @@
   "theme_test": false,
   "kinetic_reel": true,
   "reel_evening_slot": true,
-  "anjali_templates": false
+  "anjali_templates": false,
+  "fund_explainer": false
 }

@@ -98,7 +98,7 @@ segments:
     on_screen: "Start at 25 or at 35, same Rs 500 a month, until 60. What you put in: Rs 500 x 12 x 35 = Rs 2,10,000 vs Rs 500 x 12 x 25 = Rs 1,50,000."
     tanglish: "25-la start or 35-la start, adhe Rs 500 maasam, 60 varaikkum. Neenga podra amount: Rs 500 x 12 x 35 = Rs 2,10,000 vs Rs 500 x 12 x 25 = Rs 1,50,000."
     labels:
-      - "Your contributions only, not returns"
+      - "Your contributions only"
       - "For illustration only"
     visual: {image: two_calendars, motion: "two coin piles grow, counter shows contributions only"}
   - id: s09
