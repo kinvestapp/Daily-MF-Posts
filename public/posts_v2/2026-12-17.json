@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "hook": "surprise_fact",
+  "topic": "Gold and SIPs: why many Tamil families keep both, explained neutrally",
+  "segment": "chennai_tn",
+  "queue_id": "035-surprise_fact-gold-and-sips-why-many-tamil-families-ke",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "translation_en": "Amma's gold chain, your SIP. There is room for both. Gold for love, SIP for tomorrow. You can plan both. Gold for Deepavali, SIP on the 5th. Both are there in our home.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Ammavoda gold chain, ungal SIP. Rendukkum idam irukku.",
+      "subhead": "Gold anbukku, SIP naalaikku. Neenga rendaiyum plan pannalaam.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Gold and SIPs serve different needs",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Gold: familiar and personal",
+          "text": "Many families hold it for weddings and festivals. Value moves with gold prices."
+        },
+        {
+          "title": "SIP: steady monthly investing",
+          "text": "Units can be redeemed on business days. Some funds charge exit load; check first."
+        },
+        {
+          "title": "Not rivals, different jobs",
+          "text": "Many families keep both. Decide each goal's role before choosing."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send to the friend torn between both.",
+      "cta": "The one buying gold and wondering about SIPs.",
+      "footnote": "Both can have a place. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Deepavalikku gold, 5th thethikku SIP.\n\nNamma veetula rendum irukku. Amma's tradition and your plan can share one household budget.\n\nWhat does your family balance?\n\n#Gold #SIP #TamilNadu #Deepavali #MoneyHabits #NammaChennai #ChennaiFamilies",
+  "caption_full": "Deepavalikku gold, 5th thethikku SIP.\n\nNamma veetula rendum irukku. Amma's tradition and your plan can share one household budget.\n\nWhat does your family balance?\n\n#Gold #SIP #TamilNadu #Deepavali #MoneyHabits #NammaChennai #ChennaiFamilies\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-17/2026-12-17-1.jpg",
+    "public/posts_v2/2026-12-17/2026-12-17-2.jpg",
+    "public/posts_v2/2026-12-17/2026-12-17-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-17/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "kinetic_hook",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
