@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-18",
+  "symbol": "BLUESTARCO",
+  "name": "Blue Star Limited",
+  "valuation": {
+    "fair_value": 651.1,
+    "models": {
+      "Graham": 314.95,
+      "P/E multiple": 987.24,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -62.9,
+    "ratio": 2.6945339671833066
+  },
+  "images": [
+    "public/stock_lens/2026-12-18/slide_1.jpg",
+    "public/stock_lens/2026-12-18/slide_2.jpg",
+    "public/stock_lens/2026-12-18/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Blue Star is a quality business with 21% revenue growth and low debt, but it trades at 67.5x earnings vs an industry 38x. Our model puts fair value well below the current price, so the premium needs a lot to go right. Tracking the AC demand story and input costs closely.\n\n📊 CMP ₹1,754.4 | Fair value (model) ₹651.1 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#Investing #StockMarketIndia #BlueStar #IndianStocks #Fundamentals #ValueInvesting #Fintech #Nifty #GenZInvestors #KInvestLens",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Strong AC demand, easing input costs to drive volume gains for Blue Star",
+      "Blue Star Infotech Ltd – Share Price, Fundamentals & Ratios"
+    ],
+    "sector": [
+      "The real money-makers of India’s building boom: From small construction material shop to family empi",
+      "India, Israel conclude another round of talks for FTA"
+    ],
+    "macro": [
+      "Pre-Market 16 December 2026: GIFT Nifty Points to Weak Start; India-EU FTA, Crude Oil and Global Cue"
+    ]
+  },
+  "published": {}
+}
