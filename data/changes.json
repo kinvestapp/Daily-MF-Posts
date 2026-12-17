@@ -124,6 +124,19 @@
         "why": "the flag only allows the queued experiments to start; each experiment is judged on its own metric by the v3 decision rule. They also wait for owner review of their templates and for the SEBI advertisement-code review."
       },
       "rollback": "Set anjali_experiments=false in config/flags.json (the default): start_queued never starts E10 to E14 and running ones stop receiving assignments. The registry entries can stay; mark them status 'cancelled' to remove them from reports."
+    },
+    {
+      "id": "C15",
+      "title": "Anjali 3-episode series version of 'Where does the Rs 500 go?'",
+      "flag": "anjali_series",
+      "status": "off",
+      "shipped": "2026-12-17",
+      "metric": "follows",
+      "evaluation": {
+        "type": "none",
+        "why": "content format; evaluated against the single 30 s Reel by experiment E11 once its metric is settled (approval A7)."
+      },
+      "rollback": "Set anjali_series=false in config/flags.json (the default): can_publish refuses every episode. Delete templates/reel_anjali_series.yaml to remove it."
     }
   ],
   "backlog": [

@@ -8,5 +8,6 @@
   "fund_explainer": false,
   "profile_disclosure_check": false,
   "fund_rules_all_content": false,
-  "anjali_experiments": false
+  "anjali_experiments": false,
+  "anjali_series": false
 }

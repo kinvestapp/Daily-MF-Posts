@@ -111,3 +111,31 @@ touching the content or the Reel itself, so E1 stays a clean test of the opening
 **Data showed:** E1 reel_opening: no data yet; E2 lang: no data yet; E9 reel_slot: no data yet
 **Decided:** nothing cleared the decision rule
 **Belief now:** the defaults in data/experiments.json (reel_opening=slide_zoom, lang_tanglish_share=0.34, reel_slot=morning).
+
+## 2026-12-17: Anjali content series (session addendum to v3)
+
+**Checked first:** Phase 0 is merged and working: Facebook rows carry real values through the Page token, and
+lateness_min has stayed under 2 minutes since the clock (the 311-minute rows are the 12 Dec catch-up).
+
+**Built:** the hook (16) and term (12) libraries as data; frozen specs for Anjali and K that point at the existing
+reference art; illustration prompts; the 30 s Reel, its 3-episode series, the checklist carousel and the
+fund-category explainer as templates; a linter and publish gate for them; the profile disclosure check; the
+pending-regulation hold; a tax placeholder; experiments E10 to E14. Every behaviour is behind a flag that is off.
+
+**Why this shape:** the brief says nothing Anjali publishes before the owner reviews the first post and before the
+SEBI advertisement-code consultation is resolved, so templates are data and `can_publish` is the only door. Fund
+content can only be generic category explainers, so the linter fails names, calls, returns and stray percentages
+rather than trusting the copy.
+
+**Found on the way:**
+- The frozen v3 linter bans "regulated by SEBI", so the authority line reads "In India, SEBI regulates mutual funds."
+  The owner should confirm this wording during review.
+- Instagram reports neither follows nor follower/non-follower reach for single Reels. E12 and E14 judge on total
+  reach as the proxy (as E2 does); E11 is blocked until the owner chooses a proxy (A7). The 3-second hold for E10
+  comes from reels_skip_rate.
+- With fund_rules_all_content on, queued posts 027 (ELSS) and 030 (tax) would be skipped as tax content.
+- `learnings.md` does not exist in the repository; the compliance rules came from this plan's "Never change".
+- The registered name for the profile check is not in the repository (A5).
+
+**Waiting on the owner:** A3 first-post review, A4 SEBI consultation status, A5 registered name, A6 tax format,
+A7 metric for E11. Approvals go out in the weekly report email.

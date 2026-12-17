@@ -136,5 +136,72 @@
       "en",
       "tanglish"
     ]
+  },
+  "reel_anjali_series.ep1": {
+    "template": "reel_anjali_series",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "empathy",
+      "social_proof"
+    ],
+    "terms": [
+      "hook",
+      "pattern_interrupt",
+      "text_overlay",
+      "open_loop",
+      "series_format",
+      "loop"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "reel_anjali_series.ep2": {
+    "template": "reel_anjali_series",
+    "format": "reel",
+    "hooks": [
+      "contrarianism",
+      "surprise",
+      "authority",
+      "nostalgia",
+      "pride"
+    ],
+    "terms": [
+      "hook",
+      "micro_payoffs",
+      "text_overlay",
+      "payoff",
+      "series_format",
+      "save_bait"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "reel_anjali_series.ep3": {
+    "template": "reel_anjali_series",
+    "format": "reel",
+    "hooks": [
+      "envy",
+      "softened_fomo",
+      "curiosity",
+      "scarcity",
+      "belief",
+      "hope"
+    ],
+    "terms": [
+      "hook",
+      "text_overlay",
+      "payoff",
+      "call_to_action",
+      "loop",
+      "save_bait",
+      "share_trigger",
+      "series_format"
+    ],
+    "languages": [
+      "en"
+    ]
   }
 }

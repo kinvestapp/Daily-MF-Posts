@@ -47,7 +47,7 @@ scenes:
     used_by: [reel_anjali_30s.s09, reel_anjali_series.ep3.s03]
     scene: Anjali at a laptop with a cup of filter coffee, relaxed, as if joining a call (blank screen); K waving.
   - id: marina_horizon
-    used_by: [reel_anjali_30s.s10, reel_anjali_30s.s11, reel_anjali_series.ep3.s04]
+    used_by: [reel_anjali_30s.s10, reel_anjali_30s.s11, reel_anjali_series.ep3.s02, reel_anjali_series.ep3.s04]
     scene: Anjali on Marina beach at sunrise holding one coin, looking at the horizon; K beside her footprints in the sand.
   - id: checklist_desk
     used_by: [checklist_carousel]
