@@ -32,13 +32,22 @@ def test_planned_waves_never_run_more_than_two_on_the_slice():
         assert len(live) <= 2, (d, [e["id"] for e in live])
 
 
-def test_nothing_starts_while_templates_are_pending_review():
+def test_only_experiments_on_approved_templates_start():
+    """Owner switched the experiments on (2026-12-17). E10 uses only the approved Reel and starts; the others
+    still wait for template review (E13, E14, E11) or for E2 (E12)."""
     d = copy.deepcopy(REG)
     experiments.start_queued(d, "2099-01-01")
-    assert all(e["status"] == "queued" for e in d["experiments"] if e["id"] in NEW)
+    started = {e["id"] for e in d["experiments"] if e["id"] in NEW and e["status"] == "running"}
+    assert "E10" in started and not started & {"E11", "E12", "E13", "E14"}
     reasons = " ".join(experiments.gate_reasons(NEW["E13"], d))
     assert "template checklist_carousel pending compliance review" in reasons
-    assert "flag anjali_experiments is off" in " ".join(experiments.gate_reasons(NEW["E10"], d))
+    with_flag_off = copy.deepcopy(REG)
+    import os
+    os.environ["FLAG_ANJALI_EXPERIMENTS"] = "0"
+    try:
+        assert "flag anjali_experiments is off" in " ".join(experiments.gate_reasons(NEW["E10"], with_flag_off))
+    finally:
+        del os.environ["FLAG_ANJALI_EXPERIMENTS"]
 
 
 def test_slice_limit_is_two(monkeypatch):

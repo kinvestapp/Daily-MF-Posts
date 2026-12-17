@@ -221,7 +221,7 @@ def judge(path=None, rows=None, today=None):
     """Judge every running experiment, start queued ones. Returns human-readable decisions."""
     today = today or datetime.date.today().isoformat()
     d = load(path)
-    rows = rows if rows is not None else learner.load_posts()
+    rows = rows if rows is not None else learner.load_posts(slice_="*")
     decisions = []
     for e in running(d):
         status, result, keep = judge_one(e, rows, today)

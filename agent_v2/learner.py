@@ -31,8 +31,11 @@ RATE_METRICS = {"saves": "saved", "shares": "shares", "follows": "follows", "pro
 
 
 # ---------------------------------------------------------------- data
-def load_posts(path=None, platform="instagram", fmt=None, include_backfill=False):
-    """One row per media item (its most mature snapshot). Rows without reach are skipped."""
+def load_posts(path=None, platform="instagram", fmt=None, include_backfill=False, slice_=None):
+    """One row per media item (its most mature snapshot). Rows without reach are skipped.
+
+    slice_: None = the daily pipeline's posts only (rows with no slice, so Anjali Reels do not skew hook, theme
+    and timing stats); "*" = every row (experiment judging, which matches slices itself); else that slice."""
     path = Path(path) if path else METRICS
     best = {}
     if not path.exists():
@@ -46,6 +49,8 @@ def load_posts(path=None, platform="instagram", fmt=None, include_backfill=False
         if fmt and r.get("format") != fmt:
             continue
         if r.get("backfill") and not include_backfill:
+            continue
+        if slice_ != "*" and r.get("slice") != slice_:
             continue
         cur = best.get(r["media_id"])
         if cur is None or WINDOW_PREF.get(r["window"], 0) > WINDOW_PREF.get(cur["window"], 0):

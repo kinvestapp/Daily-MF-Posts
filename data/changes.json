@@ -62,7 +62,7 @@
     },
     {
       "id": "C10",
-      "title": "Anjali content library and templates (hooks, terms, characters, 30 s Reel, checklist carousel)",
+      "title": "Anjali content library and templates (hooks, terms, characters, 30 s Reel, checklist carousel); Reel renderer and manual publisher (agent_v2/anjali_reel.py, 'Anjali Reel' workflow)",
       "flag": "anjali_templates",
       "status": "kept",
       "shipped": "2026-12-17",
@@ -71,7 +71,7 @@
         "type": "none",
         "why": "content library, not a behaviour change by itself; nothing renders or publishes until the owner approves the first post (A3) and the pending SEBI advertisement-code review (A4) is resolved. The content is evaluated by experiments E10 to E14."
       },
-      "rollback": "Set anjali_templates=false in config/flags.json (the default). The templates and library are inert data; the daily pipeline never reads them. To remove entirely, delete content/, templates/ and agent_v2/anjali*.py.",
+      "rollback": "Set anjali_templates=false in config/flags.json (the default). The templates and library are inert data; the daily pipeline never reads them. To remove entirely, delete content/, templates/ and agent_v2/anjali*.py. With the flag off, anjali_gate.can_publish refuses to publish and the 'Anjali Reel' workflow (person-started only) stops at the gate; tools/anjali_illustrations.py and public/anjali/ can stay.",
       "decided_on": "2026-12-17",
       "result": "Owner approved the first Anjali Reel (A3); flag on so the gate can open for approved templates."
     },
@@ -120,14 +120,15 @@
       "id": "C14",
       "title": "Anjali experiments E10 to E14 (opening, format, language, hashtags, single vs series) with slice limit and compliance gate",
       "flag": "anjali_experiments",
-      "status": "off",
+      "status": "kept",
       "shipped": "2026-12-17",
       "metric": "see each experiment",
       "evaluation": {
         "type": "none",
         "why": "the flag only allows the queued experiments to start; each experiment is judged on its own metric by the v3 decision rule. They also wait for owner review of their templates and for the SEBI advertisement-code review."
       },
-      "rollback": "Set anjali_experiments=false in config/flags.json (the default): start_queued never starts E10 to E14 and running ones stop receiving assignments. The registry entries can stay; mark them status 'cancelled' to remove them from reports."
+      "rollback": "Set anjali_experiments=false in config/flags.json (the default): start_queued never starts E10 to E14 and running ones stop receiving assignments. The registry entries can stay; mark them status 'cancelled' to remove them from reports.",
+      "owner_decision": "2026-12-17: owner asked to switch the experiments on"
     },
     {
       "id": "C15",

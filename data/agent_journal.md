@@ -164,3 +164,22 @@ pipeline already posted (no double posting); `media_publish` is never retried, a
 - Fund rules on for all content (`fund_rules_all_content`). The already-published queue posts 027 (ELSS) and 030
   (tax) moved to `content_queue/retired/`, as earlier used posts were, so the frozen queue test keeps passing.
 - PR stays single.
+
+## 2026-12-17: Anjali Reel renderer; experiments switched on (owner)
+
+- `agent_v2/anjali_reel.py` renders the approved `reel_anjali_30s`: 1080x1920 frames drawn in code (header and
+  logo, the scene illustration, the overlay line in the illustration's reserved bottom quarter, code-drawn split
+  bars and labels, the footer and disclaimer on every frame above the Reels caption zone), one ffmpeg clip per
+  segment with its exact timing, the E10 opening on the first second, a royalty-free track. Meta goes to
+  `public/anjali/<date>.json` with slice `anjali`, so insights collects its metrics and only the Anjali
+  experiments judge it (the learner now keeps Anjali rows out of the daily post's hook, theme and timing stats).
+- Illustrations come from `tools/anjali_illustrations.py`, outside the agent: the frozen compliance test bans
+  image-model clients in `agent_v2`. Gemini (existing `GEMINI_API_KEY`), 8 scenes once, then reused and
+  committed in `assets/anjali/scenes/` for the owner to look at.
+- Workflow "Anjali Reel" runs only when a person starts it. Step 1 (publish=false): illustrations, render,
+  artifact and commit. Step 2 (publish=true): `anjali_gate.can_publish(manual=True)` then upload and a single
+  `media_publish`, never retried; a failed upload is safe to re-run.
+- Owner asked to switch the experiments on: `anjali_experiments` true, E10 (opening) starts now. E13 and E14 wait
+  for the checklist carousel review, E11 for the series review, E12 for E2 to finish.
+- Gap: each arm needs at least 5 Reels and 300 reach to call a winner, and there is one approved Anjali story.
+  Reposting the same Reel 10 times is not a fair test, so more stories need writing and owner review.

@@ -204,6 +204,10 @@ disclosure check (registered name + ARN on both home pages) stops all publishing
 Windows are the latest end dates (28 days); a test ends earlier if the decision rule is met. Nothing starts before
 the gates open, so real dates move with the owner's reviews.
 
+**Publishing (2026-12-17):** `agent_v2/anjali_reel.py` renders the approved Reel; the person-started "Anjali Reel"
+workflow renders first (artifact plus commit for review), then publishes with publish=true through
+`anjali_gate.can_publish`. Experiments are switched on; E10 is the first to run.
+
 ## Status
 
 | Phase | State |

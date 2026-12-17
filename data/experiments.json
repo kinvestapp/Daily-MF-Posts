@@ -188,7 +188,7 @@
       ],
       "assignment": "render time, alternating within language",
       "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept; guard: motion_first must not be a reach loser",
-      "start": "2027-01-11",
+      "start": "2026-12-17",
       "planned_end": "2027-02-08",
       "wave": 1,
       "status": "queued",
