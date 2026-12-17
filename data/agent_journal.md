@@ -151,3 +151,16 @@ existing `META_*` ones, so no new secret is required.
 pipeline already posted (no double posting); `media_publish` is never retried, and a timeout is recorded as
 `unknown_timeout` for a person to check.
 **Cost:** one or two Haiku calls a day (about $0.01 a day), inside the shared $6 monthly cap, also in dry run.
+
+## 2026-12-17: owner decisions on A3 to A7
+
+- A3 yes: `reel_anjali_30s` marked approved (auto_publish stays false: a person presses publish). Flag
+  `anjali_templates` on. There is no renderer for Anjali Reels yet, so nothing publishes until one is built.
+- A4 yes: `compliance/pending_regulation.md` set to resolved by the owner. The other three templates stay
+  pending_review until the owner reviews each.
+- A5 "my profile": still need the exact registered-name text; the profile check stays off.
+- A6 ignore: tax content stays on hold.
+- A7 yes: E11 is judged on shares per account reached.
+- Fund rules on for all content (`fund_rules_all_content`). The already-published queue posts 027 (ELSS) and 030
+  (tax) moved to `content_queue/retired/`, as earlier used posts were, so the frozen queue test keeps passing.
+- PR stays single.

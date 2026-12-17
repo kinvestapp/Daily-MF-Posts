@@ -111,6 +111,7 @@ def test_structure_check_catches_excluded_and_unknown_hooks():
     assert "excluded hook 'greed'" in probs and "unknown term 'virality'" in probs
 
 
-def test_flag_is_registered_and_off_by_default():
+def test_flag_is_registered():
     flags = json.loads((ROOT / "config" / "flags.json").read_text())
-    assert flags["anjali_templates"] is False
+    changes = {c["flag"]: c for c in json.loads((ROOT / "data" / "changes.json").read_text())["changes"]}
+    assert "anjali_templates" in flags and changes["anjali_templates"]["rollback"]

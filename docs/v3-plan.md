@@ -199,7 +199,7 @@ disclosure check (registered name + ARN on both home pages) stops all publishing
 | E13 | `anjali_format` | `reel` vs `checklist_carousel` | saves per account reached | 11 Jan to 8 Feb 2027 | review, A3, A4 |
 | E12 | `anjali_lang` | `en` vs `tanglish` | non-follower reach (total reach as proxy) | 8 Feb to 8 Mar 2027 | also waits for E2 |
 | E14 | `anjali_hashtags` | `finance_education_only` vs `chennai_local_plus_education` | non-follower reach (proxy) | 8 Feb to 8 Mar 2027 | review, A3, A4 |
-| E11 | `anjali_packaging` | `single_30s` vs `series_3ep` | follows per post | 8 Mar to 5 Apr 2027 | blocked: Reel follows not in the API (A7) |
+| E11 | `anjali_packaging` | `single_30s` vs `series_3ep` | shares per account reached (owner's proxy for follows, A7) | 8 Mar to 5 Apr 2027 | review of the series template |
 
 Windows are the latest end dates (28 days); a test ends earlier if the decision rule is met. Nothing starts before
 the gates open, so real dates move with the owner's reviews.
@@ -211,7 +211,7 @@ the gates open, so real dates move with the owner's reviews.
 | 0 measurement | PR #18: clock, Facebook + follower-split insights, alerts, kill switch, guard |
 | 1 honest learning | learner, registry, honest strategist, weekly report |
 | 2 reach first | E1 kinetic Reel opening + E2 language test running from 13 Dec; E3 to E8 in backlog |
-| Anjali series | library, templates, fund rules, gate, E10 to E14 queued; all flags off, pending owner and SEBI review |
+| Anjali series | 17 Dec: owner approved the first Reel (A3) and resolved the SEBI review (A4); other templates await review; fund rules on for all content; E10 to E14 queued (flag anjali_experiments off) |
 | 3 self-improvement | self-change registry + automatic flag rollback, weekly pick (`data/next_change.md`), weekly coding session; first change C2 evening Reel slot (E9) from 13 Dec |
 
 Not built yet (next sessions): weekly trend scan (needs a source the network policy allows), location tags (E5

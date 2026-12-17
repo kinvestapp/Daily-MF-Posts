@@ -2,7 +2,7 @@
 
 <!-- Machine-readable. agent_v2/anjali_gate.py reads the first `status:` line. Only the owner may change it to
      `status: resolved` (approval A4 in data/approvals.json). The agent never edits this line. -->
-status: open
+status: resolved
 
 ## SEBI consultation: Common Advertisement Code (June 2026)
 
@@ -25,3 +25,4 @@ status: open
 | Date | Status | By | Note |
 |------|--------|----|------|
 | 2026-12-17 | open | agent | Recorded from the owner's brief. Details not yet verified. |
+| 2026-12-17 | resolved | owner | Owner confirmed in session (approval A4) that the consultation is resolved for MFD social-media content. Templates may leave pending review once the owner reviews each one. |

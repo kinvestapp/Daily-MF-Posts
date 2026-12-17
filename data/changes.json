@@ -64,14 +64,16 @@
       "id": "C10",
       "title": "Anjali content library and templates (hooks, terms, characters, 30 s Reel, checklist carousel)",
       "flag": "anjali_templates",
-      "status": "off",
+      "status": "kept",
       "shipped": "2026-12-17",
       "metric": "reach_non_followers",
       "evaluation": {
         "type": "none",
         "why": "content library, not a behaviour change by itself; nothing renders or publishes until the owner approves the first post (A3) and the pending SEBI advertisement-code review (A4) is resolved. The content is evaluated by experiments E10 to E14."
       },
-      "rollback": "Set anjali_templates=false in config/flags.json (the default). The templates and library are inert data; the daily pipeline never reads them. To remove entirely, delete content/, templates/ and agent_v2/anjali*.py."
+      "rollback": "Set anjali_templates=false in config/flags.json (the default). The templates and library are inert data; the daily pipeline never reads them. To remove entirely, delete content/, templates/ and agent_v2/anjali*.py.",
+      "decided_on": "2026-12-17",
+      "result": "Owner approved the first Anjali Reel (A3); flag on so the gate can open for approved templates."
     },
     {
       "id": "C11",
@@ -103,14 +105,16 @@
       "id": "C13",
       "title": "Fund-content rules on every daily post and comment reply (AMC names, fund calls, returns, projections, tax, scarcity, social-proof numbers)",
       "flag": "fund_rules_all_content",
-      "status": "off",
+      "status": "kept",
       "shipped": "2026-12-17",
       "metric": "lint_failures",
       "evaluation": {
         "type": "none",
         "why": "compliance tightening, not a growth change. With it on today, queued posts 027 (ELSS) and 030 (tax) would be skipped as tax content; nothing else in the queue or the published history fails."
       },
-      "rollback": "Set fund_rules_all_content=false in config/flags.json (the default): compliance.lint_post and comment replies go back to the v3 banned patterns only."
+      "rollback": "Set fund_rules_all_content=false in config/flags.json (the default): compliance.lint_post and comment replies go back to the v3 banned patterns only.",
+      "decided_on": "2026-12-17",
+      "result": "Owner approved (answer 6). No unused queued post fails the new rules; 027 and 030 were already published."
     },
     {
       "id": "C14",

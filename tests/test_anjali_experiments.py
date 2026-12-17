@@ -22,7 +22,7 @@ def test_the_five_experiments_are_registered_completely():
         assert "0.90" in e["stopping_rule"] and "300" in e["stopping_rule"]
     assert NEW["E10"]["metric"] == "hold_3s" and NEW["E13"]["metric"] == "saves"
     assert NEW["E12"]["after"] == ["E2"]                               # one language test at a time
-    assert NEW["E11"]["blocked_by"]                                     # follows per Reel is not measurable
+    assert NEW["E11"]["metric"] == "shares"                             # owner's proxy: follows per Reel is not reported
 
 
 def test_planned_waves_never_run_more_than_two_on_the_slice():
@@ -36,8 +36,9 @@ def test_nothing_starts_while_templates_are_pending_review():
     d = copy.deepcopy(REG)
     experiments.start_queued(d, "2099-01-01")
     assert all(e["status"] == "queued" for e in d["experiments"] if e["id"] in NEW)
-    reasons = " ".join(experiments.gate_reasons(NEW["E10"], d))
-    assert "pending compliance review" in reasons and "SEBI" in reasons and "flag anjali_experiments is off" in reasons
+    reasons = " ".join(experiments.gate_reasons(NEW["E13"], d))
+    assert "template checklist_carousel pending compliance review" in reasons
+    assert "flag anjali_experiments is off" in " ".join(experiments.gate_reasons(NEW["E10"], d))
 
 
 def test_slice_limit_is_two(monkeypatch):

@@ -309,8 +309,8 @@
         "series_3ep"
       ],
       "control": "single_30s",
-      "metric": "follows",
-      "primary_metric": "follows per post",
+      "metric": "shares",
+      "primary_metric": "follows per post (not reported for single Reels); judged on shares per account reached as the proxy (owner, A7)",
       "guard_metric": "reach",
       "scope": {
         "format": "reel",
@@ -321,9 +321,6 @@
         "reel_anjali_series"
       ],
       "assignment": "alternate whole stories: one story as a single Reel, the next as three episodes",
-      "blocked_by": [
-        "follows per Reel is not available from the Instagram API (ig_reel:follows unsupported); owner to choose a proxy (approval A7)"
-      ],
       "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept",
       "start": "2027-03-08",
       "planned_end": "2027-04-05",
