@@ -1,0 +1,36 @@
+name: refresh-ig-token
+
+# Monthly check of the Instagram access token. Opens an agent-alert issue (emails the owner) when the token no
+# longer works or expires within 14 days. It never prints the token and never changes secrets: renewing a
+# 60-day token is a manual step (README: Instagram autopilot, token).
+on:
+  schedule:
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Check token expiry
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.META_ACCESS_TOKEN }}
+          IG_TOKEN_KIND: ${{ vars.IG_TOKEN_KIND || 'system_user' }}
+          IG_TOKEN_ISSUED_ON: ${{ vars.IG_TOKEN_ISSUED_ON }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python -m src.refresh_token --check
+      - name: Record the check in the error log [skip ci]
+        if: always()
+        run: bash tools/commit_push.sh "Token check [skip ci]" data/api_errors.jsonl

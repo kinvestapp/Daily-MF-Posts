@@ -139,3 +139,15 @@ rather than trusting the copy.
 
 **Waiting on the owner:** A3 first-post review, A4 SEBI consultation status, A5 registered name, A6 tax format,
 A7 metric for E11. Approvals go out in the weekly report email.
+
+## 2026-12-17: Instagram autopilot (`src/`), integrated with the existing pipeline
+
+**Asked:** a scheduled generate, validate, publish pipeline with a post-history ledger, token check and README.
+**Built it on the existing safety layers** (owner's choice): the compliance linter and fund rules validate every
+caption and slide; the kill switch, profile disclosure check, budget-capped `agent_v2.llm` and alert issues are
+reused; images are hosted from `public/autopilot/` on main like the daily posts; secrets fall back to the
+existing `META_*` ones, so no new secret is required.
+**Safe by default:** live only with `AUTO_POST=true` and `DRY_RUN=false`; in live mode it skips days the daily
+pipeline already posted (no double posting); `media_publish` is never retried, and a timeout is recorded as
+`unknown_timeout` for a person to check.
+**Cost:** one or two Haiku calls a day (about $0.01 a day), inside the shared $6 monthly cap, also in dry run.

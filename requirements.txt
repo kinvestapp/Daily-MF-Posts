@@ -1,3 +1,7 @@
-anthropic
-playwright
-requests
+# Pinned dependencies for the Instagram autopilot (src/) and its tests. The v2/v3 pipeline installs
+# requirements-v2.txt; no other workflow reads this file.
+anthropic==2.22.0
+requests==2.34.2
+pillow==13.0.0
+pyyaml==6.0.3
+pytest==9.2.0
