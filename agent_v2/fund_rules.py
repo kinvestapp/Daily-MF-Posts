@@ -15,7 +15,10 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ImportError:   # the frozen compliance-guard workflow installs only requests, anthropic and pytest
+    yaml = None
 
 ROOT = Path(__file__).resolve().parent.parent
 AMC_YAML = ROOT / "compliance" / "amc_names.yaml"
@@ -61,8 +64,26 @@ PERCENT = re.compile(r"\d\s*(?:%|percent\b|per cent\b)", re.IGNORECASE)
 
 
 @lru_cache(maxsize=4)
+def _simple_lists(text):
+    """Parser for the flat `key:` + `- item` layout of compliance/amc_names.yaml, used when PyYAML is absent."""
+    out, key = {}, None
+    for raw in text.splitlines():
+        line = raw.split(" #")[0].rstrip() if not raw.lstrip().startswith("#") else ""
+        if not line.strip():
+            continue
+        if not line.startswith((" ", "-")) and line.endswith(":"):
+            key = line[:-1].strip()
+            out[key] = []
+        elif line.strip().startswith("- ") and key:
+            out[key].append(line.strip()[2:].strip().strip("'\""))
+        else:
+            raise ValueError(f"unexpected line in AMC list: {raw!r}")
+    return out
+
+
 def _amc_patterns(yaml_path=str(AMC_YAML), amfi_path=str(AMC_AMFI)):
-    d = yaml.safe_load(Path(yaml_path).read_text(encoding="utf-8"))
+    text = Path(yaml_path).read_text(encoding="utf-8")
+    d = yaml.safe_load(text) if yaml else _simple_lists(text)
     always = list(d.get("always") or [])
     p = Path(amfi_path)
     if p.exists():

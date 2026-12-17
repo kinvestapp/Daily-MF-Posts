@@ -105,3 +105,10 @@ def test_amc_list_has_the_large_fund_houses():
     for must in ("HDFC", "ICICI Prudential", "SBI", "Nippon", "Kotak", "Axis", "Aditya Birla", "UTI", "Mirae",
                  "DSP", "Parag Parikh", "Motilal Oswal", "Tata", "Bandhan", "Edelweiss", "Quant"):
         assert must in names, must
+
+
+def test_amc_list_parses_the_same_without_pyyaml():
+    """The frozen compliance-guard workflow has no PyYAML; the fallback parser must read the same names."""
+    import yaml
+    text = fund_rules.AMC_YAML.read_text(encoding="utf-8")
+    assert fund_rules._simple_lists(text) == yaml.safe_load(text)
