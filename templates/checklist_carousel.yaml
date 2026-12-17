@@ -8,6 +8,7 @@ size: "1080x1350"
 characters: [anjali, k]
 lead: anjali
 segment: chennai_tn
+flag: anjali_templates
 compliance:
   status: pending_review
   auto_publish: false

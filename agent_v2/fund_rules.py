@@ -30,14 +30,20 @@ FUND_WORDS = r"(?:mutual funds?|funds?|schemes?|mf|amcs?|asset management|nfos?|
 CATEGORY_WORDS = (r"(?:flexi|large|mid|small|multi|index|liquid|bluechip|blue chip|value|focused|hybrid|debt|"
                   r"equity|gold|tax saver|elss|balanced|arbitrage|overnight|gilt|contra|dividend)")
 
-# Words that, in the same sentence as a fund word, make a buy/sell/pick/recommendation call.
-CALL_VERBS = re.compile(r"\b(buy|buys|buying|bought|sell|sells|selling|sold|pick|picks|picking|picked|"
-                        r"recommend\w*|suggest(?:ed|s)? (?:this|that|a|the) (?:fund|scheme))\b", re.IGNORECASE)
-FUND_IN_SENTENCE = re.compile(rf"\b{FUND_WORDS}\b", re.IGNORECASE)
+# A buy/sell/pick/recommend call acting on a fund: the verb within three words before a fund word, or a fund
+# word within three words before the verb ("which fund to buy"). SIP schedule words (a SIP date, day, amount)
+# are not a fund, so "Pick a SIP date" is fine.
+CALL_VERB = (r"(?:buy|buys|buying|bought|sell|sells|selling|sold|pick|picks|picking|picked|recommend\w*|"
+             r"suggest(?:s|ed)?|switch(?:es|ed)? (?:to|into))")
+FUND_OBJECT = r"(?:mutual funds?|funds?|schemes?|mf|amcs?|nfos?|units?|portfolios?|sips?|elss)"
+SIP_SCHEDULE = re.compile(r"\bsips? (?:date|day|amount|mandate|habit|reminder|instal+ment)s?\b", re.IGNORECASE)
+CALL = re.compile(rf"\b{CALL_VERB}\b\W+(?:[\w'-]+\W+){{0,3}}?{FUND_OBJECT}\b"
+                  rf"|\b{FUND_OBJECT}\b\W+(?:[\w'-]+\W+){{0,3}}?{CALL_VERB}\b", re.IGNORECASE)
 RANKING = re.compile(rf"\b(best|top|top[- ]rated|top[- ]performing|highest[- ]rated|number one|no\.? ?1|#1|winning|"
                      rf"star|favourite|favorite)\b\W+(?:[\w-]+\W+){{0,3}}?{FUND_WORDS}\b", re.IGNORECASE)
 # Phrases that name a recommendation only to deny it (the split label itself).
-NEGATED = re.compile(r"\bnot (?:any fund or |a |an )?(?:recommendation|advice)\b|\bno recommendations?\b",
+NEGATED = re.compile(r"\bnot (?:any fund or |a |an )?(?:recommendation|advice)\b|\bno recommendations?\b"
+                     r"|\bnot (?:a |any )?returns?\b",
                      re.IGNORECASE)
 
 RETURNS = re.compile(
@@ -102,10 +108,10 @@ def lint_text(text, allow_percent=False):
     """Fund-rule violations in one piece of viewer-facing text. Empty list = clean."""
     issues = [f"names an AMC or scheme: {n}" for n in amc_names_in(text)]
     clean = NEGATED.sub(" ", text.replace(SPLIT_LABEL, " "))
-    for s in sentences(clean):
-        v = CALL_VERBS.search(s)
-        if v and FUND_IN_SENTENCE.search(s):
-            issues.append(f"'{v.group(0)}' in a fund context: {s.strip()[:80]!r}")
+    for s in sentences(SIP_SCHEDULE.sub("schedule", clean)):
+        v = CALL.search(s)
+        if v:
+            issues.append(f"fund call ({v.group(0)!r}): {s.strip()[:80]!r}")
     m = RANKING.search(clean)
     if m:
         issues.append(f"ranks funds: {m.group(0)!r}")
@@ -138,3 +144,54 @@ def split_problems(text, split):
         except (TypeError, ValueError, AttributeError):
             probs.append("hypothetical split is not a {category: share} map")
     return probs
+
+
+# ---------------------------------------------------------------- content rules beyond funds (v3 + Anjali addendum)
+SOCIAL_PROOF_NUMBER = re.compile(
+    r"\b\d[\d,.]*\s*(?:\+|k|lakh|crore|thousand|million)?\+?\s+(?:happy |satisfied |chennai |indian |tamil |local )?"
+    r"(?:families|investors|people|clients|customers|members|followers|parents|women|users|subscribers|households)\b"
+    r"|\b(?:thousands|lakhs|millions|hundreds|crores|100s|1000s) of\s+(?:\w+\s+)?"
+    r"(?:families|investors|people|clients|customers|users|households|parents|women)\b",
+    re.IGNORECASE)
+TESTIMONIAL = re.compile(
+    r"\b(?:real|actual|true) (?:customer|client|investor|story|stories)\b|\bour (?:clients?|customers?|investors?)\b"
+    r"|\btestimonials?\b|\banjali (?:invested|earned|made|gained|bought|chose|picked)\b"
+    r"|\b(?:i|she|he|we) (?:invested|earned|gained|made) (?:in|rs|\u20b9|\d)",
+    re.IGNORECASE)
+RETENTION_CURVE = re.compile(r"retention[\s_-]*curve", re.IGNORECASE)
+TAX = re.compile(r"\b(?:tax|taxes|taxed|taxation|elss|80\s?c|ltcg|stcg|capital gains?|tds|itr|indexation|"
+                 r"tax[- ]sav(?:er|ing))\b", re.IGNORECASE)
+SCARCITY = re.compile(
+    r"\b(?:limited|only \d+|few (?:seats|spots|slots|places)|last (?:chance|few|day)|closing soon|"
+    r"ends? (?:soon|today|tonight|this week)|(?:spots?|seats?|slots?) left|while (?:seats|spots) last|"
+    r"first \d+|book (?:now|today)|register (?:now|today)|(?:this (?:week|month)|today) only)\b",
+    re.IGNORECASE)
+SCARCITY_OK = re.compile(r"\b(?:onboarding|webinar)\b", re.IGNORECASE)
+
+
+def content_issues(text):
+    """Rules from the Anjali addendum that are not about funds: social-proof numbers, testimonials, the
+    retention curve as copy, tax content (not allowed until the owner reviews it), and scarcity that does not
+    name onboarding or a webinar."""
+    issues = []
+    m = SOCIAL_PROOF_NUMBER.search(text)
+    if m:
+        issues.append(f"social-proof number: {m.group(0)!r}")
+    m = TESTIMONIAL.search(text)
+    if m:
+        issues.append(f"testimonial or customer claim: {m.group(0)!r}")
+    if RETENTION_CURVE.search(text):
+        issues.append("'retention curve' used as on-screen copy (it is an analytics measure)")
+    m = TAX.search(text)
+    if m:
+        issues.append(f"tax content is on hold for owner review: {m.group(0)!r}")
+    for s in sentences(text):
+        m = SCARCITY.search(s)
+        if m and not SCARCITY_OK.search(s):
+            issues.append(f"scarcity line does not name onboarding or a webinar: {s.strip()[:80]!r}")
+    return issues
+
+
+def lint_all(text, allow_percent=False):
+    """Fund rules + addendum content rules for one piece of viewer-facing text."""
+    return lint_text(text, allow_percent=allow_percent) + content_issues(text)

@@ -11,6 +11,7 @@ size: "1080x1920"
 characters: [anjali, k]
 lead: anjali
 segment: chennai_tn
+flag: anjali_templates
 compliance:
   status: pending_review          # pending_review | approved. Only the owner sets approved.
   auto_publish: false             # must stay false while status is pending_review

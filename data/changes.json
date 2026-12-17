@@ -85,6 +85,32 @@
         "why": "a compliance format and linter: judged by owner review, not by reach. The explainer carousel joins the save-bait tests once approved."
       },
       "rollback": "Set fund_explainer=false in config/flags.json (the default): the explainer template cannot be published. agent_v2/fund_rules.py only blocks content, so it has nothing to roll back; delete templates/fund_category_explainer.yaml to remove the format."
+    },
+    {
+      "id": "C12",
+      "title": "Profile home-page disclosure check (registered name + ARN on Instagram and Facebook) before every publish",
+      "flag": "profile_disclosure_check",
+      "status": "off",
+      "shipped": "2026-12-17",
+      "metric": "profile_disclosure_ok",
+      "evaluation": {
+        "type": "none",
+        "why": "regulatory safeguard (SEBI social-media disclosure), not a growth change. Turn on once the owner sets registered_name in config/profile_disclosure.json (approval A5)."
+      },
+      "rollback": "Set profile_disclosure_check=false in config/flags.json (the default): ok_to_publish returns True without any API call and every publishing path behaves exactly as before."
+    },
+    {
+      "id": "C13",
+      "title": "Fund-content rules on every daily post and comment reply (AMC names, fund calls, returns, projections, tax, scarcity, social-proof numbers)",
+      "flag": "fund_rules_all_content",
+      "status": "off",
+      "shipped": "2026-12-17",
+      "metric": "lint_failures",
+      "evaluation": {
+        "type": "none",
+        "why": "compliance tightening, not a growth change. With it on today, queued posts 027 (ELSS) and 030 (tax) would be skipped as tax content; nothing else in the queue or the published history fails."
+      },
+      "rollback": "Set fund_rules_all_content=false in config/flags.json (the default): compliance.lint_post and comment replies go back to the v3 banned patterns only."
     }
   ],
   "backlog": [

@@ -1,0 +1,5 @@
+{
+  "_doc": "SEBI social-media disclosure: the Instagram and Facebook home pages must show the registered name and ARN. Checked by agent_v2/profile_check.py before every publish while flag profile_disclosure_check is on. registered_name must be set by the owner (approval A5) before the flag is turned on; until then the check fails closed.",
+  "registered_name": null,
+  "arn": "ARN-366802"
+}

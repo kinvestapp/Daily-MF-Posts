@@ -16,6 +16,7 @@ import time
 import requests
 
 from agent_v2.alerts import Alerts
+from agent_v2 import profile_check
 from agent_v2.flags import IST, flag, is_paused, now_ist, parse_ts, pause_reason, today_ist
 
 API = "https://graph.facebook.com/v21.0"
@@ -134,6 +135,9 @@ def reel_only(date_str=None, scheduled_for=None):
         print(f"[publish] PAUSED ({pause_reason()}): nothing published")
         return
     al = Alerts("publish")
+    if not profile_check.ok_to_publish(al):   # SEBI profile disclosure (flag profile_disclosure_check)
+        al.finish()
+        return
     date_str = date_str or os.environ.get("POST_DATE") or today_ist()
     scheduled_for = scheduled_for if scheduled_for is not None else os.environ.get("SCHEDULED_FOR", "").strip()
     meta_path = f"public/posts_v2/{date_str}.json"
@@ -178,6 +182,9 @@ def main():
         print(f"[publish] PAUSED ({pause_reason()}): nothing published")
         return
     al = Alerts("publish")
+    if not profile_check.ok_to_publish(al):   # SEBI profile disclosure (flag profile_disclosure_check)
+        al.finish()
+        return
     date_str = os.environ.get("POST_DATE") or today_ist()
     scheduled_for = os.environ.get("SCHEDULED_FOR", "").strip()
     if outside_window(al, scheduled_for):
