@@ -110,7 +110,8 @@ def _quantiles(xs, qs=(0.05, 0.5, 0.95)):
 def compare(rows, variable, metric="reach", baseline=None, seed=7, draws=DRAWS):
     """Posterior summary for every arm of `variable` on `metric`.
 
-    metric: "reach", "reach_non_followers", "watch_time", or a key of RATE_METRICS (per account reached).
+    metric: "reach", "reach_non_followers", "watch_time", "hold_3s" (Beta-Binomial on views held past 3 s),
+    or a key of RATE_METRICS (per account reached).
     Returns {"variable", "metric", "baseline", "arms": {arm: {...}}, "best": arm or None}.
     """
     rng = random.Random(seed)
@@ -133,7 +134,19 @@ def compare(rows, variable, metric="reach", baseline=None, seed=7, draws=DRAWS):
         return [r["reach"] for r in rs]
 
     samples, arms = {}, {}
-    if metric in RATE_METRICS:
+    if metric == "hold_3s":   # share of Reel views that did not skip in the first 3 s (1 - reels_skip_rate)
+        for a, rs in groups.items():
+            rs = [r for r in rs if r["m"].get("reels_skip_rate") is not None and r["m"].get("views")]
+            if not rs:
+                continue
+            trials = sum(int(r["m"]["views"]) for r in rs)
+            succ = sum(round(int(r["m"]["views"]) * (100 - float(r["m"]["reels_skip_rate"])) / 100) for r in rs)
+            samples[a] = sample_rate(succ, trials, rng, draws)
+            lo, med, hi = _quantiles(samples[a])
+            arms[a] = {"posts": len(rs), "total_reach": sum(r["reach"] for r in rs), "events": succ,
+                       "estimate": round(med * 100, 1), "ci90": [round(lo * 100, 1), round(hi * 100, 1)],
+                       "unit": "% of views held past 3 s"}
+    elif metric in RATE_METRICS:
         key = RATE_METRICS[metric]
         for a, rs in groups.items():
             succ = sum(r["m"].get(key) or 0 for r in rs)

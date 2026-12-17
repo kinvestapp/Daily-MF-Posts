@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "experiments.json"
 CHALLENGER_SHARE = 4      # theme test: one post in four (only while flag theme_test is on)
 MAX_CONCURRENT = {"reel": 4, "carousel": 2}   # running experiments per format; more waits in the queue
+MAX_PER_SLICE = 2   # at most two experiments at once on the same audience slice (e.g. "anjali")
 
 BASE_DEFAULTS = {"reel_opening": "slide_zoom", "reel_slot": "morning", "lang_tanglish_share": 0.34}
 
@@ -47,12 +48,47 @@ def running(d, variable=None):
     return [e for e in d["experiments"] if e.get("status") == "running" and (variable is None or e["variable"] == variable)]
 
 
+def _slot_key(e):
+    sc = e.get("scope") or {}
+    return sc.get("format", "all"), sc.get("slice")
+
+
+def gate_reasons(e, d=None):
+    """Why a queued experiment may not start yet (empty = may start). Covers the feature flag, measurement
+    blockers, experiments it must wait for, and, for template experiments, the owner's compliance review and
+    the pending SEBI advertisement-code review: no experiment publishes a template still pending review."""
+    reasons = []
+    if e.get("flag") and not flag(e["flag"], False):
+        reasons.append(f"flag {e['flag']} is off")
+    reasons += [f"blocked: {b}" for b in e.get("blocked_by") or []]
+    status = {x["id"]: x.get("status") for x in (d or {}).get("experiments", [])}
+    reasons += [f"waits for {dep}" for dep in e.get("after") or [] if status.get(dep) != "finished"]
+    if e.get("templates"):
+        from . import anjali, anjali_gate
+        if anjali_gate.regulation_status() != "resolved":
+            reasons.append("SEBI advertisement-code review pending")
+        for name in e["templates"]:
+            path = ROOT / "templates" / f"{name}.yaml"
+            tpl = anjali.load_template(path) if path.exists() else {}
+            if (tpl.get("compliance") or {}).get("status") != "approved":
+                reasons.append(f"template {name} pending compliance review")
+            if tpl.get("flag") and not flag(tpl["flag"], False):
+                reasons.append(f"template flag {tpl['flag']} is off")
+    return reasons
+
+
 def start_queued(d, today):
-    """Start queued experiments whose start date has come, if their variable is free and their format has a slot."""
+    """Start queued experiments whose start date has come, if their variable is free, their format has a slot,
+    their audience slice has fewer than MAX_PER_SLICE running, and gate_reasons() is empty."""
     for e in d["experiments"]:
-        fmt = (e.get("scope") or {}).get("format", "all")
-        busy = sum(1 for r in running(d) if (r.get("scope") or {}).get("format", "all") == fmt)
+        fmt, slc = _slot_key(e)
+        busy = sum(1 for r in running(d) if (r.get("scope") or {}).get("format", "all") == fmt
+                   and (r.get("scope") or {}).get("slice") == slc)
         if busy >= MAX_CONCURRENT.get(fmt, 2):
+            continue
+        if slc and sum(1 for r in running(d) if (r.get("scope") or {}).get("slice") == slc) >= MAX_PER_SLICE:
+            continue
+        if e.get("status") == "queued" and gate_reasons(e, d):
             continue
         if e.get("status") == "queued" and e.get("start", "9999") <= today and not running(d, e["variable"]):
             e["status"] = "running"
@@ -150,6 +186,8 @@ def experiment_rows(e, rows):
         if scope.get("format") and r.get("format") != scope["format"]:
             continue
         if scope.get("segment") and r.get("segment") != scope["segment"]:
+            continue
+        if scope.get("slice") != r.get("slice"):   # template-series posts never leak into other experiments
             continue
         out.append(r)
     return out

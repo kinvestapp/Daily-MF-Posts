@@ -111,6 +111,19 @@
         "why": "compliance tightening, not a growth change. With it on today, queued posts 027 (ELSS) and 030 (tax) would be skipped as tax content; nothing else in the queue or the published history fails."
       },
       "rollback": "Set fund_rules_all_content=false in config/flags.json (the default): compliance.lint_post and comment replies go back to the v3 banned patterns only."
+    },
+    {
+      "id": "C14",
+      "title": "Anjali experiments E10 to E14 (opening, format, language, hashtags, single vs series) with slice limit and compliance gate",
+      "flag": "anjali_experiments",
+      "status": "off",
+      "shipped": "2026-12-17",
+      "metric": "see each experiment",
+      "evaluation": {
+        "type": "none",
+        "why": "the flag only allows the queued experiments to start; each experiment is judged on its own metric by the v3 decision rule. They also wait for owner review of their templates and for the SEBI advertisement-code review."
+      },
+      "rollback": "Set anjali_experiments=false in config/flags.json (the default): start_queued never starts E10 to E14 and running ones stop receiving assignments. The registry entries can stay; mark them status 'cancelled' to remove them from reports."
     }
   ],
   "backlog": [

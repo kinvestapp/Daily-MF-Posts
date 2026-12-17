@@ -7,5 +7,6 @@
   "anjali_templates": false,
   "fund_explainer": false,
   "profile_disclosure_check": false,
-  "fund_rules_all_content": false
+  "fund_rules_all_content": false,
+  "anjali_experiments": false
 }

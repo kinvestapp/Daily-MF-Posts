@@ -166,6 +166,175 @@
       "metric": "reach",
       "hypothesis": "Evening (after work, 19:00 IST) beats morning commute for Chennai salaried viewers. Run only after the clock has made publish times reliable.",
       "note": "Whole-post slot test waits until E9 (Reel slot) finishes; E9 covers the Reel, the main format."
+    },
+    {
+      "id": "E10",
+      "variable": "anjali_opening",
+      "hypothesis": "A motion-first opening (frame 0 already moving, K pops in, overlay slams in) holds more viewers past 3 seconds than the slow 0.8 s zoom intro on the Anjali Reel.",
+      "arms": [
+        "slow_intro",
+        "motion_first"
+      ],
+      "control": "slow_intro",
+      "metric": "hold_3s",
+      "primary_metric": "hold_3s (1 - reels_skip_rate, per view)",
+      "guard_metric": "reach",
+      "scope": {
+        "format": "reel",
+        "slice": "anjali"
+      },
+      "templates": [
+        "reel_anjali_30s"
+      ],
+      "assignment": "render time, alternating within language",
+      "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept; guard: motion_first must not be a reach loser",
+      "start": "2027-01-11",
+      "planned_end": "2027-02-08",
+      "wave": 1,
+      "status": "queued",
+      "flag": "anjali_experiments",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "result": null,
+      "registered": "2026-12-17",
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
+    },
+    {
+      "id": "E13",
+      "variable": "anjali_format",
+      "hypothesis": "The checklist as a carousel earns more saves per account reached than the same checklist slides as a Reel, because a list is something people keep.",
+      "arms": [
+        "reel",
+        "checklist_carousel"
+      ],
+      "control": "reel",
+      "metric": "saves",
+      "primary_metric": "saves per account reached",
+      "guard_metric": "reach",
+      "scope": {
+        "slice": "anjali"
+      },
+      "templates": [
+        "checklist_carousel"
+      ],
+      "assignment": "per checklist topic, alternating; the Reel arm is the same slides through agent_v2/reel.build_reel (slide_zoom)",
+      "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept",
+      "start": "2027-01-11",
+      "planned_end": "2027-02-08",
+      "wave": 1,
+      "status": "queued",
+      "flag": "anjali_experiments",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "result": null,
+      "registered": "2026-12-17",
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
+    },
+    {
+      "id": "E12",
+      "variable": "anjali_lang",
+      "hypothesis": "Tanglish overlays reach more Chennai non-followers than English on the same Anjali Reel.",
+      "arms": [
+        "en",
+        "tanglish"
+      ],
+      "control": "en",
+      "metric": "reach",
+      "primary_metric": "reach_non_followers",
+      "guard_metric": "saves",
+      "scope": {
+        "format": "reel",
+        "slice": "anjali",
+        "segment": "chennai_tn"
+      },
+      "templates": [
+        "reel_anjali_30s"
+      ],
+      "after": [
+        "E2"
+      ],
+      "assignment": "same Reel rendered from `on_screen` or `tanglish`, alternating in pairs",
+      "measurement_note": "Meta rejects the per-media follow_type breakdown for Reels (data/meta_capabilities.json), so the judge uses total reach as the proxy until per-post non-follower reach is available, as E2 does. Account-level non-follower reach is reported alongside.",
+      "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept",
+      "start": "2027-02-08",
+      "planned_end": "2027-03-08",
+      "wave": 2,
+      "status": "queued",
+      "flag": "anjali_experiments",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "result": null,
+      "registered": "2026-12-17",
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
+    },
+    {
+      "id": "E14",
+      "variable": "anjali_hashtags",
+      "hypothesis": "A Chennai-local plus finance-education hashtag set reaches more non-followers than finance-education tags alone.",
+      "arms": [
+        "finance_education_only",
+        "chennai_local_plus_education"
+      ],
+      "control": "finance_education_only",
+      "metric": "reach",
+      "primary_metric": "reach_non_followers",
+      "guard_metric": "saves",
+      "scope": {
+        "slice": "anjali"
+      },
+      "templates": [
+        "reel_anjali_30s",
+        "checklist_carousel"
+      ],
+      "assignment": "caption hashtag set (content/hashtags.yaml), alternating; everything else identical",
+      "measurement_note": "Same proxy as E12: total reach until per-post non-follower reach is available. Refines backlog E4 for the Anjali slice only; E4 stays in the daily-post backlog.",
+      "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept",
+      "start": "2027-02-08",
+      "planned_end": "2027-03-08",
+      "wave": 2,
+      "status": "queued",
+      "flag": "anjali_experiments",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "result": null,
+      "registered": "2026-12-17",
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
+    },
+    {
+      "id": "E11",
+      "variable": "anjali_packaging",
+      "hypothesis": "The same content as a 3-episode series earns more follows per post than one 30-second Reel, because an open loop across episodes gives a reason to follow.",
+      "arms": [
+        "single_30s",
+        "series_3ep"
+      ],
+      "control": "single_30s",
+      "metric": "follows",
+      "primary_metric": "follows per post",
+      "guard_metric": "reach",
+      "scope": {
+        "format": "reel",
+        "slice": "anjali"
+      },
+      "templates": [
+        "reel_anjali_30s",
+        "reel_anjali_series"
+      ],
+      "assignment": "alternate whole stories: one story as a single Reel, the next as three episodes",
+      "blocked_by": [
+        "follows per Reel is not available from the Instagram API (ig_reel:follows unsupported); owner to choose a proxy (approval A7)"
+      ],
+      "stopping_rule": "winner only if P(beats control) >= 0.90 and each arm has >= 300 total reach and >= 5 posts (v3 Phase 1, Beta-Binomial for rates); loser if P <= 0.10 under the same evidence rule; otherwise inconclusive after 28 days or 14 posts per arm, control kept",
+      "start": "2027-03-08",
+      "planned_end": "2027-04-05",
+      "wave": 3,
+      "status": "queued",
+      "flag": "anjali_experiments",
+      "max_days": 28,
+      "max_posts_per_arm": 14,
+      "result": null,
+      "registered": "2026-12-17",
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
     }
   ],
   "theme_test": {

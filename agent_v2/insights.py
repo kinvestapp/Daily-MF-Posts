@@ -214,7 +214,9 @@ def snapshot_row(meta, window, media_id, kind, platform, ts, age_h, metrics, now
     sched, late = pub.get("scheduled_for"), pub.get("lateness_min")
     if kind == "reel" and pub.get("reel_scheduled_for"):   # the Reel can go out in its own (evening) slot
         sched, late = pub["reel_scheduled_for"], pub.get("reel_lateness_min")
+    tagged = {k: meta[k] for k in ("slice", "template") if meta.get(k)}   # template-series posts (Anjali)
     return {
+        **tagged,
         "date": meta["date"], "media_id": media_id, "window": window, "platform": platform, "format": kind,
         "hook": meta.get("hook"), "topic": meta.get("topic"), "segment": meta.get("segment"),
         "theme": meta.get("theme", "midnight_gold"), "lang": meta.get("lang", "en"), "series": meta.get("series"),
