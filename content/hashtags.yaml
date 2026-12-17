@@ -1,0 +1,21 @@
+# Hashtag sets (experiment E14). Never a fund, AMC or scheme name. The linter checks every tag.
+version: 1
+sets:
+  chennai_local_plus_education:
+    - "#NammaChennai"
+    - "#Chennai"
+    - "#ChennaiFamilies"
+    - "#TamilNadu"
+    - "#MoneyHabits"
+    - "#SIPBasics"
+    - "#MutualFundBasics"
+    - "#FinancialLiteracy"
+  finance_education_only:
+    - "#MoneyHabits"
+    - "#SIPBasics"
+    - "#MutualFundBasics"
+    - "#FinancialLiteracy"
+    - "#PersonalFinanceIndia"
+    - "#SavingsHabit"
+    - "#MoneyTips"
+    - "#LearnInvesting"

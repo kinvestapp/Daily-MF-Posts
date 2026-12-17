@@ -59,6 +59,19 @@
         "why": "paused in Phase 1 (one main variable at a time while the reach tests run); judged by experiments.judge_themes when switched on"
       },
       "rollback": "Already off. theme_test=false keeps every carousel on the champion theme."
+    },
+    {
+      "id": "C10",
+      "title": "Anjali content library and templates (hooks, terms, characters, 30 s Reel, checklist carousel)",
+      "flag": "anjali_templates",
+      "status": "off",
+      "shipped": "2026-12-17",
+      "metric": "reach_non_followers",
+      "evaluation": {
+        "type": "none",
+        "why": "content library, not a behaviour change by itself; nothing renders or publishes until the owner approves the first post (A3) and the pending SEBI advertisement-code review (A4) is resolved. The content is evaluated by experiments E10 to E14."
+      },
+      "rollback": "Set anjali_templates=false in config/flags.json (the default). The templates and library are inert data; the daily pipeline never reads them. To remove entirely, delete content/, templates/ and agent_v2/anjali*.py."
     }
   ],
   "backlog": [

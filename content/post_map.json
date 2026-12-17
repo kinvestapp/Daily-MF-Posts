@@ -1,0 +1,115 @@
+{
+  "checklist_carousel.nominee_60s": {
+    "template": "checklist_carousel",
+    "format": "carousel",
+    "hooks": [
+      "relief",
+      "belief"
+    ],
+    "terms": [
+      "hook",
+      "text_overlay",
+      "micro_payoffs",
+      "save_bait",
+      "share_trigger",
+      "call_to_action"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "checklist_carousel.kyc_documents": {
+    "template": "checklist_carousel",
+    "format": "carousel",
+    "hooks": [
+      "relief",
+      "belief"
+    ],
+    "terms": [
+      "hook",
+      "text_overlay",
+      "micro_payoffs",
+      "save_bait",
+      "share_trigger",
+      "call_to_action"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "checklist_carousel.emergency_fund_3_steps": {
+    "template": "checklist_carousel",
+    "format": "carousel",
+    "hooks": [
+      "empathy",
+      "belief"
+    ],
+    "terms": [
+      "hook",
+      "text_overlay",
+      "micro_payoffs",
+      "save_bait",
+      "share_trigger",
+      "call_to_action"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "checklist_carousel.small_sip_start": {
+    "template": "checklist_carousel",
+    "format": "carousel",
+    "hooks": [
+      "hope",
+      "belief"
+    ],
+    "terms": [
+      "hook",
+      "text_overlay",
+      "micro_payoffs",
+      "save_bait",
+      "share_trigger",
+      "call_to_action"
+    ],
+    "languages": [
+      "en"
+    ]
+  },
+  "reel_anjali_30s": {
+    "template": "reel_anjali_30s",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "empathy",
+      "social_proof",
+      "contrarianism",
+      "surprise",
+      "authority",
+      "nostalgia",
+      "pride",
+      "envy",
+      "softened_fomo",
+      "scarcity",
+      "belief",
+      "hope",
+      "awe"
+    ],
+    "terms": [
+      "hook",
+      "pattern_interrupt",
+      "text_overlay",
+      "open_loop",
+      "micro_payoffs",
+      "payoff",
+      "call_to_action",
+      "loop",
+      "save_bait",
+      "share_trigger",
+      "series_format"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# Storytelling terms (data, not copy). `on_screen: false` marks a term that is a measure, never content:
+# the linter fails any post that tags a segment with it or shows its name as on-screen copy.
+version: 1
+terms:
+  - id: hook
+    definition: The first moment that earns the next second of attention.
+    placement: Segment one (0 to 1 s in a Reel, slide 1 in a carousel). Exactly one primary hook.
+  - id: loop
+    definition: The ending flows back into the opening so the video replays naturally.
+    placement: Last segment of a Reel; its line must echo the opening line.
+  - id: open_loop
+    definition: A question raised early and answered later.
+    placement: In the first 4 s; must be closed by a payoff in the same post (or the named next episode).
+  - id: payoff
+    definition: The answer the hook or open loop promised.
+    placement: After the open loop; may be split into parts (payoff part 1, part 2).
+  - id: micro_payoffs
+    definition: Small rewards (a fact, a myth busted) every 3 to 4 s that keep the viewer going.
+    placement: Middle segments, between the open loop and the payoff.
+  - id: pattern_interrupt
+    definition: A sudden visual or rhythm change that breaks scrolling autopilot.
+    placement: First second, or a mid-video reset; visual only (K pops in, a cut, a zoom).
+  - id: retention_curve
+    definition: Analytics measure of how many viewers remain at each second.
+    placement: Never in content. Tracked in data/metrics.jsonl only.
+    on_screen: false
+  - id: save_bait
+    definition: Content useful enough to keep, with a plain "Save this".
+    placement: Checklists and the last segment or slide.
+  - id: share_trigger
+    definition: A reason and a named person to send it to ("Send it to your Amma").
+    placement: Last segment or slide, next to the save line.
+  - id: call_to_action
+    definition: One clear next step.
+    placement: Late in the post; one CTA per post; never a buy, sell or fund pick.
+  - id: series_format
+    definition: A named recurring format with numbered parts.
+    placement: Overlay naming the part and what comes next.
+  - id: text_overlay
+    definition: On-screen words rendered by code (never by an image model).
+    placement: Any segment; inside the safe area, away from the reserved logo corner and the footer band.

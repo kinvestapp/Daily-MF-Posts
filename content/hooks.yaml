@@ -1,0 +1,72 @@
+# Hook library (data, not copy). 16 positive hook types. Each has an id, a positive framing note, an example
+# line, and optional lint rules read by agent_v2/fund_rules.py:
+#   requires_any: at least one of these words/phrases must appear in the segment's on-screen text
+#   forbid_digits: no digits at all in the segment's on-screen text
+#   allowed_facts: the segment must state one of these facts word for word (authority only)
+# Lust, greed, hard fear, hard urgency and hard anger are excluded and may never be added.
+version: 1
+excluded: [lust, greed, hard_fear, hard_urgency, hard_anger, fear, urgency, anger]
+hooks:
+  - id: belief
+    framing: Identity and values. Patient, steady savers; "this is who we are". Never "you are failing".
+    example: "People who save quietly every month rarely talk about it. They just keep the date."
+  - id: hope
+    framing: Aspiration through small steady steps and the future self. No promised outcome.
+    example: "Her college fee is years away. One small amount a month is a start."
+  - id: curiosity
+    framing: Information gap. Raise a useful question the viewer wants answered; always answer it in the post.
+    example: "Rs 500 a month. Where does it actually go?"
+  - id: awe
+    framing: Wonder at scale or structure (how a fund pools money), never at returns.
+    example: "Your Rs 500 sits next to money from people you will never meet, in one pooled fund."
+  - id: humor
+    framing: Light, kind humour about our own money habits. Never mock the viewer or any group.
+    example: "Me on the 1st: SIP from next month. Me on the 30th: same."
+  - id: empathy
+    framing: Name a real feeling (late, confused, stretched) and normalise it. Then one calm step.
+    example: "Feeling late to start? You are not the only one asking."
+  - id: social_proof
+    framing: Belonging only. Families like yours ask the same questions. No counts, no "thousands of families".
+    example: "From Velachery to Tambaram, families are asking the same first question."
+    lint:
+      forbid_digits: true
+  - id: nostalgia
+    framing: Our parents' and grandparents' saving habits, honoured, then one new idea next to them.
+    example: "Amma's gold bangles, saved slowly. Same idea, new tool."
+  - id: pride
+    framing: Pride in looking after family and in learning something new. Never pride in beating others.
+    example: "Your first salary bought sweets for everyone. You can learn how a SIP works next."
+  - id: authority
+    framing: Generally verifiable facts about regulation only. No statistics, no rankings, no endorsement claims.
+    example: "In India, SEBI regulates mutual funds."
+    lint:
+      forbid_digits: true
+      allowed_facts:
+        - "In India, SEBI regulates mutual funds."
+        - "A mutual fund distributor must be registered with AMFI and hold an ARN."
+        - "Every scheme publishes a scheme information document."
+        - "KYC is required before you invest in a mutual fund."
+  - id: relief
+    framing: Remove a pain (paperwork, jargon). Show how simple the first step is. Never "no risk".
+    example: "KYC sounds scary. It is mostly one form."
+  - id: softened_fomo
+    framing: The cost of starting late, shown only as your own contributions over time. Never panic.
+    example: "Starting later means fewer months of putting money in. That is all this shows."
+    lint:
+      requires_any: [contribution, put in, invested, saved]
+  - id: scarcity
+    framing: Only for a real onboarding session or webinar with real limits. Never urgency language.
+    example: "Free onboarding session this month, link in bio."
+    lint:
+      requires_any: [onboarding, webinar]
+  - id: contrarianism
+    framing: Myth-busting. State a common myth and replace it with a calm fact. Never attack a person or firm.
+    example: "Myth: mutual funds are only for rich people."
+  - id: surprise
+    framing: A factual, non-numeric surprise, or a contribution-only number. Never a return or growth figure.
+    example: "A mixed-asset category fund usually holds more than one asset type."
+  - id: envy
+    framing: Age comparison as contributions only (starting at 25 vs 35). Never returns, never "they got richer".
+    example: "Start at 25 or at 35, same Rs 500 a month: the only difference shown is what you put in."
+    lint:
+      requires_any: [contribution, put in, invested, saved]
