@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-19",
+  "symbol": "SRF",
+  "name": "SRF Limited",
+  "valuation": {
+    "fair_value": 715.79,
+    "models": {
+      "Graham": 945.96,
+      "P/E multiple": 3375.77,
+      "DCF": 485.62
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.18,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -73.2,
+    "ratio": 3.725259444457244
+  },
+  "images": [
+    "public/stock_lens/2026-12-19/slide_1.jpg",
+    "public/stock_lens/2026-12-19/slide_2.jpg",
+    "public/stock_lens/2026-12-19/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "SRF is a growth story with real fundamentals: 34.7% revenue growth, 16% ROE and low debt. But at ₹2,666 the stock trades well above our model value, so the question is whether the growth can justify the premium. Swipe for the numbers and the bigger picture.\n\n📊 CMP ₹2,666.5 | Fair value (model) ₹715.79 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#IndianStocks #StockMarketIndia #InvestingForBeginners #SRFLimited #Fintech #IndiaEconomy #ValueInvesting #GenZInvesting #Trading",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "KAMA Realty completes ₹809.6 crore SRF stake acquisition in final tranche",
+      "SRF valuation: can refrigerants and films justify the price?"
+    ],
+    "sector": [
+      "How A M Naik turned L&T into one of the India's top conglomerates",
+      "The rise of corporate carve-outs in 2026: Why Indian conglomerates are rethinking their portfolios"
+    ],
+    "macro": [
+      "India and European Union Free Trade Agreement Signed"
+    ]
+  },
+  "published": {}
+}
