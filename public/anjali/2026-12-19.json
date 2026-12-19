@@ -24,5 +24,10 @@
   "cover": "public/anjali/2026-12-19/cover.jpg",
   "reel_audio": "assets/audio/calm-growth.m4a",
   "duration_s": 30.0,
-  "published": {}
+  "published": {
+    "publish_attempted": "2026-12-19T14:18:51.096991Z",
+    "container_id": "18090584399528051",
+    "instagram_reel_id": "18194299300413555",
+    "reel_published_at": "2026-12-19T14:19:00.379464Z"
+  }
 }
