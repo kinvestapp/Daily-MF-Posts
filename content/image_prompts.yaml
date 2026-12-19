@@ -2,19 +2,24 @@
 # Every prompt = base (below) + the scene line. tests/test_anjali_library.py checks every rule is present.
 version: 1
 size: {square: "1080x1080", portrait: "1080x1350 (4:5)"}
+# Single-figure crops of the reference sheets (one fixed look for Anjali; K with no logo or text), so the image
+# model has nothing to copy but the characters. The full sheets stay in assets/characters/ as the source.
 references:
-  anjali: assets/characters/girl_character_reference.png
-  k: assets/characters/k_mascot_reference.png
+  anjali: assets/characters/anjali_single_reference.png
+  k: assets/characters/k_single_reference.png
 base: >-
-  Hand-drawn notebook sketch illustration on a single spiral-bound notebook page with faint ruled lines,
-  emerald green and warm gold palette with soft beige paper. Anjali, the young South Indian woman from the
-  reference sheet (warm brown skin, black hair, small nose stud, friendly smile), appears exactly once as the
-  central lead; she is illustrated, not a photo, and does not face the camera as a presenter. K, the chunky
-  rounded beige letter-K mascot with legs, shoes and a small green rupee necktie, appears exactly once,
-  small, in the bottom-left area just above the reserved bottom quarter. Keep the top-right corner (top 180 px,
-  right 260 px) completely empty paper for a logo overlay. Keep the bottom quarter of the page empty ruled
-  paper for text overlays. No text, no letters, no numbers, no logos and no brand marks anywhere in the image,
-  including on clothes, signs, screens, the coin and K's tie. Keep the outer 50 px margin free of detail.
+  Bright, clean flat-colour illustration with soft shading on a pure white background, cheerful and modern,
+  with emerald green and warm gold accents on clothes and props only. Anjali, the young South Indian woman in
+  the first reference image, appears exactly once as the central lead, always with the same look in every
+  scene: warm brown skin, shoulder-length straight black hair in a bob (black hair, never green or any other
+  colour), a small nose stud, a friendly smile, and a plain mustard-yellow kurta. She is illustrated, not a
+  photo, and does not face the camera as a presenter. K, the chunky rounded beige letter-K mascot from the
+  second reference image, with legs, shoes and a plain green necktie, appears exactly once, small, in the
+  bottom-left area just above the bottom quarter. The scene is a simple vignette that fades into the white
+  background, with only the few props the scene needs: no paper, no notebook, no ruled lines, no frame and no
+  border. Leave the top-right corner and the bottom quarter of the image as plain white background with
+  nothing drawn there. No text, no letters, no numbers, no logos and no brand marks anywhere in the image,
+  including on clothes, signs, screens, the coin and K's tie. Keep the outer edge of the image free of detail.
 required_phrases:   # each must appear in `base` (checked by tests)
   - "exactly once as the central lead"
   - "appears exactly once"
@@ -23,7 +28,8 @@ required_phrases:   # each must appear in `base` (checked by tests)
   - "bottom quarter"
   - "No text, no letters, no numbers, no logos and no brand marks"
   - "emerald green and warm gold"
-  - "notebook sketch"
+  - "pure white background"
+  - "always with the same look"
 scenes:
   - id: rs500_open
     used_by: [reel_anjali_30s.s01, reel_anjali_series.ep1.s01]

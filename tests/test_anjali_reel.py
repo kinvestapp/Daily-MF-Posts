@@ -68,6 +68,8 @@ def _exp(tmp_path, running_ids=("E10",)):
     for e in d["experiments"]:
         if e["id"] in running_ids:
             e.update(status="running", started_on="2026-12-01")
+        elif (e.get("scope") or {}).get("slice") == "anjali" and e["status"] == "running":
+            e["status"] = "queued"     # independent of the live registry
     p = tmp_path / "exp.json"
     p.write_text(json.dumps(d))
     return d

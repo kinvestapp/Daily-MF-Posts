@@ -36,7 +36,7 @@ def generate(scene_id, out_path):
         inputs.append({"type": "image", "uri": f.uri, "mime_type": f.mime_type})
     interaction = client.interactions.create(
         model=MODEL, input=inputs,
-        generation_config={"temperature": 0.8, "max_output_tokens": 65536, "thinking_level": "minimal",
+        generation_config={"temperature": 0.4, "max_output_tokens": 65536, "thinking_level": "minimal",
                            "image_config": {"image_size": "1K", "aspect_ratio": "4:5"}},
         response_modalities=["image", "text"])
     data = None

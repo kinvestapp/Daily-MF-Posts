@@ -16,7 +16,7 @@ def test_the_five_experiments_are_registered_completely():
         for k in ("hypothesis", "arms", "control", "metric", "start", "stopping_rule", "max_days", "templates"):
             assert e.get(k), (e["id"], k)
         assert "result" in e and e["result"] is None
-        assert e["status"] == "queued" and e["flag"] == "anjali_experiments"
+        assert e["status"] in ("queued", "running") and e["flag"] == "anjali_experiments"   # live registry
         assert e["control"] in e["arms"] and len(e["arms"]) == 2       # one variable, two arms
         assert e["scope"]["slice"] == "anjali"
         assert "0.90" in e["stopping_rule"] and "300" in e["stopping_rule"]

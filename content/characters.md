@@ -5,12 +5,14 @@ The canonical reference art is in `assets/characters/`. If this file and the art
 
 ## Anjali (lead)
 
-- **Reference:** `assets/characters/girl_character_reference.png`
+- **Reference:** `assets/characters/girl_character_reference.png` (sheet); `anjali_single_reference.png` is the one
+  look the image model is given, so she looks the same in every scene.
 - **Who she is:** a fictional South Indian woman in her mid-20s from Chennai. Salaried, curious, a little
   unsure about money, and learning in public. She asks the questions the audience is too shy to ask.
 - **Design:** warm brown skin, dark brown expressive eyes, black hair (shoulder-length bob, ponytail or bun,
   as in the reference sheet), small nose stud, friendly open smile. Everyday clothes: kurtas, cotton shirts,
-  sweaters, a mustard-and-maroon scarf. Colour-pencil / notebook-sketch illustration style.
+  sweaters, a mustard-and-maroon scarf. Bright, clean flat-colour illustration on a white background (owner's
+  choice, 19 Dec 2026, replacing the notebook-sketch style).
 - **Rules:**
   - Mascot-style character. **Never** a real customer, never a testimonial, never "my story", never says she
     invested in, earned from or chose any fund.
@@ -21,9 +23,10 @@ The canonical reference art is in `assets/characters/`. If this file and the art
 
 ## K (supporting)
 
-- **Reference:** `assets/characters/k_mascot_reference.png`
+- **Reference:** `assets/characters/k_mascot_reference.png` (sheet); `k_single_reference.png` is the clean crop
+  (no logo, tagline or disclaimer) the image model is given.
 - **Design:** a chunky, rounded, sandstone-beige letter K with a friendly face (big eyes, rosy cheeks), thin
-  arms and legs, simple shoes, and a small green rupee necktie or bow tie. Hand-drawn notebook ink style. May
+  arms and legs, simple shoes, and a small green rupee necktie or bow tie. Same bright illustration style as Anjali. May
   carry a single plain gold coin as a prop (no symbol or lettering on the coin in the illustration; any rupee
   sign is added by code if needed).
 - **Rules:**
