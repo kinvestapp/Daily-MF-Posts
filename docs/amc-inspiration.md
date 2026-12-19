@@ -1,13 +1,39 @@
 # What the top AMCs do on social, and what K-Invest can borrow (19 Dec 2026)
 
-Source: press and trade coverage of the top 10 AMCs' campaigns (links at the end). Instagram itself could not be
-read (blocked from this environment, and logged-out visitors see no posts), so this covers campaign themes, not
-post-by-post designs. Several articles are years old; the patterns still hold.
+Sources: (1) the AMC benchmark, 30 recent posts from each of 37 AMC accounts read through the Graph API
+(`data/amc_benchmark/2026-12-19.json`, thumbnails beside it; `abslmutualfund` was not found); (2) press and
+trade coverage of the top AMCs' campaigns (links at the end).
 
 **Rule for everything below:** borrow the pattern, never the brand. No AMC names, slogans, hashtags or visual
 identity in K-Invest posts (fund rules C13 already block AMC and scheme names). No timing or return promises.
 
-## Seven patterns
+## What the data shows (37 accounts, 1,110 posts, read 19 Dec 2026)
+
+Score = (likes + 2 x comments) per 1,000 followers; "lift" = a post's score / that account's median post.
+
+1. **Quizzes and puzzles win by a mile.** 11 of the top 16 posts by lift ask the viewer to answer in the
+   comments: multiple choice A-D ("What does NAV represent?", "What is the Rule of 72 used to estimate?"),
+   **Red flag / Green flag** ("I only invest when the market is going up."), True or False, **Guess the word**
+   from three clues, a word scramble, and **Spot 5 differences**. Lift 6x to 62x, with comments roughly equal
+   to likes. Several were prize contests ("tag 3 friends, win a voucher"); the no-prize quizzes from three
+   other AMCs still reached 6x to 12x. K-Invest should run quizzes **without prizes** (an inducement is a
+   compliance risk for a distributor).
+2. **Format matters less than interaction.** Against each account's own median, Reels, carousels and images
+   score about the same (1.03, 1.0, 1.0). Across accounts carousels edge ahead (median 1.04 vs Reels 0.81,
+   images 0.49 per 1,000 followers).
+3. **Design of the winners:** one bright solid background (white, sky blue, red, green), one big bold
+   question, 2 to 4 answer chips labelled A-D or two flags, the logo top-right, the disclaimer in a thin band
+   at the bottom. No photos needed. This matches the new bright Anjali style.
+4. **Other formats that lifted:** a talking-head expert explaining one idea (20x), a guest-expert episode on
+   financial scams (18x), a two-day mystery teaser in Hinglish ("Iktees ke baad battis") that paid off in a
+   story Reel (13x), and festival or office-celebration moments (10x).
+5. **Baseline engagement is tiny:** a median post gets about 1 like per 1,000 followers, so big followings
+   (often from ads) do not mean an engaged audience. K-Invest's small, local, engaged audience is not behind.
+6. **Rhythm:** median 4.1 posts a week; median caption about 350 characters.
+7. **Every post carries the registered name and registration number** in the bottom band, next to the
+   standard disclaimer.
+
+## Seven patterns (press coverage)
 
 1. **One long-running tagline that every post repeats.** Each AMC owns a line for years: a hashtag or a short
    phrase in Hinglish (an "SIP at the right time" line, a "thoughtful investing" hashtag, a "who ate it?" savings
@@ -49,11 +75,12 @@ reach, the first second decides, and saves and shares count more than likes (car
 
 | Pick | Idea | Why first | Effort |
 |---|---|---|---|
+| 0 | **Weekly no-prize quiz post** (rotating: A-D question, Red flag / Green flag, True or False, Guess the word), answer revealed in a Reel or Story the next day | the strongest pattern in the data (6x to 62x); bright single-colour design, no new art | template + rotation |
 | 1 | **Pongal special** (Anjali, undiyal + pongal pot, Tanglish), publish 13-14 Jan 2027 | dated: 4 weeks away; festival content is shared in families | template + 1 Reel |
 | 2 | **Recurring tagline** on every post (end card + caption line), e.g. a short Tanglish line about small steady steps | cheap, builds recall; measured before/after | caption + frame |
 | 3 | **Undiyal motif series** (old habit -> new tool), 4 posts | reuses Anjali scenes, high save potential | templates |
 | 4 | **Pure-Tamil arm** after E2 ends | follows the AMCs' regional push; one language test at a time | experiment |
-| 5 | **Story poll / quiz + answer Reel** | replies and shares; no new art | workflow |
+| 5 | **Scam-awareness explainer** (fake tips, impersonation, "guaranteed returns") | a guest-expert scam episode lifted 18x; protective, safe topic | template |
 | 6 | **Step-up SIP / don't-pause hooks** | matches 2026 industry messaging | hooks.yaml |
 | 7 | **Festival calendar** for the planner (Tamil New Year, Aadi Perukku, Deepavali, Karthigai, Mother's Day) | plans ahead instead of reacting | config |
 
