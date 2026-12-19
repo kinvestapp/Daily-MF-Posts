@@ -184,7 +184,7 @@ pipeline already posted (no double posting); `media_publish` is never retried, a
 - Gap: each arm needs at least 5 Reels and 300 reach to call a winner, and there is one approved Anjali story.
   Reposting the same Reel 10 times is not a fair test, so more stories need writing and owner review.
 
-## 2026-12-19: weekly money quiz built (C16, off until the owner turns it on)
+## 2026-12-19: weekly money quiz built (C16, owner turned it on; first quiz Wed 23 Dec)
 
 **Data showed:** the AMC benchmark (37 accounts, 1,110 posts) found that posts asking people to answer in the
 comments (A to D, Red flag / Green flag, True or False, Guess the word) got 6x to 62x the engagement of the same

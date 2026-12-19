@@ -65,12 +65,12 @@ def test_quiz_day_and_rotation(tmp_path, monkeypatch):
     assert quiz.next_quiz(exclude_date="2026-12-23", bank=BANK)["quiz_id"] == first["quiz_id"]   # same-day re-run
 
 
-def test_flag_is_off_by_default_and_registered():
+def test_flag_is_registered_with_a_rollback():
     flags = json.loads((quiz.ROOT / "config" / "flags.json").read_text())
-    assert flags["weekly_quiz"] is False
+    assert isinstance(flags["weekly_quiz"], bool)
     changes = json.loads((quiz.ROOT / "data" / "changes.json").read_text())["changes"]
     c = next(x for x in changes if x["flag"] == "weekly_quiz")
-    assert c["rollback"] and c["status"] == "off"
+    assert c["rollback"] and c["status"] in ("off", "evaluating", "kept")
 
 
 def test_render_html_has_every_answer_and_the_legal_footer():

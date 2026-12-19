@@ -147,16 +147,17 @@
       "id": "C16",
       "title": "Weekly no-prize money quiz (2-slide carousel: question, then answer) every Wednesday in place of the queued post",
       "flag": "weekly_quiz",
-      "status": "off",
-      "shipped": null,
+      "status": "evaluating",
+      "shipped": "2026-12-19",
       "metric": "comments",
       "guard": "reach",
       "evaluation": {
         "type": "none",
         "why": "quiz posts carry slice 'quiz', so they stay out of the daily hook and theme stats; judged by the owner against the carousels (comments, saves, reach per post) after 4 quizzes"
       },
-      "rollback": "Set weekly_quiz=false in config/flags.json (the default): Wednesdays go back to the queued carousel and its Reel. Code: agent_v2/quiz.py, render.quiz_html, content/quizzes.json.",
-      "source": "AMC benchmark 19 Dec 2026: comment-to-answer quizzes got 6x to 62x the engagement of the same account's typical post (docs/amc-inspiration.md)"
+      "rollback": "Set weekly_quiz=false in config/flags.json : Wednesdays go back to the queued carousel and its Reel. Code: agent_v2/quiz.py, render.quiz_html, content/quizzes.json.",
+      "source": "AMC benchmark 19 Dec 2026: comment-to-answer quizzes got 6x to 62x the engagement of the same account's typical post (docs/amc-inspiration.md)",
+      "pr": 35
     }
   ],
   "backlog": [
