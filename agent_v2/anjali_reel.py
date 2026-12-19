@@ -230,11 +230,11 @@ def build_video(frames, durations, out_path, opening="slow_intro", track=None, f
     parts = [_clip_filter(i, d, opening if i == 0 else None) for i, d in enumerate(durations)]
     parts.append("".join(f"[v{i}]" for i in range(len(frames))) + f"concat=n={len(frames)}:v=1:a=0[v]")
     if track:
-        parts.append(f"[{len(frames)}:a]atrim=0:{total},afade=t=in:d=0.5,afade=t=out:st={max(0, total - 1.5)}:d=1.5,"
+        parts.append(f"[{len(frames)}:a]apad,atrim=0:{total},afade=t=in:d=0.5,afade=t=out:st={max(0, total - 1.5)}:d=1.5,"
                      f"asetpts=PTS-STARTPTS[a]")
     cmd += ["-filter_complex", ";".join(parts), "-map", "[v]"]
     if track:
-        cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "128k", "-ar", "48000"]
+        cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2"]
     # Instagram only processes 8-bit 4:2:0 H.264 (High profile). Without -pix_fmt the fade filter left the
     # stream in 4:4:4, and the 19 Dec container never finished processing.
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
@@ -374,7 +374,7 @@ def publish(name, date_str, upload=None, publish_fn=None, out_dir=None, profile_
     if upload is None or publish_fn is None:
         import publish_v2
         ig, token = os.environ["META_IG_USER_ID"], os.environ["META_ACCESS_TOKEN"]
-        upload = upload or (lambda reel, cap: publish_v2.upload_reel(ig, token, reel, cap))
+        upload = upload or (lambda reel, cap: publish_v2.upload_reel(ig, token, reel, cap, tries=120))   # up to 10 min
         publish_fn = publish_fn or (lambda cid: publish_v2.publish_container(ig, token, cid))
     reel = meta["reel"] if Path(meta["reel"]).is_absolute() else str(ROOT / meta["reel"])
     try:

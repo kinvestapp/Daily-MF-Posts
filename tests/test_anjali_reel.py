@@ -122,6 +122,10 @@ def test_render_builds_a_30s_reel_and_meta(tmp_path, monkeypatch):
                             "stream=pix_fmt,profile", "-of", "csv=p=0", meta["reel"]],
                            capture_output=True, text=True, check=True).stdout
     assert "yuv420p" in probe and "4:4:4" not in probe     # Instagram cannot process 4:4:4
+    audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration",
+                            "-of", "csv=p=0", meta["reel"]], capture_output=True, text=True, check=True).stdout
+    if audio.strip():
+        assert abs(float(audio) - 30) < 0.3                  # music covers the whole Reel
 
 
 @pytest.fixture(autouse=True)
