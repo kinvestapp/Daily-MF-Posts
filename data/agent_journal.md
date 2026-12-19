@@ -183,3 +183,17 @@ pipeline already posted (no double posting); `media_publish` is never retried, a
   for the checklist carousel review, E11 for the series review, E12 for E2 to finish.
 - Gap: each arm needs at least 5 Reels and 300 reach to call a winner, and there is one approved Anjali story.
   Reposting the same Reel 10 times is not a fair test, so more stories need writing and owner review.
+
+## 2026-12-19: weekly money quiz built (C16, off until the owner turns it on)
+
+**Data showed:** the AMC benchmark (37 accounts, 1,110 posts) found that posts asking people to answer in the
+comments (A to D, Red flag / Green flag, True or False, Guess the word) got 6x to 62x the engagement of the same
+account's typical post. The top ones were prize contests; no-prize quizzes still reached 6x to 12x.
+
+**Changed:** `agent_v2/quiz.py` turns `content/quizzes.json` (10 quizzes, no prizes, every field linted) into a
+bright 2-slide carousel: the question with "comment your answer, then swipe", then the answer and one line on why.
+On Wednesdays, with `weekly_quiz` on, it replaces the queued carousel, with no Reel (it would give the answer
+away). Quiz posts carry slice "quiz" so they do not skew the daily hook statistics.
+
+**Why this one:** the strongest single pattern in the benchmark, it needs no new art, and comments are a
+reach signal the daily carousels barely get (0 comments in the last two weekly reports).

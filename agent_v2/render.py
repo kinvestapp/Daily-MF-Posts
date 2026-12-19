@@ -142,6 +142,12 @@ QA_JS = """
     main.querySelectorAll('*').forEach(c => { const r = c.getBoundingClientRect(); if (r.height > 0) bottom = Math.max(bottom, r.bottom); });
     if (bottom > footer.getBoundingClientRect().top - 16) issues.push('content collides with footer');
   }
+  const prompt = document.querySelector('.prompt');
+  if (main && prompt) {
+    let b2 = 0;
+    main.querySelectorAll('*').forEach(c => { const r = c.getBoundingClientRect(); if (r.height > 0) b2 = Math.max(b2, r.bottom); });
+    if (b2 > prompt.getBoundingClientRect().top - 16) issues.push('content collides with the prompt bar');
+  }
   if (footer) {
     const fr = footer.getBoundingClientRect();
     if (fr.bottom > frame.bottom - 24) issues.push('footer clipped at bottom');
@@ -157,7 +163,7 @@ QA_JS = """
     if (f2.getBoundingClientRect().height > 30) issues.push('footer line 2 wraps');
   }
   const bad = [];
-  document.querySelectorAll('.h1,.title,.ct,.cx,.sub,.kicker').forEach(el => { if (el.scrollWidth > el.clientWidth + 1) bad.push(el.className); });
+  document.querySelectorAll('.h1,.title,.ct,.cx,.sub,.kicker,.qtext,.otext,.atext,.why').forEach(el => { if (el.scrollWidth > el.clientWidth + 1) bad.push(el.className); });
   if (bad.length) issues.push('text wider than container: ' + bad.join(','));
   return {issues, text: document.body.innerText};
 }
@@ -183,8 +189,98 @@ def _emphasis(headline):
     return " ".join(words[:-2]) + " <em>" + " ".join(words[-2:]) + "</em>"
 
 
+QUIZ_CSS = """
+.frame.bright{color:#0B1B3F;background:#FFFFFF}
+.frame.bright .grid{display:none}
+.bright .band{position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(90deg,#0B1B3F,#1E4FA8)}
+.bright .dot{background:rgba(11,27,63,.18)}
+.bright .dot.on{background:#D4A24C}
+.bright .badge{background:transparent;padding:0}
+.bright .kicker{color:#0B1B3F;border-color:#D4A24C;background:#FFF6E3}
+.bright .footer{border-top-color:rgba(11,27,63,.16);color:rgba(11,27,63,.78)}
+.bright .f2{color:rgba(11,27,63,.62)}
+.qcard{margin-top:34px;background:#EEF5FF;border:2px solid #D5E5FB;border-radius:40px;padding:40px 46px}
+.qtext{text-wrap:balance;font-weight:800;font-size:62px;line-height:1.12;letter-spacing:-.02em;color:#0B1B3F}
+.opts{margin-top:30px;display:flex;flex-direction:column;gap:16px}
+.opt{display:flex;align-items:center;gap:26px;background:#fff;border:2px solid #E3E8F2;border-radius:28px;padding:18px 28px}
+.let{flex:none;width:58px;height:58px;border-radius:50%%;background:#0B1B3F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px}
+.otext{font-weight:700;font-size:34px;line-height:1.2;color:#0B1B3F}
+.pair{margin-top:56px;display:flex;gap:36px}
+.pill{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;background:#fff;border:2px solid #E3E8F2;border-radius:36px;padding:40px 20px}
+.pill .lab{font-weight:800;font-size:40px;letter-spacing:.06em}
+.clue{display:flex;align-items:center;gap:26px;background:#fff;border:2px solid #E3E8F2;border-radius:28px;padding:22px 28px}
+.blanks{margin-top:34px;display:flex;gap:16px;justify-content:center}
+.blank{width:70px;height:70px;border-bottom:8px solid #D4A24C}
+.prompt{position:absolute;left:%(M)dpx;right:%(M)dpx;bottom:176px;display:flex;align-items:center;justify-content:center;gap:16px;
+  background:#0B1B3F;color:#fff;border-radius:99px;padding:26px 30px;font-weight:800;font-size:34px}
+.acard{margin-top:44px;display:flex;align-items:center;gap:34px;background:#ECFAF1;border:2px solid #BFE8CF;border-radius:40px;padding:44px 48px}
+.tick{flex:none;width:120px;height:120px;border-radius:50%%;background:#1E9E5A;display:flex;align-items:center;justify-content:center}
+.atext{text-wrap:balance;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.02em;color:#0B1B3F}
+.why-h{margin-top:48px;font-weight:800;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:#B7862C}
+.why{margin-top:16px;font-weight:500;font-size:38px;line-height:1.42;color:#24324F}
+.qcta{margin-top:48px;align-self:flex-start;display:flex;align-items:center;gap:18px;background:#FFF6E3;border:2px solid #D4A24C;color:#0B1B3F;font-weight:800;font-size:34px;border-radius:99px;padding:22px 40px}
+.bright .web{color:#1E4FA8}
+""" % {"M": MARGIN}
+
+
+def _flag(color, size=96):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/>'
+            f'<path d="M5 4h12l-2.5 4L17 12H5" fill="{color}"/></svg>')
+
+
+TICK = ('<svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" '
+        'stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')
+RED, GREEN = "#E5484D", "#1E9E5A"
+
+
+def quiz_html(slide, index, total):
+    """Bright quiz slides (kind 'quiz' and 'answer'): white page, navy text, one big question."""
+    if slide["kind"] == "quiz":
+        t = slide["type"]
+        if t == "mcq":
+            ask = f'<div class="qtext" data-maxlines="4" data-minsize="44" data-safe="question">{esc(slide["question"])}</div>'
+            extra = '<div class="opts">' + "".join(
+                f'<div class="opt" data-safe="option"><div class="let">{"ABCD"[i]}</div><div class="otext">{esc(o)}</div></div>'
+                for i, o in enumerate(slide["options"])) + "</div>"
+        elif t in ("flags", "truefalse"):
+            ask = f'<div class="qtext stmt" data-maxlines="4" data-minsize="44" data-safe="statement">\u201c{esc(slide["statement"])}\u201d</div>'
+            if t == "flags":
+                pills = [(_flag(RED), "RED FLAG", RED), (_flag(GREEN), "GREEN FLAG", GREEN)]
+            else:
+                pills = [(TICK.replace('stroke="#fff"', f'stroke="{GREEN}"'), "TRUE", GREEN),
+                         ('<svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.6" '
+                          'stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>', "FALSE", RED)]
+            extra = '<div class="pair">' + "".join(
+                f'<div class="pill" data-safe="pill">{svg}<div class="lab" style="color:{c}">{lab}</div></div>'
+                for svg, lab, c in pills) + "</div>"
+        else:   # guess_word
+            ask = '<div class="qtext" data-maxlines="2" data-minsize="44" data-safe="question">Guess the money word</div>'
+            extra = ('<div class="opts">' + "".join(
+                f'<div class="clue" data-safe="clue"><div class="let">{i + 1}</div><div class="otext">{esc(c)}</div></div>'
+                for i, c in enumerate(slide["clues"])) + "</div>"
+                + '<div class="blanks">' + '<div class="blank"></div>' * min(int(slide.get("letters") or 3), 10) + "</div>")
+        body = (f'<div class="main" data-safe="main"><div class="kicker">{esc(slide.get("kicker"))}</div>'
+                f'<div class="qcard">{ask}</div>{extra}</div>'
+                f'<div class="prompt" data-safe="prompt" data-above-footer="prompt">{esc(slide.get("prompt"))} '
+                f'{icon("arrow", 36, "#F2C879", 2.2)}</div>')
+    else:   # answer
+        mark = _flag(RED if slide.get("verdict") == "red" else GREEN, 80) if slide.get("verdict") else TICK
+        bg = "#FFF" if slide.get("verdict") else GREEN
+        body = (f'<div class="main" data-safe="main"><div class="kicker">{esc(slide.get("kicker"))}</div>'
+                f'<div class="acard"><div class="tick" style="background:{bg}">{mark}</div>'
+                f'<div class="atext" data-maxlines="3" data-minsize="40" data-safe="answer">{esc(slide["answer"])}</div></div>'
+                f'<div class="why-h">Why</div><div class="why" data-safe="why">{esc(slide["why"])}</div>'
+                f'<div class="qcta" data-safe="cta">{icon("bookmark", 40, "#0B1B3F", 2)}<span>{esc(slide.get("cta"))}</span></div>'
+                f'<div class="web" data-safe="web">www.assetplus.in/mfd/ARN-366802</div></div>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{_font_face()}{CSS}{QUIZ_CSS}</style></head>'
+            f'<body><div class="frame bright"><div class="band"></div>{_top(index, total)}{body}{_footer()}</div></body></html>')
+
+
 def slide_html(slide, index, total):
     kind = slide["kind"]
+    if kind in ("quiz", "answer"):
+        return quiz_html(slide, index, total)
     if kind == "hook":
         body = (
             f'<div class="main" data-safe="main"><div class="kicker">{esc(slide.get("kicker"))}</div>'
@@ -230,13 +326,16 @@ def render_slides(post, out_dir, stem, theme=None):
         ctx = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=SCALE)
         page = ctx.new_page()
         for i, slide in enumerate(slides):
-            page.set_content(themes.apply(slide_html(slide, i, len(slides)), theme), wait_until="load")
+            html_ = slide_html(slide, i, len(slides))
+            if slide["kind"] not in ("quiz", "answer"):   # quiz slides keep their own bright look
+                html_ = themes.apply(html_, theme)
+            page.set_content(html_, wait_until="load")
             page.evaluate("document.fonts.ready")
             page.evaluate(FIT_JS)
             qa = page.evaluate(QA_JS)
             for issue in qa["issues"]:
                 all_issues.append(f"slide {i + 1}: {issue}")
-            if slide["kind"] == "cta":
+            if slide["kind"] in ("cta", "answer"):
                 for req in ("ARN-366802", FOOTER_RISK):
                     if req not in qa["text"]:
                         all_issues.append(f"slide {i + 1}: missing required footer text {req!r}")

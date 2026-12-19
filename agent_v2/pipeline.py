@@ -15,7 +15,7 @@ from .content import generate_post
 from .post_queue import next_item, remaining
 from .hooks import pick_hook, pick_topic
 from .reel import build_reel
-from . import experiments
+from . import experiments, quiz
 from .experiments import choose_theme
 from .alerts import Alerts
 from .flags import flag, today_ist
@@ -28,6 +28,10 @@ CAPTION_FOOTER = (
     "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
 )
 MAX_RENDER_ATTEMPTS = 3
+
+
+class _NoReel(Exception):
+    """Quiz days publish no Reel."""
 
 
 def load_history():
@@ -83,17 +87,31 @@ def main():
     # CONTENT_SOURCE: "queue" = only pre-written posts (no API calls, no credits);
     #                 "auto"  = queue first, then the Claude API if a key is set; "api" = API only.
     source = os.environ.get("CONTENT_SOURCE", "auto")
+    # Weekly money quiz (flag weekly_quiz): on the quiz weekday the next unused quiz replaces the carousel.
+    quiz_post, paths, issues = None, [], ["not started"]
+    if not args.sample and flag("weekly_quiz", False) and quiz.is_quiz_day(date_str):
+        quiz_post = quiz.next_quiz(exclude_date=date_str)
+        if quiz_post is None:
+            print("[quiz] quiz day, but no unused clean quiz is left in content/quizzes.json; normal post today")
+        else:
+            paths, issues = render_slides(quiz_post, day_dir, date_str)
+            if issues:   # never block the day: alert and fall back to the normal post
+                Alerts("pipeline").error("quiz_render", f"{quiz_post['quiz_id']}: {issues}", date=date_str)
+                shutil.rmtree(day_dir, ignore_errors=True)
+                quiz_post = None
+            else:
+                print(f"[quiz] using {quiz_post['quiz_id']}")
     queued = None
-    if not args.sample and source in ("queue", "auto"):
+    if quiz_post is None and not args.sample and source in ("queue", "auto"):
         queued = next_item(exclude_date=date_str)
         if queued is None and source == "queue":
             raise RuntimeError("Content queue is empty. Add posts to content_queue/ (or set CONTENT_SOURCE=api).")
         if queued is not None:
             print(f"[queue] using {queued['queue_id']} ({len(remaining(date_str)) - 1} left after this one)")
 
-    post, paths, issues = None, [], ["not started"]
+    post = quiz_post
     tried = set()
-    for attempt in range(1, MAX_RENDER_ATTEMPTS + 1):
+    for attempt in range(1, MAX_RENDER_ATTEMPTS + 1 if quiz_post is None else 1):
         if args.sample:
             post = json.load(open(ROOT / "agent_v2" / "fixtures" / "sample_post.json", encoding="utf-8"))
         elif queued is not None:
@@ -115,9 +133,12 @@ def main():
         raise RuntimeError(f"Quality gate failed after {MAX_RENDER_ATTEMPTS} attempts: {issues}")
 
     rel = [str(Path(p).relative_to(ROOT)) for p in paths]
-    variants, ran = render_variants(post, date_str)
+    if quiz_post is not None:   # no Reel on quiz days (it would give the answer away); no render experiments
+        variants, ran = {}, []
+    else:
+        variants, ran = render_variants(post, date_str)
     reel_rel, reel_audio, reel_error, hook_card = None, None, None, None
-    if variants["reel_opening"] == "kinetic_hook":
+    if variants.get("reel_opening") == "kinetic_hook":
         try:
             from .reel_opening import render_hook_card
             hook_card, card_issues = render_hook_card(post["slides"][0], day_dir / f"{date_str}-hook.jpg", theme)
@@ -128,8 +149,12 @@ def main():
             variants["reel_opening"], hook_card = "slide_zoom", None
     print(f"[pipeline] variants: {variants} (experiments: {ran})")
     try:
+        if quiz_post is not None:
+            raise _NoReel()
         reel_abs, reel_audio = build_reel(paths, day_dir / "reel.mp4", opening=variants["reel_opening"], hook_card=hook_card)
         reel_rel = str(Path(reel_abs).relative_to(ROOT))
+    except _NoReel:
+        pass
     except Exception as e:  # a failed Reel must never block the carousel, but it is never silent either
         reel_error = e
     meta = {
@@ -146,7 +171,7 @@ def main():
         "caption": post["caption"],
         "caption_full": post["caption"] + CAPTION_FOOTER,
         "images": rel,
-        "format": "carousel_3",
+        "format": "quiz" if quiz_post is not None else "carousel_3",
         "theme": theme,
         "reel": reel_rel,
         "reel_audio": reel_audio,
@@ -154,6 +179,8 @@ def main():
         "experiments": ran,
         "published": {},
     }
+    if quiz_post is not None:
+        meta.update(slice="quiz", quiz_id=quiz_post["quiz_id"])
     OUT.mkdir(parents=True, exist_ok=True)
     prev = OUT / f"{date_str}.json"
     if prev.exists():   # a re-run on the same day must remember what was already published
