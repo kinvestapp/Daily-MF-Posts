@@ -234,8 +234,11 @@ def build_video(frames, durations, out_path, opening="slow_intro", track=None, f
                      f"asetpts=PTS-STARTPTS[a]")
     cmd += ["-filter_complex", ";".join(parts), "-map", "[v]"]
     if track:
-        cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "128k"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS), "-t", f"{total}",
+        cmd += ["-map", "[a]", "-c:a", "aac", "-b:a", "128k", "-ar", "48000"]
+    # Instagram only processes 8-bit 4:2:0 H.264 (High profile). Without -pix_fmt the fade filter left the
+    # stream in 4:4:4, and the 19 Dec container never finished processing.
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high",
+            "-r", str(FPS), "-t", f"{total}",
             "-movflags", "+faststart", str(out_path)]
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(cmd, check=True)
