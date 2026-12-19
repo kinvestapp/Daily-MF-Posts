@@ -22,6 +22,7 @@ from .flags import IST, parse_ts
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "public" / "posts_v2"
+ANJALI_POSTS = ROOT / "public" / "anjali"   # Anjali Reels (agent_v2.anjali_reel)
 METRICS = ROOT / "data" / "metrics.jsonl"
 ACCOUNT = ROOT / "data" / "account_metrics.jsonl"
 CAPS = ROOT / "data" / "meta_capabilities.json"
@@ -195,7 +196,9 @@ def due_snapshots(now=None, posts_dir=None, metrics_path=None):
     """Yield (meta, window, media_id, kind, platform, published_at, age_h) for every elapsed, unlogged window."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     seen = load_existing(metrics_path)
-    for f in sorted(glob.glob(str(Path(posts_dir or POSTS) / "*.json"))):
+    dirs = [posts_dir] if posts_dir else [POSTS, ANJALI_POSTS]
+    files = sorted(f for dd in dirs for f in glob.glob(str(Path(dd) / "*.json")))
+    for f in files:
         meta = json.load(open(f, encoding="utf-8"))
         pub = meta.get("published", {})
         for platform, kind, key, ts_key in ITEMS:
@@ -214,7 +217,9 @@ def snapshot_row(meta, window, media_id, kind, platform, ts, age_h, metrics, now
     sched, late = pub.get("scheduled_for"), pub.get("lateness_min")
     if kind == "reel" and pub.get("reel_scheduled_for"):   # the Reel can go out in its own (evening) slot
         sched, late = pub["reel_scheduled_for"], pub.get("reel_lateness_min")
+    tagged = {k: meta[k] for k in ("slice", "template") if meta.get(k)}   # template-series posts (Anjali)
     return {
+        **tagged,
         "date": meta["date"], "media_id": media_id, "window": window, "platform": platform, "format": kind,
         "hook": meta.get("hook"), "topic": meta.get("topic"), "segment": meta.get("segment"),
         "theme": meta.get("theme", "midnight_gold"), "lang": meta.get("lang", "en"), "series": meta.get("series"),

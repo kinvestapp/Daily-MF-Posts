@@ -173,6 +173,41 @@ the owner): Instagram and Facebook week-on-week (reach, non-follower reach, foll
 enquiries), finished experiments with confidence, what changed and why, what is next, and approvals needed (one
 question per decision).
 
+## Anjali content series and compliant growth experiments (added 2026-12-17)
+
+Character-led content (Anjali, a fictional mascot-style lead; K supporting), built as data: hook library
+(`content/hooks.yaml`, 16 positive hooks), storytelling terms (`content/terms.yaml`, 12), frozen character specs
+(`content/characters.md`), illustration prompts, hashtag sets, and templates in `templates/`: the 30 s Reel
+"Where does the Rs 500 go?", its 3-episode series, the checklist carousel (4 topics) and the fund-category
+explainer (the only approved format for fund content). `content/post_map.json` maps every post to its hooks and terms.
+
+Compliance additions (enforced by `agent_v2/anjali_gate.py` + `agent_v2/fund_rules.py`, tests in
+`tests/test_anjali_*.py`, `tests/test_fund_rules.py`): no AMC or scheme names anywhere (hashtags included); no
+buy/sell/pick/recommend/best/top about funds; no returns, CAGR, projections or past performance; percentages only
+inside a hypothetical split carrying both labels; contributions-only number examples with "For illustration only"
+in the same segment; authority hooks state only allowed regulatory facts; no social-proof numbers or testimonials;
+scarcity only for onboarding or webinars; tax content on hold; "retention curve" never on screen. Every template is
+`pending_review` with `auto_publish: false` while `compliance/pending_regulation.md` (SEBI Common Advertisement Code
+consultation, June 2026) is open. `can_publish` also needs the owner's first-post review (A3). The profile
+disclosure check (registered name + ARN on both home pages) stops all publishing when it fails (flag off until A5).
+
+### Anjali experiments (queued; slice `anjali`, at most two at once)
+
+| id | variable | arms (control first) | metric | planned window | gate |
+|----|----------|----------------------|--------|----------------|------|
+| E10 | `anjali_opening` | `slow_intro` vs `motion_first` | 3-second hold (1 - skip rate, Beta-Binomial) | 11 Jan to 8 Feb 2027 | review, A3, A4 |
+| E13 | `anjali_format` | `reel` vs `checklist_carousel` | saves per account reached | 11 Jan to 8 Feb 2027 | review, A3, A4 |
+| E12 | `anjali_lang` | `en` vs `tanglish` | non-follower reach (total reach as proxy) | 8 Feb to 8 Mar 2027 | also waits for E2 |
+| E14 | `anjali_hashtags` | `finance_education_only` vs `chennai_local_plus_education` | non-follower reach (proxy) | 8 Feb to 8 Mar 2027 | review, A3, A4 |
+| E11 | `anjali_packaging` | `single_30s` vs `series_3ep` | shares per account reached (owner's proxy for follows, A7) | 8 Mar to 5 Apr 2027 | review of the series template |
+
+Windows are the latest end dates (28 days); a test ends earlier if the decision rule is met. Nothing starts before
+the gates open, so real dates move with the owner's reviews.
+
+**Publishing (2026-12-17):** `agent_v2/anjali_reel.py` renders the approved Reel; the person-started "Anjali Reel"
+workflow renders first (artifact plus commit for review), then publishes with publish=true through
+`anjali_gate.can_publish`. Experiments are switched on; E10 is the first to run.
+
 ## Status
 
 | Phase | State |
@@ -180,6 +215,7 @@ question per decision).
 | 0 measurement | PR #18: clock, Facebook + follower-split insights, alerts, kill switch, guard |
 | 1 honest learning | learner, registry, honest strategist, weekly report |
 | 2 reach first | E1 kinetic Reel opening + E2 language test running from 13 Dec; E3 to E8 in backlog |
+| Anjali series | 17 Dec: owner approved the first Reel (A3) and resolved the SEBI review (A4); other templates await review; fund rules on for all content; E10 to E14 queued (flag anjali_experiments off) |
 | 3 self-improvement | self-change registry + automatic flag rollback, weekly pick (`data/next_change.md`), weekly coding session; first change C2 evening Reel slot (E9) from 13 Dec |
 
 Not built yet (next sessions): weekly trend scan (needs a source the network policy allows), location tags (E5

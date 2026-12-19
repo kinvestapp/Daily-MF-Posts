@@ -1,0 +1,97 @@
+# "Where does the Rs 500 go?" as a 3-episode series. Same content as templates/reel_anjali_30s.yaml.
+# Each episode is a standalone Reel and must pass every rule on its own (tests/test_anjali_series.py).
+# Footer and disclaimer are rendered by code on every frame of every episode.
+id: reel_anjali_series
+title: Where does the Rs 500 go? (3 parts)
+format: reel
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_series
+compliance:
+  status: pending_review
+  auto_publish: false
+  regulation_hold: sebi_common_ad_code_2026
+  reviewed_by: null
+  reviewed_on: null
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Persistent band in the bottom 200 px of every frame of every episode, rendered by code.
+episodes:
+  - id: ep1
+    title: "Part 1: the question (hook and loop)"
+    duration_s: 12
+    segments:
+      - {id: s01, start: 0, end: 2, hooks: [curiosity], terms: [hook, pattern_interrupt, text_overlay],
+         on_screen: "Rs 500 a month. Where does it go?", visual: {image: rs500_open, motion: "K pops in mid-sentence"}}
+      - {id: s02, start: 2, end: 5, hooks: [curiosity], terms: [open_loop, series_format, text_overlay],
+         on_screen: "Three short parts. Part 1 starts now.", visual: {image: rs500_open}}
+      - {id: s03, start: 5, end: 9, hooks: [empathy, social_proof], terms: [text_overlay],
+         on_screen: "Feeling late to start? You're not the only one asking.", visual: {image: rs500_empathy}}
+      - {id: s04, start: 9, end: 12, hooks: [curiosity], terms: [loop, series_format, text_overlay],
+         on_screen: "Rs 500 a month. Where does it go? Follow for Part 2.",
+         overlay_series: "Part 2 next: what a mixed-asset category usually holds.",
+         visual: {image: rs500_open, motion: "cut back to the opening frame"}}
+    caption: >-
+      Rs 500 a month. Where does it go? Part 1 of 3. Follow so Part 2 finds you: what a mixed-asset category
+      usually holds.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated notebook scene of Anjali, a cartoon young woman, holding a coin at a bus stop while the small K mascot pops in, with overlays asking where a Rs 500 monthly SIP goes.
+  - id: ep2
+    title: "Part 2: inside the category (explainer)"
+    duration_s: 15
+    segments:
+      - {id: s01, start: 0, end: 3, hooks: [contrarianism], terms: [hook, micro_payoffs, text_overlay],
+         on_screen: "Myth: mutual funds are only for rich people. Fact: you can start a SIP with a small monthly amount.",
+         visual: {image: rs500_myth}}
+      - {id: s02, start: 3, end: 7, hooks: [surprise], terms: [payoff, text_overlay],
+         on_screen: "A mixed-asset category fund usually holds more than one asset type.", visual: {image: category_jars}}
+      - id: s03
+        start: 7
+        end: 11
+        hooks: [authority]
+        terms: [micro_payoffs, text_overlay]
+        on_screen: "In India, SEBI regulates mutual funds."
+        hypothetical_split: {equity: 70, debt: 20, gold: 10}
+        split_text: "70% equity, 20% debt, 10% gold"
+        labels: ["Hypothetical category split, not any fund or recommendation", "For illustration only"]
+        visual: {image: category_jars, motion: "code-drawn bars fill the three jars"}
+      - {id: s04, start: 11, end: 15, hooks: [nostalgia, pride], terms: [series_format, save_bait, text_overlay],
+         on_screen: "Amma's gold bangles, saved slowly. Same idea, new tool. Save this.",
+         overlay_series: "Part 3 next: where your Rs 500 went, and one free next step.",
+         visual: {image: amma_bangles}}
+    caption: >-
+      Part 2 of 3. A mixed-asset category usually holds more than one asset type. The split shown is a
+      hypothetical category split, not any fund or recommendation, for illustration only. Save it for Part 3.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated scene of Anjali sorting coins into three jars with the K mascot, explaining a hypothetical category split for illustration only.
+  - id: ep3
+    title: "Part 3: the payoff and the next step"
+    duration_s: 15
+    segments:
+      - id: s01
+        start: 0
+        end: 4
+        hooks: [envy, softened_fomo]
+        terms: [hook, text_overlay]
+        on_screen: "Start at 25 or at 35, same Rs 500 a month, until 60. What you put in: Rs 500 x 12 x 35 = Rs 2,10,000 vs Rs 500 x 12 x 25 = Rs 1,50,000."
+        labels: ["Your contributions only", "For illustration only"]
+        visual: {image: two_calendars}
+      - {id: s02, start: 4, end: 7, hooks: [curiosity], terms: [payoff, text_overlay],
+         on_screen: "So where did the Rs 500 go? Into fund units, spread across what the fund holds.",
+         visual: {image: marina_horizon}}
+      - {id: s03, start: 7, end: 10, hooks: [scarcity], terms: [call_to_action, text_overlay],
+         on_screen: "Free onboarding session this month, link in bio.", visual: {image: onboarding_laptop}}
+      - {id: s04, start: 10, end: 15, hooks: [belief, hope], terms: [loop, save_bait, share_trigger, series_format, text_overlay],
+         on_screen: "Small monthly amounts can become part of something much bigger. Save this. Send it to your Amma. Watch from Part 1.",
+         overlay_series: "Next week: Tanglish money tip of the week.",
+         visual: {image: marina_horizon, motion: "cut to the Part 1 opening frame"}}
+    caption: >-
+      Part 3 of 3: where the Rs 500 went. Contributions shown are for illustration only. Save the series, send it
+      to your Amma, and join the free onboarding session this month, link in bio.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated scenes of Anjali comparing two calendars and on Marina beach with the K mascot, showing contributions only for illustration and an onboarding invitation.

@@ -91,6 +91,12 @@ def publish(args) -> int:
     from .ig_publisher import notify, publish_carousel, publish_reel, trending_audio
     from .stock_picker import record_post
 
+    from agent_v2.alerts import Alerts
+    from agent_v2.profile_check import ok_to_publish
+    al = Alerts("stock_lens")
+    if not ok_to_publish(al):   # SEBI profile disclosure (flag profile_disclosure_check)
+        al.finish(exit=False)
+        return 3
     date = args.date or _today()
     meta_path = _meta_path(date)
     meta = json.loads(meta_path.read_text(encoding="utf-8"))

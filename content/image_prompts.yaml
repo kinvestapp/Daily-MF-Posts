@@ -1,0 +1,54 @@
+# Illustration prompts for the Anjali series. All on-image text is rendered by code, never by an image model.
+# Every prompt = base (below) + the scene line. tests/test_anjali_library.py checks every rule is present.
+version: 1
+size: {square: "1080x1080", portrait: "1080x1350 (4:5)"}
+references:
+  anjali: assets/characters/girl_character_reference.png
+  k: assets/characters/k_mascot_reference.png
+base: >-
+  Hand-drawn notebook sketch illustration on a single spiral-bound notebook page with faint ruled lines,
+  emerald green and warm gold palette with soft beige paper. Anjali, the young South Indian woman from the
+  reference sheet (warm brown skin, black hair, small nose stud, friendly smile), appears exactly once as the
+  central lead; she is illustrated, not a photo, and does not face the camera as a presenter. K, the chunky
+  rounded beige letter-K mascot with legs, shoes and a small green rupee necktie, appears exactly once,
+  small, in the bottom-left area just above the reserved bottom quarter. Keep the top-right corner (top 180 px,
+  right 260 px) completely empty paper for a logo overlay. Keep the bottom quarter of the page empty ruled
+  paper for text overlays. No text, no letters, no numbers, no logos and no brand marks anywhere in the image,
+  including on clothes, signs, screens, the coin and K's tie. Keep the outer 50 px margin free of detail.
+required_phrases:   # each must appear in `base` (checked by tests)
+  - "exactly once as the central lead"
+  - "appears exactly once"
+  - "bottom-left"
+  - "top-right corner"
+  - "bottom quarter"
+  - "No text, no letters, no numbers, no logos and no brand marks"
+  - "emerald green and warm gold"
+  - "notebook sketch"
+scenes:
+  - id: rs500_open
+    used_by: [reel_anjali_30s.s01, reel_anjali_series.ep1.s01]
+    scene: Anjali at a bus stop holding a single gold coin up to the light, puzzled; K pops in mid-step from the left, arms wide.
+  - id: rs500_empathy
+    used_by: [reel_anjali_30s.s03, reel_anjali_series.ep1.s02]
+    scene: Anjali on her office chair in OMR looking at a calendar with a gentle, thoughtful face; K beside a small stack of notebooks.
+  - id: rs500_myth
+    used_by: [reel_anjali_30s.s04, reel_anjali_series.ep2.s01]
+    scene: Anjali crossing out an imaginary thought cloud with a pencil, smiling; K giving a thumbs up.
+  - id: category_jars
+    used_by: [reel_anjali_30s.s05, reel_anjali_30s.s06, reel_anjali_series.ep2.s02, reel_anjali_series.ep2.s03, fund_category_explainer]
+    scene: Anjali sorting coins into three plain glass jars of different sizes (no labels on the jars; labels are added by code); K drops one coin into the smallest jar.
+  - id: amma_bangles
+    used_by: [reel_anjali_30s.s07, reel_anjali_series.ep2.s04]
+    scene: Anjali in Amma's kitchen looking at a small velvet box of gold bangles with a warm smile; K peeking from behind a steel tumbler.
+  - id: two_calendars
+    used_by: [reel_anjali_30s.s08, reel_anjali_series.ep3.s01]
+    scene: Anjali holding two plain wall calendars, one thick and one thin, comparing them; K stacking coins into two small piles.
+  - id: onboarding_laptop
+    used_by: [reel_anjali_30s.s09, reel_anjali_series.ep3.s03]
+    scene: Anjali at a laptop with a cup of filter coffee, relaxed, as if joining a call (blank screen); K waving.
+  - id: marina_horizon
+    used_by: [reel_anjali_30s.s10, reel_anjali_30s.s11, reel_anjali_series.ep3.s02, reel_anjali_series.ep3.s04]
+    scene: Anjali on Marina beach at sunrise holding one coin, looking at the horizon; K beside her footprints in the sand.
+  - id: checklist_desk
+    used_by: [checklist_carousel]
+    scene: Anjali at a desk ticking items in a blank notebook with a pencil; K holding up a blank sticky note.

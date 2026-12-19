@@ -1,0 +1,78 @@
+# AMC and fund-house brand names (hand-maintained seed list, December 2026). Scheme names start with the AMC
+# brand ("<brand> Flexi Cap Fund"), so a brand match also catches scheme names.
+# `always`: fails anywhere in content, in any case.
+# `with_fund_context`: common words; fails only when followed within three words by a fund word
+#   (Mutual Fund, MF, AMC, Asset Management, fund, scheme, a category name).
+# Refresh from AMFI's own list with: python tools/refresh_amc_names.py  (writes compliance/amc_names_amfi.txt,
+# which agent_v2/fund_rules.py also reads; needs portal.amfiindia.com to be reachable).
+always:
+  - Aditya Birla
+  - Sun Life
+  - ABSL
+  - ICICI
+  - ICICI Prudential
+  - HDFC
+  - SBI
+  - Kotak
+  - Axis
+  - Nippon
+  - Reliance Mutual
+  - Mirae
+  - Parag Parikh
+  - PPFAS
+  - Motilal Oswal
+  - Franklin Templeton
+  - Templeton
+  - Canara Robeco
+  - Baroda BNP
+  - BNP Paribas
+  - Mahindra Manulife
+  - WhiteOak
+  - White Oak
+  - Invesco
+  - Edelweiss
+  - DSP
+  - PGIM
+  - 360 ONE
+  - JM Financial
+  - Jio BlackRock
+  - BlackRock
+  - Bajaj Finserv
+  - Zerodha
+  - Samco
+  - Groww
+  - Quantum
+  - IIFL
+  - Sundaram
+  - UTI
+  - HSBC
+  - Tata
+  - Bandhan
+  - IDFC
+  - IDBI
+  - Navi
+  - Helios
+  - Shriram
+  - Abakkus
+  - Capitalmind
+  - Angel One
+  - L&T
+  - Principal Mutual
+with_fund_context:
+  - Quant
+  - Union
+  - Trust
+  - Choice
+  - LIC
+  - ITI
+  - NJ
+  - Bank of India
+  - Taurus
+  - Old Bridge
+  - Unifi
+  - Mahindra
+  - Baroda
+  - Canara
+  - Franklin
+  - Principal
+  - Reliance

@@ -111,3 +111,75 @@ touching the content or the Reel itself, so E1 stays a clean test of the opening
 **Data showed:** E1 reel_opening: no data yet; E2 lang: no data yet; E9 reel_slot: no data yet
 **Decided:** nothing cleared the decision rule
 **Belief now:** the defaults in data/experiments.json (reel_opening=slide_zoom, lang_tanglish_share=0.34, reel_slot=morning).
+
+## 2026-12-17: Anjali content series (session addendum to v3)
+
+**Checked first:** Phase 0 is merged and working: Facebook rows carry real values through the Page token, and
+lateness_min has stayed under 2 minutes since the clock (the 311-minute rows are the 12 Dec catch-up).
+
+**Built:** the hook (16) and term (12) libraries as data; frozen specs for Anjali and K that point at the existing
+reference art; illustration prompts; the 30 s Reel, its 3-episode series, the checklist carousel and the
+fund-category explainer as templates; a linter and publish gate for them; the profile disclosure check; the
+pending-regulation hold; a tax placeholder; experiments E10 to E14. Every behaviour is behind a flag that is off.
+
+**Why this shape:** the brief says nothing Anjali publishes before the owner reviews the first post and before the
+SEBI advertisement-code consultation is resolved, so templates are data and `can_publish` is the only door. Fund
+content can only be generic category explainers, so the linter fails names, calls, returns and stray percentages
+rather than trusting the copy.
+
+**Found on the way:**
+- The frozen v3 linter bans "regulated by SEBI", so the authority line reads "In India, SEBI regulates mutual funds."
+  The owner should confirm this wording during review.
+- Instagram reports neither follows nor follower/non-follower reach for single Reels. E12 and E14 judge on total
+  reach as the proxy (as E2 does); E11 is blocked until the owner chooses a proxy (A7). The 3-second hold for E10
+  comes from reels_skip_rate.
+- With fund_rules_all_content on, queued posts 027 (ELSS) and 030 (tax) would be skipped as tax content.
+- `learnings.md` does not exist in the repository; the compliance rules came from this plan's "Never change".
+- The registered name for the profile check is not in the repository (A5).
+
+**Waiting on the owner:** A3 first-post review, A4 SEBI consultation status, A5 registered name, A6 tax format,
+A7 metric for E11. Approvals go out in the weekly report email.
+
+## 2026-12-17: Instagram autopilot (`src/`), integrated with the existing pipeline
+
+**Asked:** a scheduled generate, validate, publish pipeline with a post-history ledger, token check and README.
+**Built it on the existing safety layers** (owner's choice): the compliance linter and fund rules validate every
+caption and slide; the kill switch, profile disclosure check, budget-capped `agent_v2.llm` and alert issues are
+reused; images are hosted from `public/autopilot/` on main like the daily posts; secrets fall back to the
+existing `META_*` ones, so no new secret is required.
+**Safe by default:** live only with `AUTO_POST=true` and `DRY_RUN=false`; in live mode it skips days the daily
+pipeline already posted (no double posting); `media_publish` is never retried, and a timeout is recorded as
+`unknown_timeout` for a person to check.
+**Cost:** one or two Haiku calls a day (about $0.01 a day), inside the shared $6 monthly cap, also in dry run.
+
+## 2026-12-17: owner decisions on A3 to A7
+
+- A3 yes: `reel_anjali_30s` marked approved (auto_publish stays false: a person presses publish). Flag
+  `anjali_templates` on. There is no renderer for Anjali Reels yet, so nothing publishes until one is built.
+- A4 yes: `compliance/pending_regulation.md` set to resolved by the owner. The other three templates stay
+  pending_review until the owner reviews each.
+- A5 "my profile": still need the exact registered-name text; the profile check stays off.
+- A6 ignore: tax content stays on hold.
+- A7 yes: E11 is judged on shares per account reached.
+- Fund rules on for all content (`fund_rules_all_content`). The already-published queue posts 027 (ELSS) and 030
+  (tax) moved to `content_queue/retired/`, as earlier used posts were, so the frozen queue test keeps passing.
+- PR stays single.
+
+## 2026-12-17: Anjali Reel renderer; experiments switched on (owner)
+
+- `agent_v2/anjali_reel.py` renders the approved `reel_anjali_30s`: 1080x1920 frames drawn in code (header and
+  logo, the scene illustration, the overlay line in the illustration's reserved bottom quarter, code-drawn split
+  bars and labels, the footer and disclaimer on every frame above the Reels caption zone), one ffmpeg clip per
+  segment with its exact timing, the E10 opening on the first second, a royalty-free track. Meta goes to
+  `public/anjali/<date>.json` with slice `anjali`, so insights collects its metrics and only the Anjali
+  experiments judge it (the learner now keeps Anjali rows out of the daily post's hook, theme and timing stats).
+- Illustrations come from `tools/anjali_illustrations.py`, outside the agent: the frozen compliance test bans
+  image-model clients in `agent_v2`. Gemini (existing `GEMINI_API_KEY`), 8 scenes once, then reused and
+  committed in `assets/anjali/scenes/` for the owner to look at.
+- Workflow "Anjali Reel" runs only when a person starts it. Step 1 (publish=false): illustrations, render,
+  artifact and commit. Step 2 (publish=true): `anjali_gate.can_publish(manual=True)` then upload and a single
+  `media_publish`, never retried; a failed upload is safe to re-run.
+- Owner asked to switch the experiments on: `anjali_experiments` true, E10 (opening) starts now. E13 and E14 wait
+  for the checklist carousel review, E11 for the series review, E12 for E2 to finish.
+- Gap: each arm needs at least 5 Reels and 300 reach to call a winner, and there is one approved Anjali story.
+  Reposting the same Reel 10 times is not a fair test, so more stories need writing and owner review.

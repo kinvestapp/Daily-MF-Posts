@@ -31,8 +31,11 @@ RATE_METRICS = {"saves": "saved", "shares": "shares", "follows": "follows", "pro
 
 
 # ---------------------------------------------------------------- data
-def load_posts(path=None, platform="instagram", fmt=None, include_backfill=False):
-    """One row per media item (its most mature snapshot). Rows without reach are skipped."""
+def load_posts(path=None, platform="instagram", fmt=None, include_backfill=False, slice_=None):
+    """One row per media item (its most mature snapshot). Rows without reach are skipped.
+
+    slice_: None = the daily pipeline's posts only (rows with no slice, so Anjali Reels do not skew hook, theme
+    and timing stats); "*" = every row (experiment judging, which matches slices itself); else that slice."""
     path = Path(path) if path else METRICS
     best = {}
     if not path.exists():
@@ -46,6 +49,8 @@ def load_posts(path=None, platform="instagram", fmt=None, include_backfill=False
         if fmt and r.get("format") != fmt:
             continue
         if r.get("backfill") and not include_backfill:
+            continue
+        if slice_ != "*" and r.get("slice") != slice_:
             continue
         cur = best.get(r["media_id"])
         if cur is None or WINDOW_PREF.get(r["window"], 0) > WINDOW_PREF.get(cur["window"], 0):
@@ -110,7 +115,8 @@ def _quantiles(xs, qs=(0.05, 0.5, 0.95)):
 def compare(rows, variable, metric="reach", baseline=None, seed=7, draws=DRAWS):
     """Posterior summary for every arm of `variable` on `metric`.
 
-    metric: "reach", "reach_non_followers", "watch_time", or a key of RATE_METRICS (per account reached).
+    metric: "reach", "reach_non_followers", "watch_time", "hold_3s" (Beta-Binomial on views held past 3 s),
+    or a key of RATE_METRICS (per account reached).
     Returns {"variable", "metric", "baseline", "arms": {arm: {...}}, "best": arm or None}.
     """
     rng = random.Random(seed)
@@ -133,7 +139,19 @@ def compare(rows, variable, metric="reach", baseline=None, seed=7, draws=DRAWS):
         return [r["reach"] for r in rs]
 
     samples, arms = {}, {}
-    if metric in RATE_METRICS:
+    if metric == "hold_3s":   # share of Reel views that did not skip in the first 3 s (1 - reels_skip_rate)
+        for a, rs in groups.items():
+            rs = [r for r in rs if r["m"].get("reels_skip_rate") is not None and r["m"].get("views")]
+            if not rs:
+                continue
+            trials = sum(int(r["m"]["views"]) for r in rs)
+            succ = sum(round(int(r["m"]["views"]) * (100 - float(r["m"]["reels_skip_rate"])) / 100) for r in rs)
+            samples[a] = sample_rate(succ, trials, rng, draws)
+            lo, med, hi = _quantiles(samples[a])
+            arms[a] = {"posts": len(rs), "total_reach": sum(r["reach"] for r in rs), "events": succ,
+                       "estimate": round(med * 100, 1), "ci90": [round(lo * 100, 1), round(hi * 100, 1)],
+                       "unit": "% of views held past 3 s"}
+    elif metric in RATE_METRICS:
         key = RATE_METRICS[metric]
         for a, rs in groups.items():
             succ = sum(r["m"].get(key) or 0 for r in rs)

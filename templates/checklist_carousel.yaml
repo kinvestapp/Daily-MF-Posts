@@ -1,0 +1,89 @@
+# Save-bait checklist carousel. One template, four topics; each topic is one publishable carousel.
+# Every topic ends with the same closing slide. Footer and disclaimer are rendered by code on every slide.
+id: checklist_carousel
+title: Checklist carousel
+format: carousel
+aspect: "4:5"
+size: "1080x1350"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: pending_review
+  auto_publish: false
+  regulation_hold: sebi_common_ad_code_2026
+  reviewed_by: null
+  reviewed_on: null
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Footer band on every slide, rendered by code.
+closing_slide:
+  hooks: [belief]
+  terms: [save_bait, share_trigger, call_to_action, text_overlay]
+  on_screen: "Save this before your next SIP."
+  labels: ["Send it to someone who keeps saying 'next month'."]
+posts:
+  - id: nominee_60s
+    title: Nominee filling in 60 seconds
+    hooks: [relief]
+    image: checklist_desk
+    slides:
+      - {terms: [hook, text_overlay], hooks: [relief], on_screen: "Nominee filling takes about 60 seconds. Here is the list."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "1. Open your folio, or ask your distributor for the nomination form."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "2. Add the nominee's full name, relationship and date of birth."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "3. Adding more than one nominee? Set each person's share."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "4. Confirm with the OTP or your signature, then keep the acknowledgement."}
+    caption: >-
+      Nominee details take about a minute and save your family a lot of running around later.
+      Save this checklist and do it before your next SIP date. Questions? DM us, we will walk you through it.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated checklist slides with Anjali ticking a notebook, listing four steps to add a nominee to a mutual fund folio.
+  - id: kyc_documents
+    title: KYC documents checklist
+    hooks: [relief]
+    image: checklist_desk
+    slides:
+      - {terms: [hook, text_overlay], hooks: [relief], on_screen: "KYC sounds scary. It is mostly one form. Keep these ready."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "PAN card"}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "Aadhaar or another address proof"}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "A recent photo and your signature"}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "Mobile number and email you actually use"}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "Bank account proof, such as a cancelled cheque"}
+    caption: >-
+      KYC is required before you invest in a mutual fund, and it is mostly one form.
+      Save this list so the documents are ready when you sit down to do it.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated checklist slides with Anjali at a desk, listing the documents usually needed for mutual fund KYC.
+  - id: emergency_fund_3_steps
+    title: Emergency fund in 3 steps
+    hooks: [empathy]
+    image: checklist_desk
+    slides:
+      - {terms: [hook, text_overlay], hooks: [empathy], on_screen: "A surprise bill should not stop your SIP. Three steps."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "1. Add up the bills you must pay every month: rent, EMIs, school fees, groceries."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "2. Set a target of a few months of those bills. Many people aim for three to six months."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "3. Keep it easy to reach and separate from your goal money."}
+    caption: >-
+      An emergency fund first, then the SIP, so one surprise bill does not undo the habit.
+      Save this and work out your own number this weekend.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated checklist slides with Anjali, listing three steps to build an emergency fund before investing.
+  - id: small_sip_start
+    title: Starting a SIP with a small amount
+    hooks: [hope]
+    image: checklist_desk
+    slides:
+      - {terms: [hook, text_overlay], hooks: [hope], on_screen: "Starting small is still starting. Five steps."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "1. Finish your KYC once."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "2. Pick an amount that fits after rent and essentials."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "3. Pick a date just after salary day."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "4. Set up the auto-debit mandate so it runs on its own."}
+      - {terms: [micro_payoffs, text_overlay], on_screen: "5. Review once a year, and read the scheme documents first."}
+    caption: >-
+      You do not need a big amount to begin learning the habit. Five steps to a first small SIP.
+      Save this before your next salary day.
+    hashtag_set: chennai_local_plus_education
+    alt_text: Illustrated checklist slides with Anjali, listing five steps to start a SIP with a small monthly amount.

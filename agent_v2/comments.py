@@ -17,7 +17,7 @@ import requests
 from . import llm
 from .alerts import Alerts
 from .flags import is_paused, pause_reason
-from .compliance import lint_text
+from .compliance import fund_rule_issues, lint_text
 
 API = "https://graph.facebook.com/v21.0"
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +61,10 @@ def main():
         print(f"[comments] PAUSED ({pause_reason()}): no replies sent")
         return
     al = Alerts("comments")
+    from .profile_check import ok_to_publish
+    if not ok_to_publish(al):   # SEBI profile disclosure (flag profile_disclosure_check)
+        al.finish()
+        return
     token, ig_id = os.environ["META_ACCESS_TOKEN"], os.environ["META_IG_USER_ID"]
     done = set(json.loads(STATE.read_text())) if STATE.exists() else set()
     try:
@@ -89,7 +93,7 @@ def main():
     sent = 0
     for c in pending:
         reply = replies.get(c["id"], "")
-        if reply and not lint_text(reply) and len(reply.split()) <= 30:
+        if reply and not lint_text(reply) and not fund_rule_issues(reply) and len(reply.split()) <= 30:
             r = requests.post(f"{API}/{c['id']}/replies", data={"message": reply, "access_token": token}, timeout=30).json()
             if "id" in r:
                 sent += 1

@@ -1,3 +1,4 @@
 anthropic
 playwright
 requests
+pyyaml>=6.0

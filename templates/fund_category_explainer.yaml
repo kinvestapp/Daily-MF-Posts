@@ -1,0 +1,70 @@
+# Fund-category explainer carousel: the approved format for any fund-related content (content/fund_category_rules.yaml).
+# No fund, AMC or scheme is named or shown. Hypothetical split and contributions only.
+id: fund_category_explainer
+title: What does a mixed-asset category fund usually hold?
+format: carousel
+aspect: "4:5"
+size: "1080x1350"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: fund_explainer
+compliance:
+  status: pending_review
+  auto_publish: false
+  regulation_hold: sebi_common_ad_code_2026
+  reviewed_by: null
+  reviewed_on: null
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Footer band on every slide, rendered by code.
+closing_slide:
+  hooks: [belief]
+  terms: [save_bait, share_trigger, call_to_action, text_overlay]
+  on_screen: "Save this before your next SIP."
+  labels: ["Send it to someone choosing their first SIP."]
+posts:
+  - id: mixed_asset
+    title: Mixed-asset category, explained
+    image: category_jars
+    slides:
+      - hooks: [curiosity]
+        terms: [hook, open_loop, text_overlay]
+        on_screen: "What does a mixed-asset category fund usually hold?"
+      - hooks: [surprise]
+        terms: [payoff, text_overlay]
+        on_screen: "Usually more than one asset type: equity, debt and gold, together."
+      - hooks: [authority]
+        terms: [micro_payoffs, text_overlay]
+        on_screen: "In India, SEBI regulates mutual funds."
+        hypothetical_split: {equity: 70, debt: 20, gold: 10}
+        split_text: "70% equity, 20% debt, 10% gold"
+        labels:
+          - "Hypothetical category split, not any fund or recommendation"
+          - "For illustration only"
+      - hooks: [relief]
+        terms: [micro_payoffs, text_overlay]
+        on_screen: "What you put in stays simple: Rs 500 x 12 = Rs 6,000 invested in a year."
+        labels: ["Your contributions only", "For illustration only"]
+      - hooks: [contrarianism]
+        terms: [micro_payoffs, text_overlay]
+        on_screen: "Questions to ask before choosing any fund:"
+        labels:
+          - "What is my goal, and when will I need this money?"
+          - "What does this category usually hold?"
+          - "How much up and down can I sit through without stopping?"
+      - hooks: [contrarianism]
+        terms: [micro_payoffs, text_overlay]
+        on_screen: "Three more questions:"
+        labels:
+          - "What are the costs, such as the expense ratio and exit load?"
+          - "Have I read the scheme information document?"
+          - "Who will I ask when I have a question later?"
+    caption: >-
+      Not every fund holds just one kind of asset. A mixed-asset category usually holds equity, debt and gold
+      together. The split shown is a hypothetical category split, not any fund or recommendation, for
+      illustration only. Save the six questions and ask them before choosing any fund.
+    hashtag_set: finance_education_only
+    alt_text: Illustrated slides with Anjali sorting coins into three jars, explaining what a mixed-asset fund category usually holds, a hypothetical split for illustration only, and six questions to ask before choosing any fund.

@@ -74,7 +74,18 @@ def lint_post(post):
     issues = lint_text(text)
     if NUMBER_EXAMPLE.search(text) and not ILLUSTRATION.search(text):
         issues.append("number example without 'For illustration only'")
+    issues += fund_rule_issues(text)
     return issues
+
+
+def fund_rule_issues(text):
+    """Stricter fund-content rules (agent_v2/fund_rules.py) for every daily post and comment reply, while the
+    flag fund_rules_all_content is on. Only ever adds issues."""
+    from .flags import flag
+    if not flag("fund_rules_all_content", False):
+        return []
+    from .fund_rules import lint_all
+    return lint_all(text)
 
 
 def check_footer_present(rendered_text):

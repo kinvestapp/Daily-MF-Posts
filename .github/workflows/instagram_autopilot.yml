@@ -1,0 +1,106 @@
+name: instagram-autopilot
+
+# Generate -> validate -> publish one Instagram post (src/). SAFE BY DEFAULT: it only goes live when the
+# repository variables AUTO_POST=true AND DRY_RUN=false are both set. Until then it generates, validates and
+# records a dry_run entry in data/post_history.json. In live mode it also skips any day the daily pipeline
+# (daily-post-v2) already posted, unless ALLOW_SECOND_DAILY_POST=true.
+# Schedule: change the cron below (UTC). 11:41 UTC = 17:11 IST. GitHub may start scheduled runs late.
+on:
+  schedule:
+    - cron: '41 11 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Post date (YYYY-MM-DD, IST). Empty = today."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write   # agent-alert issues email the owner
+
+concurrency:
+  group: instagram-autopilot
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    env:
+      AGENT_PAUSED: ${{ vars.AGENT_PAUSED }}
+      DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+      AUTO_POST: ${{ vars.AUTO_POST || 'false' }}
+      ALLOW_SECOND_DAILY_POST: ${{ vars.ALLOW_SECOND_DAILY_POST || 'false' }}
+      MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD || '6' }}
+      MAX_API_CALLS_PER_RUN: '2'
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      PUBLISH_BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kill switch
+        id: pause
+        run: |
+          if [ -f PAUSE ] || [ "${AGENT_PAUSED,,}" = "true" ]; then
+            echo "paused=true" >> "$GITHUB_OUTPUT"; echo "Kill switch on (PAUSE file or AGENT_PAUSED): nothing to do"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.pause.outputs.paused != 'true'
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r requirements.txt
+        if: steps.pause.outputs.paused != 'true'
+
+      - name: Pick the date
+        if: steps.pause.outputs.paused != 'true'
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          D="${INPUT_DATE:-$(TZ=Asia/Kolkata date +%F)}"
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "bad date: $D"; exit 1; }
+          echo "POST_DATE=$D" >> "$GITHUB_ENV"
+
+      - name: Generate content (Anthropic API, budget-capped)
+        if: steps.pause.outputs.paused != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m src.generate_content --date "$POST_DATE"
+
+      - name: Validate output (schema, compliance, duplicates, image sizes)
+        if: steps.pause.outputs.paused != 'true'
+        run: python -m src.validate_output --date "$POST_DATE"
+
+      - name: Keep the rendered images for review (run artifact)
+        if: always() && steps.pause.outputs.paused != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autopilot-${{ env.POST_DATE }}
+          path: output/
+          if-no-files-found: ignore
+
+      - name: Stage and push images so Meta can fetch them (live mode only)
+        if: steps.pause.outputs.paused != 'true' && env.AUTO_POST == 'true' && env.DRY_RUN == 'false'
+        run: |
+          python -m src.publish_instagram --stage --date "$POST_DATE"
+          bash tools/commit_push.sh "Autopilot images $POST_DATE [skip ci]" "public/autopilot/$POST_DATE"
+
+      - name: Publish (dry run unless AUTO_POST=true and DRY_RUN=false)
+        if: steps.pause.outputs.paused != 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID || secrets.META_IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN || secrets.META_ACCESS_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+        run: python -m src.publish_instagram --date "$POST_DATE"
+
+      - name: Commit post history [skip ci]
+        if: always() && steps.pause.outputs.paused != 'true'
+        run: bash tools/commit_push.sh "Autopilot post history $POST_DATE [skip ci]" data/post_history.json data/api_usage.jsonl data/api_errors.jsonl
+
+      - name: Fail the run if any step recorded a new error
+        if: always()
+        run: python -m agent_v2.alerts
