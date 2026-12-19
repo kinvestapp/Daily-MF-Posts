@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-20",
+  "symbol": "BHARTIARTL",
+  "name": "Bharti Airtel Limited",
+  "valuation": {
+    "fair_value": 2134.71,
+    "models": {
+      "Graham": 534.98,
+      "P/E multiple": 1901.79,
+      "DCF": 2367.63
+    },
+    "used": [
+      "DCF",
+      "P/E multiple"
+    ],
+    "dropped": [
+      "Graham"
+    ],
+    "growth_assumption": 0.167,
+    "sector_pe": 30,
+    "key": "fair",
+    "label": "Near model value",
+    "style": "soft",
+    "gap_pct": 6.6,
+    "ratio": 0.9380211959990862
+  },
+  "images": [
+    "public/stock_lens/2026-12-20/slide_1.jpg",
+    "public/stock_lens/2026-12-20/slide_2.jpg",
+    "public/stock_lens/2026-12-20/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Bharti Airtel: 16.7% revenue growth and 21.4% ROE, yet the stock is down 4.3% over the past year. It trades near our fair value estimate, but at a premium P/E. Swipe to see the numbers and the bigger picture behind telecom's next chapter.\n\n📊 CMP ₹2,002.4 | Fair value (model) ₹2,134.71 | Near model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#InvestingIndia #Airtel #StockMarketIndia #KInvestLens #Telecom #5G #PersonalFinance #GenZInvesting #NSE",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Bharti Airtel Ltd – Share Price, Fundamentals & Ratios",
+      "Bharti Airtel shares approved for trading from December 17, 2026"
+    ],
+    "sector": [
+      "More than 1300 schools in Maharashtra are participating in Department of Telecommunications’ Nationa",
+      "5G-Advanced to enable programmable networks, differentiated services, says Capgemini executive"
+    ],
+    "macro": [
+      "NSE - National Stock Exchange of India Ltd: Live Share/Stock Market News & Updates, Quotes- Nseindia"
+    ]
+  },
+  "published": {}
+}
