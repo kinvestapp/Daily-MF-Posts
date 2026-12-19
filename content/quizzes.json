@@ -1,0 +1,122 @@
+{
+ "_doc": "Weekly money quiz bank (agent_v2/quiz.py). Used in order, one per quiz day, while the flag weekly_quiz is on. No prizes, no AMC or scheme names, no returns. Each quiz is linted on every field before use. Types: mcq (options + answer letter), flags (statement + red/green), truefalse (statement + true/false), guess_word (3 clues + answer).",
+ "weekday": "Wednesday",
+ "quizzes": [
+  {
+   "id": "q01-rule-of-72",
+   "type": "mcq",
+   "topic": "Rule of 72",
+   "question": "What is the Rule of 72 used to estimate?",
+   "options": [
+    "The age at which you can retire",
+    "How long an amount takes to double",
+    "How much of your salary to save",
+    "The best day to start a SIP"
+   ],
+   "answer": "B",
+   "why": "Divide 72 by a fixed yearly rate to get the rough number of years for an amount to double. It is quick mental maths, not a promise for any investment.",
+   "caption": "Quick one for your lunch break. Comment A, B, C or D before you swipe! What's your answer?"
+  },
+  {
+   "id": "q02-only-when-market-up",
+   "type": "flags",
+   "topic": "Investing only when markets rise",
+   "statement": "I invest only when the market is going up.",
+   "answer": "red",
+   "why": "Waiting for the perfect moment usually means waiting forever. A fixed monthly SIP takes the guessing out, through ups and downs.",
+   "caption": "Red flag or green flag? Unga answer comment pannunga before you swipe. Which one do you think?"
+  },
+  {
+   "id": "q03-big-amount-to-start",
+   "type": "truefalse",
+   "topic": "Starting a SIP small",
+   "statement": "You need a big amount to start a SIP.",
+   "answer": false,
+   "why": "Many SIPs can start with a few hundred rupees a month. Starting early and staying regular matters more than starting big.",
+   "caption": "True or False? Comment your answer, then swipe to check. Did you get it right?"
+  },
+  {
+   "id": "q04-guess-sip",
+   "type": "guess_word",
+   "topic": "What a SIP is",
+   "clues": [
+    "Same date every month",
+    "Same amount every time",
+    "Runs automatically from your bank"
+   ],
+   "answer": "SIP",
+   "why": "A Systematic Investment Plan invests a fixed amount on a fixed date each month, so the habit runs on its own.",
+   "caption": "Three clues, one money word. Guess it in the comments before you swipe! Can you crack it?"
+  },
+  {
+   "id": "q05-diversification",
+   "type": "mcq",
+   "topic": "Diversification",
+   "question": "What does diversification mean?",
+   "options": [
+    "Putting all your money in one stock",
+    "Spreading money across different assets",
+    "Keeping all savings as cash at home",
+    "Checking the market every hour"
+   ],
+   "answer": "B",
+   "why": "Spreading money across different kinds of assets means one bad patch does not decide everything. It manages risk; it does not remove it.",
+   "caption": "Paati said don't keep all your eggs in one basket. Comment A, B, C or D, then swipe. Which one is it?"
+  },
+  {
+   "id": "q06-emergency-fund-first",
+   "type": "flags",
+   "topic": "Emergency fund before investing",
+   "statement": "I keep a few months of expenses aside before I start investing.",
+   "answer": "green",
+   "why": "An emergency fund means a hospital bill or a job change does not force you to stop or withdraw your investments at a bad time.",
+   "caption": "Red flag or green flag? Comment before you swipe. Do you have one set aside?"
+  },
+  {
+   "id": "q07-check-every-day",
+   "type": "truefalse",
+   "topic": "Checking investments too often",
+   "statement": "Checking your investments every day helps them do better.",
+   "answer": false,
+   "why": "Checking often does not change how markets move; it mostly adds stress and tempts you to react. A calm review once or twice a year is usually enough.",
+   "caption": "True or False? Comment your answer first, then swipe. How often do you check?"
+  },
+  {
+   "id": "q08-guess-nominee",
+   "type": "guess_word",
+   "topic": "Adding a nominee",
+   "clues": [
+    "Someone you name on your investments",
+    "Makes things easier for your family",
+    "Takes a few minutes to add"
+   ],
+   "answer": "Nominee",
+   "why": "A nominee is the person your investments go to if something happens to you. Adding one now saves your family paperwork and stress later.",
+   "caption": "Three clues, one word every family should know. Guess before you swipe! Have you added yours?"
+  },
+  {
+   "id": "q09-rupee-cost-averaging",
+   "type": "mcq",
+   "topic": "Rupee cost averaging",
+   "question": "With a fixed monthly SIP, what happens when prices fall?",
+   "options": [
+    "You get fewer units",
+    "Your SIP stops on its own",
+    "The same amount gets you more units",
+    "Nothing changes at all"
+   ],
+   "answer": "C",
+   "why": "The amount stays fixed, so lower prices mean more units and higher prices mean fewer. This is called rupee cost averaging.",
+   "caption": "Think carefully on this one. Comment A, B, C or D, then swipe. What's your pick?"
+  },
+  {
+   "id": "q10-stop-sip-on-fall",
+   "type": "flags",
+   "topic": "Stopping SIPs when markets fall",
+   "statement": "I stop my SIP every time the market falls.",
+   "answer": "red",
+   "why": "A fall is when a fixed amount gets you more units. Stopping then breaks the habit at the wrong moment. Review your plan calmly instead of reacting.",
+   "caption": "Red flag or green flag? Be honest in the comments! Have you ever done this?"
+  }
+ ]
+}

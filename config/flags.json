@@ -9,5 +9,6 @@
   "profile_disclosure_check": false,
   "fund_rules_all_content": true,
   "anjali_experiments": true,
-  "anjali_series": false
+  "anjali_series": false,
+  "weekly_quiz": true
 }
