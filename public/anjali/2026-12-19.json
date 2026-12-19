@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-19",
+  "template": "reel_anjali_30s",
+  "slice": "anjali",
+  "format": "reel",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "hook": "curiosity",
+  "series": "ANJALI",
+  "topic": "Where does the Rs 500 go?",
+  "variants": {
+    "anjali_opening": "slow_intro",
+    "anjali_lang": "en",
+    "anjali_hashtags": "chennai_local_plus_education",
+    "anjali_format": "reel",
+    "anjali_packaging": "single_30s"
+  },
+  "experiments": [
+    "E10"
+  ],
+  "caption": "Rs 500 a month. Where does it actually go? A 30-second look at what a mixed-asset category usually holds, with a hypothetical split for illustration only, not any fund or recommendation. Save this for your next SIP date, and send it to someone who keeps asking \"is it too late?\". Free onboarding session this month, link in bio.",
+  "caption_full": "Rs 500 a month. Where does it actually go? A 30-second look at what a mixed-asset category usually holds, with a hypothetical split for illustration only, not any fund or recommendation. Save this for your next SIP date, and send it to someone who keeps asking \"is it too late?\". Free onboarding session this month, link in bio.\n\n#NammaChennai #Chennai #ChennaiFamilies #TamilNadu #MoneyHabits #SIPBasics #MutualFundBasics #FinancialLiteracy\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "reel": "public/anjali/2026-12-19/reel.mp4",
+  "cover": "public/anjali/2026-12-19/cover.jpg",
+  "reel_audio": "assets/audio/calm-growth.m4a",
+  "duration_s": 30.0,
+  "published": {}
+}

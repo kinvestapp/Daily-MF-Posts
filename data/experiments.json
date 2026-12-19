@@ -191,13 +191,14 @@
       "start": "2026-12-17",
       "planned_end": "2027-02-08",
       "wave": 1,
-      "status": "queued",
+      "status": "running",
       "flag": "anjali_experiments",
       "max_days": 28,
       "max_posts_per_arm": 14,
       "result": null,
       "registered": "2026-12-17",
-      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare",
+      "started_on": "2026-12-19"
     },
     {
       "id": "E13",
