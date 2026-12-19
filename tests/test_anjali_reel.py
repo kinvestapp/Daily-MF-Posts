@@ -117,6 +117,11 @@ def test_render_builds_a_30s_reel_and_meta(tmp_path, monkeypatch):
     assert meta["slice"] == "anjali" and meta["template"] == "reel_anjali_30s" and meta["published"] == {}
     assert Path(meta["reel"]).exists() and Path(meta["cover"]).exists()
     assert json.loads((tmp_path / "out" / "2026-12-17.json").read_text())["variants"] == meta["variants"]
+    import subprocess
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                            "stream=pix_fmt,profile", "-of", "csv=p=0", meta["reel"]],
+                           capture_output=True, text=True, check=True).stdout
+    assert "yuv420p" in probe and "4:4:4" not in probe     # Instagram cannot process 4:4:4
 
 
 @pytest.fixture(autouse=True)
