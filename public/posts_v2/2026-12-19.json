@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-19",
+  "hook": "empathy",
+  "topic": "Gold and SIPs: why many Tamil families keep both, explained neutrally",
+  "segment": "chennai_tn",
+  "queue_id": "037-empathy-gold-and-sips-why-many-tamil-families-ke",
+  "lang": "en",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 7,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "Rent, bills, wedding gold. You are still thinking ahead.",
+      "subhead": "Worried about parents' health and kids' college? A small start is still a start.",
+      "icon": "home"
+    },
+    {
+      "kind": "value",
+      "title": "Start even when budgets feel tight",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Any amount counts",
+          "text": "Many funds allow small SIPs. Check the minimum, then start with what suits you."
+        },
+        {
+          "title": "Pause if needed",
+          "text": "Unexpected cost? Many fund houses let you pause a SIP and restart later. Check rules."
+        },
+        {
+          "title": "Emergency fund first",
+          "text": "Keep a few months of expenses in savings before investing. SIP is for longer goals."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next tight month.",
+      "cta": "Feeling you cannot afford to invest? Read this again.",
+      "footnote": "Start with what suits your budget. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Tight budget, real worry, small start.\n\nRs 500 a month is not nothing. It shows you are thinking ahead.\n\nWhat amount feels doable for you right now?\n\n#MoneyHabits #SIP #Chennai #ChennaiFamilies #TamilNadu #NammaChennai #BudgetSmartly",
+  "caption_full": "Tight budget, real worry, small start.\n\nRs 500 a month is not nothing. It shows you are thinking ahead.\n\nWhat amount feels doable for you right now?\n\n#MoneyHabits #SIP #Chennai #ChennaiFamilies #TamilNadu #NammaChennai #BudgetSmartly\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-19/2026-12-19-1.jpg",
+    "public/posts_v2/2026-12-19/2026-12-19-2.jpg",
+    "public/posts_v2/2026-12-19/2026-12-19-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-19/reel.mp4",
+  "reel_audio": "steady-habit.m4a",
+  "variants": {
+    "reel_opening": "kinetic_hook",
+    "reel_slot": "evening"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
