@@ -1,0 +1,51 @@
+name: AMC benchmark
+
+# Started by a person only. Read-only: reads other AMCs' public Instagram accounts through the Graph API
+# Business Discovery lookup (tools/amc_benchmark.py) and commits the data and small thumbnails for review.
+# Nothing is posted, liked or followed.
+on:
+  workflow_dispatch:
+    inputs:
+      posts:
+        description: "Recent posts to read per account (max 50)"
+        default: "30"
+        required: true
+      thumbs:
+        description: "Thumbnails of each account's top posts"
+        default: "5"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amc-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow
+      - name: Check inputs
+        env:
+          POSTS: ${{ inputs.posts }}
+          THUMBS: ${{ inputs.thumbs }}
+        run: |
+          [[ "$POSTS" =~ ^[0-9]+$ && "$POSTS" -ge 1 && "$POSTS" -le 50 ]] || { echo "::error::posts must be 1 to 50"; exit 1; }
+          [[ "$THUMBS" =~ ^[0-9]+$ && "$THUMBS" -le 10 ]] || { echo "::error::thumbs must be 0 to 10"; exit 1; }
+      - name: Read accounts
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          POSTS: ${{ inputs.posts }}
+          THUMBS: ${{ inputs.thumbs }}
+        run: python tools/amc_benchmark.py --posts "$POSTS" --thumbs "$THUMBS"
+      - name: Commit results
+        if: always()
+        run: bash tools/commit_push.sh "AMC benchmark $(TZ=Asia/Kolkata date +%F)" 'data/amc_benchmark'
