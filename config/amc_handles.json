@@ -1,0 +1,157 @@
+{
+ "note": "AMC Instagram accounts for the read-only benchmark (tools/amc_benchmark.py). Owner's list, 19 Dec 2026.",
+ "accounts": [
+  {
+   "amc": "SBI Mutual Fund",
+   "handle": "sbimutualfund"
+  },
+  {
+   "amc": "ICICI Prudential Mutual Fund",
+   "handle": "iciciprumf"
+  },
+  {
+   "amc": "HDFC Mutual Fund",
+   "handle": "hdfcmf"
+  },
+  {
+   "amc": "Nippon India Mutual Fund",
+   "handle": "nipponindiamf"
+  },
+  {
+   "amc": "Kotak Mutual Fund",
+   "handle": "kotakmf"
+  },
+  {
+   "amc": "Aditya Birla Sun Life Mutual Fund",
+   "handle": "abslmutualfund"
+  },
+  {
+   "amc": "UTI Mutual Fund",
+   "handle": "utimutualfund"
+  },
+  {
+   "amc": "Axis Mutual Fund",
+   "handle": "axis_mf"
+  },
+  {
+   "amc": "DSP Mutual Fund",
+   "handle": "dspmutualfund"
+  },
+  {
+   "amc": "Mirae Asset Mutual Fund",
+   "handle": "miraeassetindia"
+  },
+  {
+   "amc": "Bandhan Mutual Fund",
+   "handle": "bandhanmutual"
+  },
+  {
+   "amc": "Tata Mutual Fund",
+   "handle": "tatamutualfund"
+  },
+  {
+   "amc": "Franklin Templeton India",
+   "handle": "ftiindia"
+  },
+  {
+   "amc": "Invesco Mutual Fund",
+   "handle": "invescomutualfund"
+  },
+  {
+   "amc": "Canara Robeco Mutual Fund",
+   "handle": "canara_robeco"
+  },
+  {
+   "amc": "Baroda BNP Paribas Mutual Fund",
+   "handle": "barodabnpparibasmf"
+  },
+  {
+   "amc": "Edelweiss Mutual Fund",
+   "handle": "edelweissmutualfund"
+  },
+  {
+   "amc": "Mahindra Manulife Mutual Fund",
+   "handle": "mahindramanulifemutualfund"
+  },
+  {
+   "amc": "Motilal Oswal AMC",
+   "handle": "motilaloswalamc"
+  },
+  {
+   "amc": "Sundaram Mutual Fund",
+   "handle": "sundarammutualofficial"
+  },
+  {
+   "amc": "PPFAS Mutual Fund",
+   "handle": "ppfasmutualfund"
+  },
+  {
+   "amc": "Bank of India Mutual Fund",
+   "handle": "bank_of_india_mutual_fund"
+  },
+  {
+   "amc": "quant Mutual Fund",
+   "handle": "quant_mutual"
+  },
+  {
+   "amc": "Union Mutual Fund",
+   "handle": "unionmutualfundofficial"
+  },
+  {
+   "amc": "WhiteOak Capital",
+   "handle": "whiteoakcap"
+  },
+  {
+   "amc": "ITI Mutual Fund",
+   "handle": "iti.mutualfund"
+  },
+  {
+   "amc": "Navi Mutual Fund",
+   "handle": "navimutualfund"
+  },
+  {
+   "amc": "Helios Mutual Fund",
+   "handle": "heliosmutualfund"
+  },
+  {
+   "amc": "Bajaj Finserv Mutual Fund",
+   "handle": "bajaj.finservmf"
+  },
+  {
+   "amc": "JioBlackRock Mutual Fund",
+   "handle": "jioblackrockmutualfund"
+  },
+  {
+   "amc": "Quantum Mutual Fund",
+   "handle": "quantummutualfund"
+  },
+  {
+   "amc": "NJ Mutual Fund",
+   "handle": "njmutualfund"
+  },
+  {
+   "amc": "PGIM India Mutual Fund",
+   "handle": "pgimindiamutualfund"
+  },
+  {
+   "amc": "JM Financial Mutual Fund",
+   "handle": "jmfinancialmutualfund"
+  },
+  {
+   "amc": "TRUST Mutual Fund",
+   "handle": "trustmutualfund"
+  },
+  {
+   "amc": "Zerodha CASE Funds",
+   "handle": "zerodhacasefunds"
+  },
+  {
+   "amc": "Abakkus Mutual Fund",
+   "handle": "abakkusmf"
+  },
+  {
+   "amc": "Carnelian Mutual Fund",
+   "handle": "carnelianmf"
+  }
+ ]
+}
