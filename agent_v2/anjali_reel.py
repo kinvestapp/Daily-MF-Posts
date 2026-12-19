@@ -39,7 +39,9 @@ FONTS = ROOT / "assets" / "fonts"
 LOGO = ROOT / "assets" / "logo.png"
 W, H, FPS = 1080, 1920, 30
 EMERALD, DEEP, GOLD, LIGHT_GOLD, PAPER = "#0E3B2E", "#082A20", "#D4A24C", "#F2C879", "#F7F3EA"
-SPLIT_COLOURS = [GOLD, "#3FA27A", PAPER]
+# Bright theme (owner, 19 Dec 2026): white page, emerald text and caption panel, gold accents.
+BG, BG_EDGE, INK, MUTED = "#FFFFFF", "#EEF7F2", "#0E3B2E", "#3D4A45"
+SPLIT_COLOURS = [GOLD, "#3FA27A", EMERALD]
 # Layout (px). Reels overlay the caption and buttons on roughly the bottom 200 px, so the legal band sits above it.
 ILLU = (60, 190, 1020, 1390)          # 960x1200 (4:5) illustration box
 PANEL_TOP = 1090                      # the illustration's reserved bottom quarter carries the overlay text
@@ -133,28 +135,33 @@ def _text_block(d, lines, font, x, y, fill, spacing=1.18):
 
 def compose_frame(tpl, seg, illustration, lang="en"):
     """One 1080x1920 frame for a segment. Raises ValueError if any text does not fit (QA gate)."""
-    im = Image.new("RGB", (W, H), EMERALD)
+    im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im, "RGBA")
-    for y in range(H):   # emerald gradient
-        t = y / H
-        c = tuple(int(int(EMERALD[i:i + 2], 16) * (1 - t) + int(DEEP[i:i + 2], 16) * t) for i in (1, 3, 5))
+    for y in range(H):   # white, with a faint mint wash towards the bottom
+        t = (y / H) ** 2
+        c = tuple(int(int(BG[i:i + 2], 16) * (1 - t) + int(BG_EDGE[i:i + 2], 16) * t) for i in (1, 3, 5))
         d.line([(0, y), (W, y)], fill=c)
+    d.rectangle([0, 0, W, 14], fill=EMERALD)
     # header
-    title_font, title = _fit(d, tpl.get("title", ""), 700, 34, 26, 700, 1)
-    d.text((60, 92), title[0], font=title_font, fill=LIGHT_GOLD)
+    title_font, title = _fit(d, tpl.get("title", ""), 800, 38, 26, 700, 1)
+    d.text((60, 92), title[0], font=title_font, fill=INK)
+    d.rounded_rectangle([60, 146, 160, 152], radius=3, fill=GOLD)
     if LOGO.exists():
         logo = Image.open(LOGO).convert("RGBA")
         logo.thumbnail((170, 76))
         x, y = W - 60 - logo.width, 58
-        d.rounded_rectangle([x - 14, y - 8, x + logo.width + 14, y + logo.height + 8], radius=16, fill=PAPER)
         im.paste(logo, (x, y), logo)
-    # illustration
+    # illustration (white background, so it sits on the page with a thin rounded outline)
     with Image.open(illustration) as ill:
-        im.paste(_cover(ill.convert("RGB"), (ILLU[2] - ILLU[0], ILLU[3] - ILLU[1])), (ILLU[0], ILLU[1]))
-    d.rounded_rectangle(ILLU, radius=28, outline=GOLD, width=4)
+        art = _cover(ill.convert("RGB"), (ILLU[2] - ILLU[0], ILLU[3] - ILLU[1]))
+    mask = Image.new("L", art.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, art.width - 1, art.height - 1], radius=28, fill=255)
+    im.paste(art, (ILLU[0], ILLU[1]), mask)
+    d.rounded_rectangle(ILLU, radius=28, outline="#D9E6DF", width=3)
     # overlay text panel in the reserved bottom quarter
     main = seg.get("tanglish") if lang == "tanglish" and seg.get("tanglish") else seg["on_screen"]
-    d.rounded_rectangle([ILLU[0] + 18, PANEL_TOP, ILLU[2] - 18, ILLU[3] - 18], radius=22, fill=(8, 42, 32, 228))
+    d.rounded_rectangle([ILLU[0] + 18, PANEL_TOP, ILLU[2] - 18, ILLU[3] - 18], radius=22, fill=(14, 59, 46, 240))
+    d.rounded_rectangle([ILLU[0] + 18, PANEL_TOP, ILLU[0] + 30, ILLU[3] - 18], radius=6, fill=GOLD)
     font, lines = _fit_box(d, main, 800, 54, 26, ILLU[2] - ILLU[0] - 80, ILLU[3] - 18 - PANEL_TOP - 36)
     block_h = len(lines) * int(font.size * 1.18)
     _text_block(d, lines, font, ILLU[0] + 40, PANEL_TOP + max(18, (ILLU[3] - 18 - PANEL_TOP - block_h) // 2), "#FFFFFF")
@@ -175,11 +182,11 @@ def compose_frame(tpl, seg, illustration, lang="en"):
         small.append(seg["overlay_series"])
     if small:
         lf, ll = _fit(d, "  |  ".join(small), 700, 26, 18, LABELS[2] - LABELS[0], 5 if seg.get("hypothetical_split") else 6)
-        _text_block(d, ll, lf, LABELS[0], y, LIGHT_GOLD, 1.3)
+        _text_block(d, ll, lf, LABELS[0], y, INK, 1.3)
     # legal band on every frame
-    d.line([(LEGAL[0], LEGAL[1]), (LEGAL[2], LEGAL[1])], fill=GOLD, width=2)
+    d.line([(LEGAL[0], LEGAL[1]), (LEGAL[2], LEGAL[1])], fill=EMERALD, width=2)
     ff, fl = _fit(d, f"{fund_rules.FOOTER} | {fund_rules.DISCLAIMER}", 500, 22, 18, LEGAL[2] - LEGAL[0], 4)
-    _text_block(d, fl, ff, LEGAL[0], LEGAL[1] + 14, "#E4E9E6", 1.32)
+    _text_block(d, fl, ff, LEGAL[0], LEGAL[1] + 14, MUTED, 1.32)
     return im
 
 
@@ -202,7 +209,7 @@ def _clip_filter(i, d, opening=None):
         extra = ""
     elif opening == "slow_intro":     # gentle zoom, fade in from the background colour
         z = "1+0.0004*on"
-        extra = f",fade=t=in:st=0:d=0.8:color={EMERALD}"
+        extra = f",fade=t=in:st=0:d=0.8:color={BG}"
     else:
         z = "1+0.0003*on"
         extra = ""
