@@ -93,8 +93,25 @@ def upload_reel(ig_id, token, path, caption, tries=48):
         up = requests.post(c["uri"], headers={"Authorization": f"OAuth {token}", "offset": "0",
                                               "file_size": str(os.path.getsize(path))}, data=f).json()
     print(f"[reel] upload response: {up}")
-    if "error" in up or up.get("success") is False:
+    if "error" in up or "debug_info" in up or up.get("success") is False:
         raise RuntimeError(f"Reel upload failed: {up}")
+    last = {}
+    if not wait_ready(c["id"], token, tries=tries, delay=5, last=last):
+        raise RuntimeError(f"Reel never finished processing after {tries * 5} s; last status: {last}")
+    return c["id"]
+
+
+def upload_reel_url(ig_id, token, video_url, caption, tries=120):
+    """Reel container from a public video URL that Instagram fetches itself. Returns the id once FINISHED."""
+    if not wait_for_url(video_url):
+        raise RuntimeError(f"video URL not reachable: {video_url}")
+    share = os.environ.get("REEL_SHARE_TO_FEED", "false")
+    c = requests.post(f"{API}/{ig_id}/media", data={
+        "media_type": "REELS", "video_url": video_url, "caption": caption,
+        "share_to_feed": share, "access_token": token}).json()
+    if "id" not in c:
+        raise RuntimeError(f"Reel container failed: {c}")
+    print(f"[reel] container {c['id']} from {video_url}")
     last = {}
     if not wait_ready(c["id"], token, tries=tries, delay=5, last=last):
         raise RuntimeError(f"Reel never finished processing after {tries * 5} s; last status: {last}")

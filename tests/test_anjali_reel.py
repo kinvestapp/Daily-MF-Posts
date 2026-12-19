@@ -233,3 +233,10 @@ def test_experiments_switched_on_and_e10_starts_now():
     started = {e["id"] for e in d["experiments"] if e.get("status") == "running" and e["id"].startswith("E1")}
     assert "E10" in started
     assert not started & {"E11", "E12", "E13"}   # still wait for template review or E2
+
+
+def test_public_video_url_pins_the_commit():
+    env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_SHA": "abc123"}
+    assert ar.public_video_url(ar.ROOT / "public/anjali/2026-12-19/reel.mp4", env) == \
+        "https://cdn.jsdelivr.net/gh/o/r@abc123/public/anjali/2026-12-19/reel.mp4"
+    assert ar.public_video_url("public/anjali/x/reel.mp4", {}) is None

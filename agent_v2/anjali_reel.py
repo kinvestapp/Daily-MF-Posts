@@ -299,6 +299,24 @@ def caption_for(tpl, variants):
 
 
 # ---------------------------------------------------------------- render + publish
+def public_video_url(reel_path, env=None):
+    """jsDelivr URL of the committed Reel at this exact commit (served as video/mp4), or None outside Actions."""
+    env = os.environ if env is None else env
+    repo, sha = env.get("GITHUB_REPOSITORY"), env.get("GITHUB_SHA")
+    if not repo or not sha:
+        return None
+    rel = Path(reel_path)
+    rel = rel.relative_to(ROOT) if rel.is_absolute() and rel.is_relative_to(ROOT) else rel
+    return f"https://cdn.jsdelivr.net/gh/{repo}@{sha}/{rel.as_posix()}"
+
+
+def _upload(publish_v2, ig, token, reel, caption):
+    """Instagram fetches the committed Reel from a public URL (the resumable upload was refused with
+    ProcessingFailedError on 19 Dec); outside Actions, fall back to the resumable upload."""
+    url = public_video_url(reel)
+    if url:
+        return publish_v2.upload_reel_url(ig, token, url, caption, tries=120)   # up to 10 min
+    return publish_v2.upload_reel(ig, token, reel, caption, tries=120)
 def load(name):
     return anjali.load_template(ROOT / "templates" / f"{name}.yaml")
 
@@ -374,7 +392,7 @@ def publish(name, date_str, upload=None, publish_fn=None, out_dir=None, profile_
     if upload is None or publish_fn is None:
         import publish_v2
         ig, token = os.environ["META_IG_USER_ID"], os.environ["META_ACCESS_TOKEN"]
-        upload = upload or (lambda reel, cap: publish_v2.upload_reel(ig, token, reel, cap, tries=120))   # up to 10 min
+        upload = upload or (lambda reel, cap: _upload(publish_v2, ig, token, reel, cap))
         publish_fn = publish_fn or (lambda cid: publish_v2.publish_container(ig, token, cid))
     reel = meta["reel"] if Path(meta["reel"]).is_absolute() else str(ROOT / meta["reel"])
     try:
