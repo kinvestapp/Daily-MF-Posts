@@ -1,0 +1,45 @@
+{
+  "hook": "awe",
+  "topic": "A wedding in the family in 3 years: a goal-based monthly plan",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "judge_note": "A sister's wedding 36 months away is a vivid, local family scene, and the question invites curiosity.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Thangachi kalyanam innum 36 maasam. Kanakku podalaama?",
+      "subhead": "Maasam Rs 1,500 potta, 36 maasathula Rs 54,000 aagum. Neenga podra thogai mattum.",
+      "icon": "target"
+    },
+    {
+      "kind": "value",
+      "title": "Goal planning is just arithmetic.",
+      "icon": "cap",
+      "points": [
+        {
+          "title": "Know the goal amount.",
+          "text": "Estimate hall, food, jewellery and clothes. Add it up. That is your target."
+        },
+        {
+          "title": "Divide by months left.",
+          "text": "Say Rs 1,08,000 needed in 36 months. Rs 1,08,000 divided by 36 is Rs 3,000."
+        },
+        {
+          "title": "Automate the monthly deposit.",
+          "text": "Fix one date every month. Set up a SIP so it happens without reminders."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for wedding planning season.",
+      "cta": "Send to the sibling or cousin counting months.",
+      "footnote": "Example is plain arithmetic, not returns. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Hall, saapadu, nagai.\n\nEllathukkum oru kanakku irukku. Goal amount divided by months left gives your monthly number. Plain arithmetic.\n\nHave you counted the months yet?\n\n#WeddingPlanning #MonthlyHabits #GoalBased #KalyanamBudget #Chennai #FamilyGoals #TamilNadu",
+  "translation_en": "Sister's wedding is still 36 months away. Shall we do the math? Put Rs 1,500 a month and it becomes Rs 54,000 in 36 months. Only the amount you put in. Hall, food, jewellery. Everything has a calculation."
+}

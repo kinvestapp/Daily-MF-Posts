@@ -1,79 +1,88 @@
-# Weekly planner report (2026-12-13)
+# Weekly planner report (2026-12-20)
 
-Queued 6 of 7 posts (judged). Month-to-date API spend (estimate): $0.80
+Queued 6 of 7 posts (judged). Month-to-date API spend (estimate): $1.21
 
 ## Hook reach (Bayesian estimate per post, with 90% credible interval)
 
-- **belonging**: 5.31 (90% CI 2.32 to 11.26) over 4 post(s), 28 reached, P(beats hope) 90%. Verdict: not enough evidence
-- **nostalgia**: 5.21 (90% CI 2.33 to 10.76) over 4 post(s), 26 reached, P(beats hope) 90%. Verdict: not enough evidence
-- **community_fomo**: 4.98 (90% CI 2.04 to 10.84) over 4 post(s), 27 reached, P(beats hope) 88%. Verdict: not enough evidence
-- **curiosity**: 4.66 (90% CI 1.62 to 11.21) over 4 post(s), 31 reached, P(beats hope) 84%. Verdict: not enough evidence
-- **authority**: 4.46 (90% CI 0.91 to 14.73) over 2 post(s), 12 reached, P(beats hope) 79%. Verdict: not enough evidence
-- **start_early**: 4.39 (90% CI 1.63 to 9.91) over 4 post(s), 25 reached, P(beats hope) 83%. Verdict: not enough evidence
-- **humor**: 2.93 (90% CI 0.61 to 8.73) over 2 post(s), 5 reached, P(beats hope) 63%. Verdict: not enough evidence
-- **hope**: 2.23 (90% CI 0.83 to 4.67) over 4 post(s), 8 reached. Verdict: baseline
-- **pride**: 1.69 (90% CI 0.01 to 6.1) over 2 post(s), 2 reached, P(beats hope) 38%. Verdict: not enough evidence
+- **belief**: 11.53 (90% CI 2.67 to 42.0) over 4 post(s), 156 reached, P(beats curiosity) 87%. Verdict: not enough evidence
+- **belonging**: 5.45 (90% CI 2.41 to 11.48) over 4 post(s), 28 reached, P(beats curiosity) 67%. Verdict: not enough evidence
+- **nostalgia**: 5.34 (90% CI 2.42 to 10.99) over 4 post(s), 26 reached, P(beats curiosity) 66%. Verdict: not enough evidence
+- **scarcity_of_time**: 5.32 (90% CI 0.57 to 24.02) over 2 post(s), 23 reached, P(beats curiosity) 59%. Verdict: not enough evidence
+- **community_fomo**: 5.11 (90% CI 2.12 to 11.07) over 4 post(s), 27 reached, P(beats curiosity) 62%. Verdict: not enough evidence
+- **authority**: 4.66 (90% CI 0.99 to 15.28) over 2 post(s), 12 reached, P(beats curiosity) 55%. Verdict: not enough evidence
+- **start_early**: 4.51 (90% CI 1.7 to 10.15) over 4 post(s), 25 reached, P(beats curiosity) 53%. Verdict: not enough evidence
+- **curiosity**: 4.3 (90% CI 2.35 to 7.35) over 8 post(s), 48 reached. Verdict: baseline
+- **surprise_fact**: 4.26 (90% CI 2.15 to 7.77) over 4 post(s), 17 reached, P(beats curiosity) 49%. Verdict: not enough evidence
+- **empathy**: 3.71 (90% CI 0.19 to 17.41) over 1 post(s), 3 reached, P(beats curiosity) 44%. Verdict: not enough evidence
+- **humor**: 3.08 (90% CI 0.65 to 9.22) over 2 post(s), 5 reached, P(beats curiosity) 32%. Verdict: not enough evidence
+- **hope**: 2.3 (90% CI 0.85 to 4.86) over 4 post(s), 8 reached, P(beats curiosity) 14%. Verdict: not enough evidence
+- **pride**: 1.79 (90% CI 0.02 to 6.54) over 2 post(s), 2 reached, P(beats curiosity) 15%. Verdict: not enough evidence
   _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## format (reach)
 
-- **reel**: 5.79 (90% CI 3.74 to 8.74) over 15 post(s), 124 reached, P(beats carousel) 99%. Verdict: not enough evidence
-- **carousel**: 2.62 (90% CI 2.01 to 3.37) over 15 post(s), 40 reached. Verdict: baseline
+- **reel**: 7.66 (90% CI 5.12 to 11.3) over 22 post(s), 318 reached, P(beats carousel) 100%. Verdict: not enough evidence
+- **carousel**: 2.61 (90% CI 2.13 to 3.17) over 23 post(s), 62 reached. Verdict: baseline
   _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## Reel language (reach)
 
-- **tanglish**: 11.46 (90% CI 5.8 to 21.76) over 4 post(s), 57 reached, P(beats en) 97%. Verdict: not enough evidence
-- **en**: 4.43 (90% CI 2.61 to 7.22) over 11 post(s), 67 reached. Verdict: baseline
+- **tanglish**: 16.91 (90% CI 8.55 to 32.46) over 7 post(s), 213 reached, P(beats en) 99%. Verdict: not enough evidence
+- **en**: 5.18 (90% CI 3.4 to 7.73) over 15 post(s), 105 reached. Verdict: baseline
   _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## Reel opening (watch time)
 
-- no data yet
+- **kinetic_hook**: 5.58 (90% CI 1.5 to 16.51) over 2 post(s), 10 reached, P(beats slide_zoom) 81%. Verdict: not enough evidence
+- **slide_zoom**: 2.78 (90% CI 1.24 to 5.44) over 5 post(s), 184 reached. Verdict: baseline
+  _unit: seconds (typical Reel); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## Reel opening (reach)
 
-- no data yet
+- **slide_zoom**: 18.87 (90% CI 7.56 to 45.92) over 5 post(s), 184 reached. Verdict: baseline
+- **kinetic_hook**: 7.18 (90% CI 2.07 to 20.99) over 2 post(s), 10 reached, P(beats slide_zoom) 12%. Verdict: not enough evidence
+  _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## series (reach)
 
-- **AMMA'S WAY, OUR WAY**: 5.34 (90% CI 2.4 to 10.77) over 4 post(s), 26 reached, P(beats NAMMA CHENNAI SAVES) 69%. Verdict: not enough evidence
-- **60-SECOND MONEY**: 4.72 (90% CI 2.18 to 9.28) over 6 post(s), 43 reached, P(beats NAMMA CHENNAI SAVES) 60%. Verdict: not enough evidence
-- **NAMMA CHENNAI SAVES**: 4.13 (90% CI 2.39 to 6.81) over 10 post(s), 57 reached. Verdict: baseline
-- **SALARY DAY**: 3.33 (90% CI 1.5 to 6.62) over 6 post(s), 28 reached, P(beats NAMMA CHENNAI SAVES) 34%. Verdict: not enough evidence
+- **SALARY DAY**: 5.92 (90% CI 2.78 to 11.76) over 12 post(s), 207 reached, P(beats 60-SECOND MONEY) 74%. Verdict: not enough evidence
+- **AMMA'S WAY, OUR WAY**: 5.46 (90% CI 2.46 to 10.97) over 4 post(s), 26 reached, P(beats 60-SECOND MONEY) 69%. Verdict: not enough evidence
+- **60-SECOND MONEY**: 4.34 (90% CI 3.0 to 6.15) over 14 post(s), 77 reached. Verdict: baseline
+- **NAMMA CHENNAI SAVES**: 4.07 (90% CI 2.46 to 6.46) over 11 post(s), 60 reached, P(beats 60-SECOND MONEY) 43%. Verdict: not enough evidence
   _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## theme (reach)
 
-- **midnight_gold**: 4.25 (90% CI 3.19 to 5.59) over 26 post(s), 150 reached. Verdict: baseline
-- **warm_saffron**: 2.68 (90% CI 0.8 to 6.51) over 4 post(s), 14 reached, P(beats midnight_gold) 20%. Verdict: not enough evidence
+- **midnight_gold**: 4.8 (90% CI 3.65 to 6.25) over 41 post(s), 366 reached. Verdict: baseline
+- **warm_saffron**: 2.76 (90% CI 0.82 to 6.73) over 4 post(s), 14 reached, P(beats midnight_gold) 15%. Verdict: not enough evidence
   _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## posting slot (reach)
 
-- **00h**: 6.94 (90% CI 1.82 to 21.4) over 2 post(s), 21 reached, P(beats 16h) 74%. Verdict: not enough evidence
-- **22h**: 6.04 (90% CI 0.93 to 24.77) over 2 post(s), 25 reached, P(beats 16h) 65%. Verdict: not enough evidence
-- **01h**: 5.21 (90% CI 0.99 to 18.54) over 2 post(s), 17 reached, P(beats 16h) 59%. Verdict: not enough evidence
-- **20h**: 5.16 (90% CI 1.25 to 15.65) over 2 post(s), 14 reached, P(beats 16h) 60%. Verdict: not enough evidence
-- **06h**: 5.06 (90% CI 1.88 to 11.97) over 4 post(s), 30 reached, P(beats 16h) 60%. Verdict: not enough evidence
-- **16h**: 4.35 (90% CI 2.55 to 7.18) over 6 post(s), 29 reached. Verdict: baseline
-- **19h**: 3.48 (90% CI 0.81 to 10.16) over 2 post(s), 7 reached, P(beats 16h) 37%. Verdict: not enough evidence
-- **11h**: 2.93 (90% CI 0.61 to 8.73) over 2 post(s), 5 reached, P(beats 16h) 28%. Verdict: not enough evidence
-- **17h**: 2.44 (90% CI 0.96 to 5.0) over 4 post(s), 9 reached, P(beats 16h) 14%. Verdict: not enough evidence
-- **08h**: 1.98 (90% CI 0.65 to 4.34) over 4 post(s), 7 reached, P(beats 16h) 9%. Verdict: not enough evidence
+- **19h**: 8.92 (90% CI 2.92 to 23.97) over 4 post(s), 70 reached, P(beats 08h) 89%. Verdict: not enough evidence
+- **00h**: 7.23 (90% CI 1.97 to 21.93) over 2 post(s), 21 reached, P(beats 08h) 82%. Verdict: not enough evidence
+- **22h**: 7.07 (90% CI 1.39 to 26.03) over 2 post(s), 26 reached, P(beats 08h) 78%. Verdict: not enough evidence
+- **01h**: 5.44 (90% CI 1.07 to 19.08) over 2 post(s), 17 reached, P(beats 08h) 67%. Verdict: not enough evidence
+- **20h**: 5.39 (90% CI 1.37 to 16.15) over 2 post(s), 14 reached, P(beats 08h) 69%. Verdict: not enough evidence
+- **06h**: 5.19 (90% CI 1.95 to 12.17) over 4 post(s), 30 reached, P(beats 08h) 70%. Verdict: not enough evidence
+- **16h**: 4.43 (90% CI 2.61 to 7.31) over 6 post(s), 29 reached, P(beats 08h) 64%. Verdict: not enough evidence
+- **08h**: 3.81 (90% CI 2.28 to 6.09) over 16 post(s), 158 reached. Verdict: baseline
+- **11h**: 3.08 (90% CI 0.64 to 9.21) over 2 post(s), 5 reached, P(beats 08h) 38%. Verdict: not enough evidence
+- **17h**: 2.52 (90% CI 0.99 to 5.2) over 4 post(s), 9 reached, P(beats 08h) 22%. Verdict: not enough evidence
+- **07h**: 2.31 (90% CI -0.26 to 14.06) over 1 post(s), 1 reached, P(beats 08h) 31%. Verdict: not enough evidence
   _unit: accounts per post (typical); winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## format (saves per 1,000)
 
-- **carousel**: 5.59 (90% CI 0.05 to 46.08) over 15 post(s), 40 reached. Verdict: baseline
-- **reel**: 1.87 (90% CI 0.02 to 15.53) over 15 post(s), 124 reached, P(beats carousel) 33%. Verdict: not enough evidence
+- **carousel**: 3.6 (90% CI 0.03 to 29.9) over 23 post(s), 62 reached. Verdict: baseline
+- **reel**: 0.73 (90% CI 0.01 to 6.07) over 22 post(s), 318 reached, P(beats carousel) 27%. Verdict: not enough evidence
   _unit: saves per 1,000 reached; winner needs P >= 90% and >= 300 reach and >= 5 posts per arm_
 
 ## This batch (hook score / series / language / plan mode)
 
-- 034-scarcity_of_time-freelancers-and-gig-workers-in-chennai-k.json: 7/10, SALARY DAY, en. Headline: Cheque landed after three months. Now what?
-- 035-surprise_fact-gold-and-sips-why-many-tamil-families-ke.json: 7/10, 60-SECOND MONEY, tanglish. Headline: Ammavoda gold chain, ungal SIP. Rendukkum idam irukku.
-- 036-belief-parents-health-and-retirement-building-a.json: 8/10, SALARY DAY, tanglish. Headline: Paati oru 5th-um miss pannadhillai. Neenga?
-- 037-empathy-gold-and-sips-why-many-tamil-families-ke.json: 7/10, NAMMA CHENNAI SAVES, en. Headline: Rent, bills, wedding gold. You are still thinking ahead.
-- 038-awe-emergency-fund-before-investing.json: 7/10, 60-SECOND MONEY, en. Headline: Salary day feels calmer when 4 months are covered.
-- 039-myth_buster-planning-a-child-s-college-admission-and.json: 8/10, MYTH OR FACT, en. Headline: Your college plan starts with last June's fee receipt.
+- 040-relief-small-shop-and-business-owners-in-chenna.json: 7/10, 60-SECOND MONEY, en. Headline: Shop cash and home money in one drawer?
+- 041-empathy-small-shop-and-business-owners-in-chenna.json: 8/10, NAMMA CHENNAI SAVES, en. Headline: Rent, school fees, Amma's medicines. Still, Rs 500 counts.
+- 042-awe-a-wedding-in-the-family-in-3-years-a-goa.json: 8/10, 60-SECOND MONEY, tanglish. Headline: Thangachi kalyanam innum 36 maasam. Kanakku podalaama?
+- 043-relief-freelancers-and-gig-workers-in-chennai-k.json: 7/10, 60-SECOND MONEY, tanglish. Headline: Moonu projects, rendu clients, oru goal. Neenga start pannalaam.
+- 044-myth_buster-traditional-savings-gold-chits-fds-lic-a.json: 8/10, MYTH OR FACT, en. Headline: Your Amma's gold and your SIP are not rivals.
+- 045-pride-wedding-and-festival-season-goal-based-s.json: 8/10, FAMILIES LIKE YOURS, en. Headline: Diwali bonus landed. So did the wedding card.

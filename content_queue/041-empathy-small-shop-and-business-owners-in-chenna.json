@@ -1,0 +1,45 @@
+{
+  "hook": "empathy",
+  "topic": "Small shop and business owners in Chennai: keeping a personal SIP separate from business cash",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 8,
+  "judge_note": "Rent, school fees and Amma's medicines is a real Chennai household moment with warm, hopeful tension.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "Rent, school fees, Amma's medicines. Still, Rs 500 counts.",
+      "subhead": "Tight month? Start smaller. The habit matters more than the amount.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Start with what you have.",
+      "icon": "coin",
+      "points": [
+        {
+          "title": "Tight month? Go smaller.",
+          "text": "Rs 500 is the same habit as Rs 5,000, just a smaller start."
+        },
+        {
+          "title": "Keep home money separate.",
+          "text": "Pay it from your personal account, so home savings stay apart from the shop."
+        },
+        {
+          "title": "Bills come. Habit stays.",
+          "text": "Add extra in easier months. In tight months, keep the small SIP going."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the tight month feeling.",
+      "cta": "Share with someone who says there is nothing left.",
+      "footnote": "Small starts count. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Bills always get paid first.\n\nSavings wait. If money is tight, a small monthly SIP can still be a start.\n\nWhat is the smallest amount you could set aside each month?\n\n#Chennai #MoneyWorries #ShopOwners #SmallStarts #ChennaiFamilies #RealLife #TamilNadu",
+  "translation_en": ""
+}

@@ -1,0 +1,45 @@
+{
+  "hook": "myth_buster",
+  "topic": "Traditional savings (gold, chits, FDs, LIC) and where mutual funds can fit, explained neutrally",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "MYTH OR FACT",
+  "hook_score": 8,
+  "judge_note": "Amma's gold set against a SIP is a warm, local tension that sounds like family talk and attacks nothing.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "MYTH OR FACT",
+      "headline": "Your Amma's gold and your SIP are not rivals.",
+      "subhead": "Gold, FDs and chits built our habits. Mutual funds can be one more tool.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Where each savings habit fits",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Gold, FDs, LIC: stability",
+          "text": "They give you something steady. Peace of mind matters, and they still belong."
+        },
+        {
+          "title": "Chit funds: the community",
+          "text": "They build discipline and neighbourhood trust. That habit has real value."
+        },
+        {
+          "title": "Mutual funds: growth goals",
+          "text": "School fees in ten years? A monthly SIP of Rs 2,000 is one way to plan."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next family money talk.",
+      "cta": "Gold and a monthly SIP can sit side by side.",
+      "footnote": "Mutual funds are subject to market risks. Read all scheme documents carefully."
+    }
+  ],
+  "caption": "Your grandmother saved in gold.\n\nYour father chose LIC. Today you can add one more tool without replacing any of them.\n\nWhich family goal do you keep postponing?\n\n#Chennai #ChennaiFamilies #TamilNadu #MoneyHabits #FamilyGoals #SavingsHabits",
+  "translation_en": ""
+}

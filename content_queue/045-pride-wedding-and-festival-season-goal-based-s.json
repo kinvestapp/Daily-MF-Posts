@@ -1,0 +1,45 @@
+{
+  "hook": "pride",
+  "topic": "Wedding and festival season: goal-based saving for family events",
+  "segment": "north_india",
+  "lang": "en",
+  "series": "FAMILIES LIKE YOURS",
+  "hook_score": 8,
+  "judge_note": "A specific scene (the bonus and the wedding card arriving together) with a relatable, positive tension that feels North Indian.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "FAMILIES LIKE YOURS",
+      "headline": "Diwali bonus landed. So did the wedding card.",
+      "subhead": "This wedding is close. The next festival or wedding, you can plan for early.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three things to build now",
+      "icon": "coin",
+      "points": [
+        {
+          "title": "Name goal and date.",
+          "text": "Sister's wedding, June next year. Son's college, four years away. Write it down first."
+        },
+        {
+          "title": "Start with what's light.",
+          "text": "Not what sounds impressive. If ₹1,000 a month feels doable, start there."
+        },
+        {
+          "title": "Add when bonuses land.",
+          "text": "Diwali or year end bonus can go in as a one time extra."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next bonus day.",
+      "cta": "Screenshot and share with your family.",
+      "footnote": "Mutual fund investments are subject to market risks. Name your goals early."
+    }
+  ],
+  "caption": "Wedding card in one hand, bonus slip in the other?\n\nPlan early, start light.\n\nWhat's one goal your family is saving for?\n\n#Diwali #WeddingSeason #FamilyGoals #NorthIndia #MoneyHabits #SIP #FirstTimeInvestor",
+  "translation_en": ""
+}
