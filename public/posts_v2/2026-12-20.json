@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-20",
+  "hook": "awe",
+  "topic": "Emergency fund before investing",
+  "segment": "north_india",
+  "queue_id": "038-awe-emergency-fund-before-investing",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Salary day feels calmer when 4 months are covered.",
+      "subhead": "Build an emergency fund first. Then long term investing starts with a steadier mind.",
+      "icon": "shield"
+    },
+    {
+      "kind": "value",
+      "title": "Why an emergency fund comes first",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "It stops forced selling.",
+          "text": "A job loss or medical bill need not force early exits or loans."
+        },
+        {
+          "title": "It makes investing calm.",
+          "text": "With emergencies covered, you can stay patient with your long term goals."
+        },
+        {
+          "title": "Simple arithmetic",
+          "text": "Spend 30,000 a month? Aim for 60,000 to 1,80,000, kept easy to withdraw."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for your next salary day.",
+      "cta": "Track what you spend this month first.",
+      "footnote": "Emergency fund: 2 to 6 months of regular spending, easy to withdraw."
+    }
+  ],
+  "caption": "Big festival month ahead?\n\nA cushion makes it lighter. Two to six months of spending is a common starting point.\n\nWhat does a month of your spending look like?\n\n#MoneyHabits #EmergencyFund #FamilyFinance #NorthIndia #Diwali #Weddings",
+  "caption_full": "Big festival month ahead?\n\nA cushion makes it lighter. Two to six months of spending is a common starting point.\n\nWhat does a month of your spending look like?\n\n#MoneyHabits #EmergencyFund #FamilyFinance #NorthIndia #Diwali #Weddings\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-20/2026-12-20-1.jpg",
+    "public/posts_v2/2026-12-20/2026-12-20-2.jpg",
+    "public/posts_v2/2026-12-20/2026-12-20-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-20/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
