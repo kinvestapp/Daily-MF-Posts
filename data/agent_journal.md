@@ -197,3 +197,7 @@ away). Quiz posts carry slice "quiz" so they do not skew the daily hook statisti
 
 **Why this one:** the strongest single pattern in the benchmark, it needs no new art, and comments are a
 reach signal the daily carousels barely get (0 comments in the last two weekly reports).
+
+## 2026-12-20: self-change decisions (automatic)
+
+- next self-change: C8 Caption length: short vs long useful caption
