@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-21",
+  "symbol": "SCHAEFFLER",
+  "name": "Schaeffler India Limited",
+  "valuation": {
+    "fair_value": 889.55,
+    "models": {
+      "Graham": 855.98,
+      "P/E multiple": 3703.23,
+      "DCF": 923.12
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.18,
+    "sector_pe": 35,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -76.0,
+    "ratio": 4.173236090703131
+  },
+  "images": [
+    "public/stock_lens/2026-12-21/slide_1.jpg",
+    "public/stock_lens/2026-12-21/slide_2.jpg",
+    "public/stock_lens/2026-12-21/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Schaeffler India: solid revenue growth and almost zero debt, but the stock trades at 44.7x earnings vs an industry near 35x. Trade deals could help auto parts makers, while a plant suspension at Talegaon adds execution risk. Worth understanding the price before you pick a side.\n\n📊 CMP ₹3,712.3 | Fair value (model) ₹889.55 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#IndianStocks #StockMarketIndia #Investing #Fintech #GenZInvestors #Bearings #AutoStocks #TradeDeal #Schaeffler #KInvestLens",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Schaeffler India suspends operations at part of Talegaon plant following safety inspection",
+      "Schaeffler India Limited: Statement on prohibition order for Hall 2.2.1 at Talegaon Plant 1"
+    ],
+    "sector": [
+      "India, US Advance Trade Deal with Tariff Relief for Auto Parts",
+      "India-US trade deal opens door for auto parts makers; Harley gains, Tesla left out"
+    ],
+    "macro": [
+      "India and European Union Free Trade Agreement Signed"
+    ]
+  },
+  "published": {}
+}
