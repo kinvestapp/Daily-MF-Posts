@@ -201,3 +201,7 @@ reach signal the daily carousels barely get (0 comments in the last two weekly r
 ## 2026-12-20: self-change decisions (automatic)
 
 - next self-change: C8 Caption length: short vs long useful caption
+
+## 2026-12-20: self-change decisions (automatic)
+
+- next self-change: C8 Caption length: short vs long useful caption

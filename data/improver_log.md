@@ -28,3 +28,12 @@
 - theme warm_saffron: not enough evidence (test paused while reach experiments run)
 - next self-change: C8 Caption length: short vs long useful caption
 - theme proposals paused (flag theme_test=false): one main variable at a time
+
+## 2026-12-20
+- E1 running (reel_opening on watch_time): slide_zoom: 2.04 (baseline), kinetic_hook: 4.07 (not enough evidence)
+- E2 running (lang on reach): en: 9.33 (baseline), tanglish: 24.89 (not enough evidence)
+- E9 running (reel_slot on reach): morning: 12.69 (baseline), evening: 17.11 (not enough evidence)
+- E10 running (anjali_opening on hold_3s): slow_intro: 37.1 (baseline)
+- theme warm_saffron: not enough evidence (test paused while reach experiments run)
+- next self-change: C8 Caption length: short vs long useful caption
+- theme proposals paused (flag theme_test=false): one main variable at a time
