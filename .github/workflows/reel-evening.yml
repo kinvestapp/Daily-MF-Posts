@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install ffmpeg (only used if the watchdog has to rebuild the Reel video)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install requests
       - name: Publish the evening Reel (if today's Reel has the evening slot)
         run: python publish_v2.py --reel-only
@@ -41,6 +43,22 @@ jobs:
         if: always()
         run: |
           bash tools/commit_push.sh "Record evening Reel id (agent v3)" 'public/posts_v2/*.json' 'data/api_errors.jsonl'
+      # A morning Reel that never went live is caught and reposted here; an evening one is checked at 20:15 by
+      # reel-watchdog.yml (it is not due yet: Instagram gets a grace period).
+      - name: Verify today's Reel on Instagram, repair it if missing
+        if: always()
+        run: python -m agent_v2.reel_watchdog
+        env:
+          MANUAL_RUN: ${{ inputs.scheduled_for == '' && '1' || '' }}
+          AGENT_PAUSED: ${{ vars.AGENT_PAUSED }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Save what the watchdog verified or repaired
+        if: always()
+        run: |
+          bash tools/commit_push.sh "Reel watchdog (agent v3)" 'public/posts_v2/*.json' 'public/posts_v2/*/reel.mp4' 'data/api_errors.jsonl'
       - name: Fail the run if any step recorded a new error
         if: always()
         run: python -m agent_v2.alerts

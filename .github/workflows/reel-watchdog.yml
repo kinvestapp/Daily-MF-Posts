@@ -1,0 +1,52 @@
+name: reel-watchdog
+
+# Asks Instagram whether today's Reel is really live (a green run is not proof: on 20-21 Dec 2026 the upload was
+# refused as a "known" error and no Reel went out for two days). If it is missing once it is due, it rebuilds the
+# video if needed, publishes it, and records the repair; if that fails it alerts. Never posts while paused, outside
+# 07:00-22:00 IST (unless run by hand), or when Instagram cannot be asked. The clock fires it at 09:00, 13:00 and
+# 20:15 IST; the cron is a late fallback.
+on:
+  schedule:
+    - cron: '45 14 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "IST date to check (default today)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write   # agent-alert issues
+
+concurrency:
+  group: daily-post-v2      # never races a publishing run
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg (only used if the Reel video has to be rebuilt)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install requests
+      - name: Verify today's Reel on Instagram, repair it if missing
+        run: python -m agent_v2.reel_watchdog ${{ inputs.date != '' && format('--date {0}', inputs.date) || '' }}
+        env:
+          MANUAL_RUN: ${{ github.event_name == 'workflow_dispatch' && github.triggering_actor != 'github-actions[bot]' && '1' || '' }}
+          AGENT_PAUSED: ${{ vars.AGENT_PAUSED }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Save what was verified or repaired
+        if: always()
+        run: |
+          bash tools/commit_push.sh "Reel watchdog (agent v3)" 'public/posts_v2/*.json' 'public/posts_v2/*/reel.mp4' 'data/api_errors.jsonl'
+      - name: Fail the run if any step recorded a new error
+        if: always()
+        run: python -m agent_v2.alerts

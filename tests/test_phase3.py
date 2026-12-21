@@ -206,12 +206,26 @@ def test_evening_run_does_nothing_on_a_morning_reel_day(pubenv, monkeypatch):
     assert not (root / "marker").exists()
 
 
-def test_evening_slot_with_no_container_alerts(pubenv):
+def test_evening_slot_with_no_container_uploads_now(pubenv, monkeypatch):
     pv, root = pubenv
     _meta(root, "evening")
+    monkeypatch.setattr(pv, "send_reel", lambda *a: "CONT2")
+    monkeypatch.setattr(pv, "publish_container", lambda ig, t, cid: cid == "CONT2" and "REEL2")
+    pv.reel_only("2026-12-13", "")
+    p = _read(root)
+    assert p["instagram_reel_id"] == "REEL2" and p["reel_container_id"] == "CONT2"
+
+
+def test_evening_slot_with_no_container_alerts_if_the_upload_fails(pubenv, monkeypatch):
+    pv, root = pubenv
+    _meta(root, "evening")
+
+    def boom(*a):
+        raise RuntimeError("Reel upload failed")
+    monkeypatch.setattr(pv, "send_reel", boom)
     with pytest.raises(SystemExit):
         pv.reel_only("2026-12-13", "")
-    assert "evening_reel_missing" in (root / "errors.jsonl").read_text()
+    assert "reel_publish" in (root / "errors.jsonl").read_text() and "reel_error" in _read(root)
 
 
 def test_evening_reel_respects_kill_switch(pubenv, monkeypatch):

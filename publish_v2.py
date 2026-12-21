@@ -11,7 +11,9 @@ insights collector can attach performance data to the right post / hook / topic.
 import datetime
 import json
 import os
+import subprocess
 import time
+from pathlib import Path
 
 import requests
 
@@ -19,6 +21,7 @@ from agent_v2.alerts import Alerts
 from agent_v2 import profile_check
 from agent_v2.flags import IST, flag, is_paused, now_ist, parse_ts, pause_reason, today_ist
 
+ROOT = Path(__file__).resolve().parent
 API = "https://graph.facebook.com/v21.0"
 MAX_EARLY_WAIT_MIN = 45     # wait for SCHEDULED_FOR if the run starts this early (the clock dispatches ~20 min ahead)
 PUBLISH_WINDOW_IST = (7, 22)  # a late fallback run never posts at night; it alerts instead
@@ -125,8 +128,50 @@ def publish_container(ig_id, token, container_id):
     return pub["id"]
 
 
+def public_reel_url(path, env=None):
+    """jsDelivr URL of the Reel at the current commit, when that commit holds the file and is pushed; else None.
+
+    Since 19 Dec Instagram refuses the resumable upload (ProcessingFailedError, not retriable) while it still
+    fetches a video from a public URL, so the workflows commit reel.mp4 before publishing."""
+    env = os.environ if env is None else env
+    repo = env.get("GITHUB_REPOSITORY")
+    if env.get("GITHUB_ACTIONS") != "true" or not repo:
+        return None
+    try:
+        rel = Path(path).resolve().relative_to(ROOT).as_posix()
+        git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+        sha = git("rev-parse", "HEAD").stdout.strip()
+        if not sha or git("cat-file", "-e", f"HEAD:{rel}").returncode != 0:
+            return None
+        if not git("branch", "-r", "--contains", "HEAD").stdout.strip():   # not pushed: jsDelivr cannot see it
+            return None
+    except (OSError, ValueError):
+        return None
+    return f"https://cdn.jsdelivr.net/gh/{repo}@{sha}/{rel}"
+
+
+def send_reel(ig_id, token, path, caption):
+    """Finished Reel container: Instagram fetches the committed video from a public URL; if that is not possible
+    or fails, the resumable upload is tried. Raises with both reasons if neither works."""
+    errors = []
+    url = public_reel_url(path)
+    if url:
+        try:
+            return upload_reel_url(ig_id, token, url, caption)
+        except Exception as e:
+            print(f"[reel] upload from URL failed, trying the direct upload: {e}")
+            errors.append(f"from URL: {e}")
+    else:
+        errors.append("no public URL (video not committed and pushed)")
+    try:
+        return upload_reel(ig_id, token, path, caption)
+    except Exception as e:
+        errors.append(f"direct upload: {e}")
+    raise RuntimeError("Reel upload failed. " + " | ".join(errors))
+
+
 def publish_reel(ig_id, token, path, caption):
-    return publish_container(ig_id, token, upload_reel(ig_id, token, path, caption))
+    return publish_container(ig_id, token, send_reel(ig_id, token, path, caption))
 
 
 def reel_slot_time(date_str, hhmm=REEL_EVENING_IST):
@@ -173,13 +218,8 @@ def reel_only(date_str=None, scheduled_for=None):
         print("Reel already published:", pub["instagram_reel_id"])
         return
     cid = pub.get("reel_container_id")
-    if not cid:
-        if wants_evening_reel(meta):
-            al.error("evening_reel_missing", f"{date_str}: the Reel was assigned the evening slot but the morning run "
-                     "left no uploaded container (see the morning run's errors).", date=date_str)
-            al.finish()
-        else:
-            print(f"[publish] {date_str}: Reel slot is {(meta.get('variants') or {}).get('reel_slot', 'morning')}; nothing to do")
+    if not cid and not wants_evening_reel(meta):
+        print(f"[publish] {date_str}: Reel slot is {(meta.get('variants') or {}).get('reel_slot', 'morning')}; nothing to do")
         return
     if outside_window(al, scheduled_for, "evening_reel"):
         al.finish()
@@ -187,6 +227,15 @@ def reel_only(date_str=None, scheduled_for=None):
     wait_for_schedule(scheduled_for or pub.get("reel_scheduled_for"))
     token, ig_id = os.environ["META_ACCESS_TOKEN"], os.environ["META_IG_USER_ID"]
     try:
+        if not cid:   # the morning upload failed: upload now instead of giving up on the evening slot
+            reel = meta.get("reel")
+            if not reel or not os.path.exists(reel):
+                raise RuntimeError(f"{date_str}: the Reel has the evening slot but the morning run left no uploaded "
+                                   "container and the video is not in the repo (the Reel watchdog rebuilds it)")
+            print(f"[publish] {date_str}: no container from the morning run; uploading the Reel now")
+            cid = pub["reel_container_id"] = send_reel(ig_id, token, reel, meta["caption_full"])
+            pub["reel_container_at"] = utcnow_iso()
+            pub.setdefault("reel_scheduled_for", reel_slot_time(date_str))
         pub["instagram_reel_id"] = publish_container(ig_id, token, cid)
         pub["reel_published_at"] = utcnow_iso()
         pub["reel_lateness_min"] = lateness_min(pub.get("reel_scheduled_for"), pub["reel_published_at"])
@@ -305,7 +354,7 @@ def main():
         try:
             if wants_evening_reel(meta):
                 if not pub.get("reel_container_id"):
-                    pub["reel_container_id"] = upload_reel(ig_id, token, reel, caption)
+                    pub["reel_container_id"] = send_reel(ig_id, token, reel, caption)
                     pub["reel_container_at"] = utcnow_iso()
                 pub["reel_scheduled_for"] = reel_slot_time(date_str)
                 print(f"Reel uploaded for the evening slot ({pub['reel_scheduled_for']}):", pub["reel_container_id"])
