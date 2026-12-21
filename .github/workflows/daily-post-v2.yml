@@ -82,9 +82,11 @@ jobs:
           path: public/posts_v2/*/reel.mp4
           retention-days: 7
 
-      - name: Commit slides so they are publicly reachable
+      # The Reel video is committed too: Instagram refuses the direct upload since 19 Dec 2026 and fetches the
+      # video from a public (jsDelivr) URL instead. About 2 MB a day.
+      - name: Commit slides and the Reel so they are publicly reachable
         run: |
-          bash tools/commit_push.sh "Daily carousel (agent v2)" 'public/posts_v2/*.json' 'public/posts_v2/*/*.jpg' 'data/api_usage.jsonl' 'data/api_errors.jsonl'
+          bash tools/commit_push.sh "Daily carousel (agent v2)" 'public/posts_v2/*.json' 'public/posts_v2/*/*.jpg' 'public/posts_v2/*/reel.mp4' 'data/api_usage.jsonl' 'data/api_errors.jsonl'
 
       - name: Publish carousel to Instagram + Facebook
         if: ${{ github.event_name == 'schedule' || inputs.publish }}

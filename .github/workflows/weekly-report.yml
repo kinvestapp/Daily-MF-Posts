@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests
+      - run: pip install requests pyyaml   # agent_v2.report reads the YAML templates
       - name: Judge experiments and write the report
         run: python -m agent_v2.report
         env:

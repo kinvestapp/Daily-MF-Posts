@@ -205,3 +205,20 @@ reach signal the daily carousels barely get (0 comments in the last two weekly r
 ## 2026-12-20: self-change decisions (automatic)
 
 - next self-change: C8 Caption length: short vs long useful caption
+
+## 2026-12-21: Reels stopped for two days; Reel watchdog (C17)
+
+**What happened:** no Reel went live on 20 or 21 Dec. Instagram refused the direct (resumable) upload with
+ProcessingFailedError ("Request processing failed", not retriable), as it had for the Anjali Reel on 19 Dec. The
+error was logged as already known, so the runs stayed green and nobody noticed until the owner asked.
+
+**Changed:** the daily run commits reel.mp4 and Instagram fetches it from a jsDelivr URL pinned to the pushed
+commit (the way the Anjali Reel got through), with the direct upload as a fallback. The 19:30 run uploads the
+Reel itself if the morning left no container. `agent_v2/reel_watchdog.py` asks Instagram whether the day's Reel
+is live once it is due (09:00, 13:00, 19:30, 20:15 IST). If it is missing, it rebuilds the video if needed,
+reposts it and marks it `reel_repaired`. It tries at most 3 times a day, only 07:00-22:00, never while paused and
+never when Instagram cannot be asked. If that fails it raises a fresh `reel_missing` alert. The 21 Dec Reel was
+repaired this way at about 17:50 IST.
+
+**Why:** "the run succeeded" was the only check, and it was not enough. The account is checked now, not the
+logs. Repaired Reels are late by design: leave them out of the E9 slot comparison.

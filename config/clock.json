@@ -60,6 +60,15 @@
       "catch_up_hours": 2
     },
     {
+      "name": "reel-watchdog",
+      "workflow": "reel-watchdog.yml",
+      "at": [
+        "09:00",
+        "13:00",
+        "20:15"
+      ]
+    },
+    {
       "name": "weekly-planner",
       "workflow": "weekly-planner.yml",
       "at": [
