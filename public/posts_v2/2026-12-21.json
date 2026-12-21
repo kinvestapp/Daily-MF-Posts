@@ -69,6 +69,10 @@
     "facebook_published_at": "2026-12-21T02:30:38.474723Z",
     "published_at": "2026-12-21T02:30:27.417701Z",
     "lateness_min": 0.5,
-    "reel_error": "Reel upload failed: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+    "reel_repair_attempts": 1,
+    "instagram_reel_id": "18017316587767012",
+    "reel_published_at": "2026-12-21T12:19:38.971401Z",
+    "reel_lateness_min": 589.2,
+    "reel_repaired": true
   }
 }
