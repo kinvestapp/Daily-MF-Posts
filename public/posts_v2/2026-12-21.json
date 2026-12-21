@@ -61,5 +61,14 @@
     "E1",
     "E9"
   ],
-  "published": {}
+  "published": {
+    "scheduled_for": "2026-12-21T02:30:00Z",
+    "instagram_media_id": "18491546083115266",
+    "instagram_published_at": "2026-12-21T02:30:27.417701Z",
+    "facebook_post_id": "1197851713403244_122166850485349271",
+    "facebook_published_at": "2026-12-21T02:30:38.474723Z",
+    "published_at": "2026-12-21T02:30:27.417701Z",
+    "lateness_min": 0.5,
+    "reel_error": "Reel upload failed: {'debug_info': {'retriable': False, 'type': 'ProcessingFailedError', 'message': 'Request processing failed'}}"
+  }
 }
