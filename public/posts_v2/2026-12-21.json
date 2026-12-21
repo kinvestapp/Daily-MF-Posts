@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-21",
+  "hook": "myth_buster",
+  "topic": "Planning a child's college admission and fees years ahead, goal by goal",
+  "segment": "chennai_tn",
+  "queue_id": "039-myth_buster-planning-a-child-s-college-admission-and",
+  "lang": "en",
+  "series": "MYTH OR FACT",
+  "hook_score": 8,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "MYTH OR FACT",
+      "headline": "Your college plan starts with last June's fee receipt.",
+      "subhead": "Note every fee and when it lands. Then work backwards, month by month.",
+      "icon": "cap"
+    },
+    {
+      "kind": "value",
+      "title": "Plan college costs, one goal at a time",
+      "icon": "cap",
+      "points": [
+        {
+          "title": "List fees and dates",
+          "text": "School fees, board exams, coaching, applications, first year fees. Note the month each lands."
+        },
+        {
+          "title": "Work backwards from dates",
+          "text": "Need 2 lakh by Class 12 June? Divide by months left for the monthly amount."
+        },
+        {
+          "title": "Keep each goal separate",
+          "text": "Engineering, commerce, abroad: each child and path differs. Plan each one on its own."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this. Find last June's school fee receipt.",
+      "cta": "Then note the year your child finishes school.",
+      "footnote": "A planning framework, not financial advice. Discuss your child's education path with family."
+    }
+  ],
+  "caption": "College fees don't surprise families who write the dates down.\n\nStart with one number: what last year's school fees came to.\n\nWhen did you last check your school fee receipt?\n\n#ChennaiFamilies #TamilNadu #SchoolFees #CollegePlanning #MoneyHabits #ParentingGoals",
+  "caption_full": "College fees don't surprise families who write the dates down.\n\nStart with one number: what last year's school fees came to.\n\nWhen did you last check your school fee receipt?\n\n#ChennaiFamilies #TamilNadu #SchoolFees #CollegePlanning #MoneyHabits #ParentingGoals\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-21/2026-12-21-1.jpg",
+    "public/posts_v2/2026-12-21/2026-12-21-2.jpg",
+    "public/posts_v2/2026-12-21/2026-12-21-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-21/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "kinetic_hook",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
