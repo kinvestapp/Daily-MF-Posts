@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-22",
+  "symbol": "SIEMENS",
+  "name": "Siemens Limited",
+  "valuation": {
+    "fair_value": 598.68,
+    "models": {
+      "Graham": 638.54,
+      "P/E multiple": 1702.64,
+      "DCF": 558.81
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.039,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -84.2,
+    "ratio": 6.34664231059391
+  },
+  "images": [
+    "public/stock_lens/2026-12-22/slide_1.jpg",
+    "public/stock_lens/2026-12-22/slide_2.jpg",
+    "public/stock_lens/2026-12-22/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Siemens rallied 12% in three sessions, but at 93x earnings vs an industry 38x, the premium is steep. Revenue growth of 17% and near-zero debt are real strengths, and the India-EU FTA could open doors for industrials. Strong business, expensive stock. Swipe to see the full picture\n\n📊 CMP ₹3,799.6 | Fair value (model) ₹598.68 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #StockMarketIndia #Siemens #IndianStocks #Industrials #InvestingForBeginners #IndiaEUFTA #GenZInvesting #ValuationMatters",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Siemens Share Price Extends Rally for Fourth Session After 12% Gain in Previous Three Sessions",
+      "Siemens Limited (SIEMENS.NS) Stock Price, News, Quote & History"
+    ],
+    "sector": [
+      "Batliboi Limited (BATLIBOI.NS) Stock Price, News, Quote & History",
+      "India-EU FTA opens new doors for chemicals trade"
+    ],
+    "macro": [
+      "India and European Union Free Trade Agreement Signed"
+    ]
+  },
+  "published": {}
+}
