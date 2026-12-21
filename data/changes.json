@@ -158,6 +158,21 @@
       "rollback": "Set weekly_quiz=false in config/flags.json : Wednesdays go back to the queued carousel and its Reel. Code: agent_v2/quiz.py, render.quiz_html, content/quizzes.json.",
       "source": "AMC benchmark 19 Dec 2026: comment-to-answer quizzes got 6x to 62x the engagement of the same account's typical post (docs/amc-inspiration.md)",
       "pr": 35
+    },
+    {
+      "id": "C17",
+      "title": "Reel watchdog: verify on Instagram that the day's Reel is live, repost it if missing; Reels upload from a public URL",
+      "flag": "reel_watchdog",
+      "status": "kept",
+      "shipped": "2026-12-21",
+      "metric": "reels_live_per_day",
+      "guard": "none",
+      "evaluation": {
+        "type": "none",
+        "why": "reliability fix, not an experiment: a day with no Reel is a failure whatever the reach"
+      },
+      "rollback": "Set reel_watchdog=false in config/flags.json: the watchdog only logs and never posts. The URL upload stays (it is the only upload Instagram accepts since 19 Dec); AGENT_PAUSED stops everything. Code: agent_v2/reel_watchdog.py, publish_v2.send_reel, .github/workflows/reel-watchdog.yml.",
+      "source": "20-21 Dec 2026: Instagram refused the resumable Reel upload (ProcessingFailedError); the error was 'known', runs stayed green, no Reel for two days"
     }
   ],
   "backlog": [

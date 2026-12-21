@@ -25,7 +25,7 @@ from pathlib import Path
 import requests
 
 from .alerts import Alerts
-from .flags import IST, is_paused, now_ist, parse_ts, pause_reason, today_ist
+from .flags import IST, flag, is_paused, now_ist, parse_ts, pause_reason, today_ist
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://graph.facebook.com/v21.0"
@@ -158,6 +158,11 @@ def check(date_str=None, now=None, get=requests.get, publish=None, commit=commit
     if is_paused():
         print(f"[reel_watchdog] PAUSED ({pause_reason()}): Reel missing, not repaired")
         return "paused"
+    if not flag("reel_watchdog", True):
+        al.error("reel_missing", f"{date_str}: the Reel is not live; flag reel_watchdog is off, so it was not reposted",
+                 date=date_str)
+        save()
+        return "off"
     if not publish_v2.in_publish_window(now.astimezone(IST)) and not os.environ.get("MANUAL_RUN"):
         al.error("reel_missing", f"{date_str}: the Reel is not live and it is outside the publish window "
                  f"({now_ist():%H:%M} IST); it was not reposted. Reason it failed: {pub.get('reel_error', 'unknown')}",

@@ -202,3 +202,10 @@ def test_clock_runs_the_watchdog_after_each_reel_slot():
     cfg = json.loads((publish_v2.ROOT / "config" / "clock.json").read_text())
     ev = next(e for e in cfg["events"] if e["name"] == "reel-watchdog")
     assert ev["workflow"] == "reel-watchdog.yml" and "20:15" in ev["at"] and "09:00" in ev["at"]
+
+
+def test_flag_off_means_alert_only(wd, monkeypatch):
+    _post(wd)
+    monkeypatch.setenv("FLAG_REEL_WATCHDOG", "0")
+    assert rw.check("2026-12-21", AT_9, get=ig(), publish=lambda *a: pytest.fail("posted with flag off")) == "off"
+    assert "reel_missing" in (wd / "errors.jsonl").read_text()

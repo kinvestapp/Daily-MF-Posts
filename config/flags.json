@@ -10,5 +10,6 @@
   "fund_rules_all_content": true,
   "anjali_experiments": true,
   "anjali_series": false,
-  "weekly_quiz": true
+  "weekly_quiz": true,
+  "reel_watchdog": true
 }
