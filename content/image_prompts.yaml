@@ -25,6 +25,57 @@ reference_prompts:
     its upper part, thin arms and legs, simple brown shoes, and a plain emerald green necktie with no symbol on it.
     Tactile stone texture, soft studio light, gentle contact shadow, plain warm off-white background. No outlines,
     no sketch lines, no text, no logos.
+candidates:    # looks for the owner to choose from (`--candidates`); source = original art to follow, null = words only
+  - id: anjali_a
+    source: null
+    prompt: >-
+      Photorealistic studio portrait, waist up, of a fictional woman aged about 25 from the Tamil Nadu and Kerala
+      border region, an invented person who resembles no real individual, actress or model. Oval face, soft cheekbones, large almond-shaped dark brown eyes, gently arched full eyebrows, straight slim nose. Light wheatish, slightly
+      fair complexion with a warm undertone, straight black shoulder-length bob, small nose stud, plain mustard-yellow
+      cotton kurta. Believable real human: natural proportions, clear healthy skin with fine natural texture, individual
+      hair strands, almost no make-up, a warm, bright, approachable smile. Three-quarter view, looking slightly past the
+      camera. Soft window light, plain warm off-white background, 85 mm lens look. Not a drawing, not anime, not a
+      cartoon, not a 3D render. No text, no logos.
+  - id: anjali_b
+    source: null
+    prompt: >-
+      Photorealistic studio portrait, waist up, of a fictional woman aged about 25 from the Tamil Nadu and Kerala
+      border region, an invented person who resembles no real individual, actress or model. Heart-shaped face, slightly rounded cheeks with a faint dimple, wide-set expressive dark eyes, thick natural eyebrows, small rounded nose. Light wheatish, slightly
+      fair complexion with a warm undertone, straight black shoulder-length bob, small nose stud, plain mustard-yellow
+      cotton kurta. Believable real human: natural proportions, clear healthy skin with fine natural texture, individual
+      hair strands, almost no make-up, a warm, bright, approachable smile. Three-quarter view, looking slightly past the
+      camera. Soft window light, plain warm off-white background, 85 mm lens look. Not a drawing, not anime, not a
+      cartoon, not a 3D render. No text, no logos.
+  - id: k_costume
+    source: k
+    prompt: >-
+      Real photograph of a professional life-size brand mascot costume of this character, the kind seen at a stadium or theme park: short, dense beige fleece fabric over a firm, sharply shaped foam body, neat stitched seams, glossy moulded eyes, a real satin tie and real leather shoes. Keep the drawing's design: a chunky upright letter K, instantly readable as the letter K with a straight stem
+      and two clear diagonal arms, warm beige colour, one friendly face with big eyes and light rosy cheeks on its upper
+      part, slim arms with white-gloved hands, legs, brown lace-up shoes, and a plain emerald green necktie with no
+      symbol. Full body from head to shoes, centred, space all around. Clean straight edges and precise corners. It must
+      not look like dough, clay, bread, biscuit or a soft lump: no cracks, no crumbs, no pores, no sagging. Photographed
+      in a studio with soft light and a gentle contact shadow on a plain warm off-white background. No outlines, no
+      text, no logos.
+  - id: k_figure
+    source: k
+    prompt: >-
+      Real product photograph of a premium designer collectible figure of this character: smooth satin-finish moulded body with crisp bevelled edges, thin brushed-gold trim along the edges, glossy lifelike eyes, a real silk tie and miniature real leather shoes. Keep the drawing's design: a chunky upright letter K, instantly readable as the letter K with a straight stem
+      and two clear diagonal arms, warm beige colour, one friendly face with big eyes and light rosy cheeks on its upper
+      part, slim arms with white-gloved hands, legs, brown lace-up shoes, and a plain emerald green necktie with no
+      symbol. Full body from head to shoes, centred, space all around. Clean straight edges and precise corners. It must
+      not look like dough, clay, bread, biscuit or a soft lump: no cracks, no crumbs, no pores, no sagging. Photographed
+      in a studio with soft light and a gentle contact shadow on a plain warm off-white background. No outlines, no
+      text, no logos.
+  - id: k_wood
+    source: k
+    prompt: >-
+      Real photograph of a finely crafted character figure of this mascot: precisely cut and polished pale maple wood body with subtle straight grain and crisp bevelled edges, glossy lifelike eyes, a real silk tie and miniature real leather shoes. Keep the drawing's design: a chunky upright letter K, instantly readable as the letter K with a straight stem
+      and two clear diagonal arms, warm beige colour, one friendly face with big eyes and light rosy cheeks on its upper
+      part, slim arms with white-gloved hands, legs, brown lace-up shoes, and a plain emerald green necktie with no
+      symbol. Full body from head to shoes, centred, space all around. Clean straight edges and precise corners. It must
+      not look like dough, clay, bread, biscuit or a soft lump: no cracks, no crumbs, no pores, no sagging. Photographed
+      in a studio with soft light and a gentle contact shadow on a plain warm off-white background. No outlines, no
+      text, no logos.
 base: >-
   Premium editorial lifestyle photograph with one small 3D character composited naturally into it. Anjali, the
   fictional young woman in the first reference image, appears exactly once as the central lead, always with the same look:

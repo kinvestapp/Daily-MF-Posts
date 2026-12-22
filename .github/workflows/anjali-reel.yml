@@ -20,7 +20,7 @@ on:
         default: false
 
       art:
-        description: "Pictures only, no Reel: 'list-models', or scene ids separated by commas"
+        description: "Pictures only, no Reel: 'list-models', 'candidates', or scene ids separated by commas"
         default: ""
         required: false
 
@@ -60,10 +60,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ "$ART" = list-models ]; then python tools/anjali_illustrations.py --list-models; exit; fi
+          if [ "$ART" = candidates ]; then python tools/anjali_illustrations.py --candidates; exit; fi
           python tools/anjali_illustrations.py --scenes "$ART"
       - name: Commit pictures
         if: ${{ always() && inputs.art != '' && inputs.art != 'list-models' }}
-        run: bash tools/commit_push.sh "Anjali pictures" 'assets/anjali/scenes_v2/*.jpg' 'assets/characters/*.jpg'
+        run: bash tools/commit_push.sh "Anjali pictures" 'assets/anjali/scenes_v2/*.jpg' 'assets/characters/*.jpg' 'assets/characters/candidates/*.jpg'
       - name: Illustrations (made once, then reused)
         if: ${{ !inputs.publish && inputs.art == '' }}
         env:

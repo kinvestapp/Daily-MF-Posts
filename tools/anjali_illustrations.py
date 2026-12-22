@@ -75,6 +75,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--template", default="reel_anjali_30s")
     ap.add_argument("--scenes", default="", help="comma-separated scene ids; empty = all the template needs")
+    ap.add_argument("--candidates", action="store_true", help="make the look candidates for the owner to choose from")
     ap.add_argument("--list-models", action="store_true")
     a = ap.parse_args(argv)
     if a.list_models:
@@ -82,6 +83,13 @@ def main(argv=None):
         for m in c.models.list():
             if "image" in (m.name or "") or "imagen" in (m.name or ""):
                 print(f"{m.name} | {m.display_name} | {m.description}")
+        return 0
+    if a.candidates:
+        ip = anjali.image_prompts()
+        for cand in ip["candidates"]:
+            p = ROOT / "assets" / "characters" / "candidates" / f"{cand['id']}.jpg"
+            if not p.exists():
+                make(cand["prompt"], [ROOT / ip["reference_sources"][cand["source"]]] if cand["source"] else [], p)
         return 0
     known = {s["id"] for s in anjali.image_prompts()["scenes"]}
     if a.scenes:
