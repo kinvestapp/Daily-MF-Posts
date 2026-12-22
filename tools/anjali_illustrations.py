@@ -78,7 +78,8 @@ def main(argv=None):
     ap.add_argument("--list-models", action="store_true")
     a = ap.parse_args(argv)
     if a.list_models:
-        for m in client().models.list():
+        c = client()      # keep a reference: a temporary client closes itself
+        for m in c.models.list():
             if "image" in (m.name or "") or "imagen" in (m.name or ""):
                 print(f"{m.name} | {m.display_name} | {m.description}")
         return 0
