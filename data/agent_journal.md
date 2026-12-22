@@ -245,3 +245,11 @@ reached 21 accounts on day one, so an inconclusive result is likely.
 - **Sample first:** 2 references and 3 scenes made (about $0.67). The rest wait for the owner's yes to the look and
   the cost. Until then a render stops with "illustrations missing"; nothing publishes.
 - **Rollback:** revert the commits; the flat pictures are still in `assets/anjali/scenes/`.
+
+## 2026-12-22: owner's final look (Anjali A, moulded K), all 22 scenes made
+
+- Owner asked for a different Tamil/Malayali face with a slightly fairer complexion and a K that does not look like
+  dough. Five candidates were made; the owner said go ahead, so the recommended pair is in use.
+- The model drew K mirrored in 17 of 26 scene pictures. Those were flipped left to right, so K reads correctly but
+  stands bottom-right in them. Four pictures were redone (readable calendars, a shrine, a misshapen K).
+- Spend today at about $0.134 a picture: 36 pictures, about $4.80.
