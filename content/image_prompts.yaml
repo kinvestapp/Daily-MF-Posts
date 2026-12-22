@@ -91,11 +91,14 @@ base: >-
   body with crisp straight edges and thin gold trim, full smiling face, white gloves, brown leather shoes, plain green
   tie; never dough, clay or stone), appears exactly once in the bottom-left foreground, about
   one third of the image height, his whole body visible from the top of his head to his shoes, standing on a real surface with a
-  soft contact shadow and lit by the same light. Nothing covers K: no object stands in front of him, and there is clear space below his shoes and
+  soft contact shadow and lit by the same light. K keeps the exact shape
+  and orientation of the reference: seen from the front it reads as a correct letter K, with the straight vertical stem on
+  the viewer's left and the two diagonal arms opening to the viewer's right. He is never mirrored, turned around or
+  reshaped, even when Anjali is beside him. Nothing covers K: no object stands in front of him, and there is clear space below his shoes and
   to his left. A real, uncluttered Chennai setting fills the whole frame, softly out of focus behind them, with
   warm natural light and a rich colour palette with emerald green and warm gold accents. Keep the top-right corner calm and simple. No text,
   no letters, no numbers, no logos and no brand marks anywhere, including on clothes, signs, screens, papers,
-  the coin and K's tie. Exactly one person and one mascot, nobody else even in the background; correct hands with five fingers; no frame and no border.
+  the coin and K's tie. No religious pictures, idols or shrines. Exactly one person and one mascot, nobody else even in the background; correct hands with five fingers; no frame and no border.
 required_phrases:   # each must appear in `base` (checked by tests)
   - "exactly once as the central lead"
   - "appears exactly once in the bottom-left"
@@ -112,7 +115,7 @@ scenes:
     scene: Anjali at a bus stop holding a single gold coin up to the light, puzzled; K pops in mid-step from the left, arms wide.
   - id: rs500_empathy
     used_by: [reel_anjali_30s.s03, reel_anjali_series.ep1.s02]
-    scene: Anjali on her office chair in OMR looking at a calendar with a gentle, thoughtful face; K beside a small stack of notebooks.
+    scene: Anjali on her office chair in OMR looking out of the window with a gentle, thoughtful face, plain walls; K beside a small stack of plain notebooks.
   - id: rs500_myth
     used_by: [reel_anjali_30s.s04, reel_anjali_series.ep2.s01, reel_anjali_salary_day.s03, reel_anjali_missed_sip.s03]
     scene: Anjali at a cafe table with an open blank notebook and a pencil, eyebrows raised in a knowing half smile as if correcting an old idea; K giving a thumbs up.
@@ -157,7 +160,7 @@ scenes:
     scene: Anjali beside a decorated clay Pongal pot with sugarcane stalks and a simple kolam on the ground; K clapping.
   - id: missed_date
     used_by: [reel_anjali_missed_sip.s01, reel_anjali_missed_sip.s02, reel_anjali_missed_sip.s05]
-    scene: Anjali looking at a plain wall calendar with empty squares, hand on her cheek, a little worried; K tilting his head.
+    scene: Anjali at home by a window, hand on her cheek, a little worried, looking at a completely blank white desk calendar in her other hand; K tilting his head.
   - id: bank_counter
     used_by: [reel_anjali_missed_sip.s04, reel_anjali_missed_sip.s06]
     scene: Anjali at a simple bank counter with a plain passbook in her hand, listening; K standing on tiptoe.

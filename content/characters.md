@@ -32,7 +32,9 @@ The canonical reference art is in `assets/characters/`. If this file and the art
   sign is added by code if needed).
 - **Rules:**
   - Supporting character only, **never the lead**. Smaller than Anjali in frame.
-  - Appears **exactly once** per illustration, bottom-left, his whole body visible. Text and labels never cover him: they
+  - Must always **read as a correct K** (stem on the viewer's left, arms opening right). Never mirrored: check every new
+    picture, because the image model likes to turn him towards Anjali. If he is mirrored, flip the whole picture.
+  - Appears **exactly once** per illustration, in the bottom-left (or the bottom-right of a flipped picture), his whole body visible. Text and labels never cover him: they
     sit below the picture.
   - Never carries a logo, brand mark or text in the illustration. The K-Invest logo is overlaid by code.
 
