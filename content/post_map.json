@@ -137,6 +137,168 @@
       "tanglish"
     ]
   },
+  "reel_anjali_amma_asks": {
+    "template": "reel_anjali_amma_asks",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "empathy",
+      "surprise",
+      "authority",
+      "contrarianism",
+      "awe",
+      "pride"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "payoff",
+      "micro_payoffs",
+      "loop",
+      "save_bait",
+      "share_trigger"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  },
+  "reel_anjali_bhogi_folder": {
+    "template": "reel_anjali_bhogi_folder",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "humor",
+      "relief",
+      "empathy",
+      "pride",
+      "nostalgia",
+      "hope"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "micro_payoffs",
+      "payoff",
+      "loop",
+      "save_bait",
+      "share_trigger"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  },
+  "reel_anjali_missed_sip": {
+    "template": "reel_anjali_missed_sip",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "empathy",
+      "social_proof",
+      "contrarianism",
+      "surprise",
+      "relief",
+      "hope"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "payoff",
+      "micro_payoffs",
+      "loop",
+      "save_bait",
+      "share_trigger"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  },
+  "reel_anjali_plain_words": {
+    "template": "reel_anjali_plain_words",
+    "format": "reel",
+    "hooks": [
+      "humor",
+      "curiosity",
+      "empathy",
+      "relief",
+      "scarcity"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "payoff",
+      "micro_payoffs",
+      "call_to_action",
+      "loop",
+      "save_bait",
+      "share_trigger"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  },
+  "reel_anjali_safety_box": {
+    "template": "reel_anjali_safety_box",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "humor",
+      "empathy",
+      "contrarianism",
+      "relief",
+      "surprise",
+      "hope"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "micro_payoffs",
+      "payoff",
+      "loop",
+      "save_bait",
+      "share_trigger"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  },
+  "reel_anjali_salary_day": {
+    "template": "reel_anjali_salary_day",
+    "format": "reel",
+    "hooks": [
+      "curiosity",
+      "humor",
+      "empathy",
+      "contrarianism",
+      "nostalgia",
+      "relief",
+      "surprise",
+      "belief"
+    ],
+    "terms": [
+      "hook",
+      "open_loop",
+      "text_overlay",
+      "micro_payoffs",
+      "payoff",
+      "loop",
+      "save_bait",
+      "share_trigger"
+    ],
+    "languages": [
+      "en",
+      "tanglish"
+    ]
+  },
   "reel_anjali_series.ep1": {
     "template": "reel_anjali_series",
     "format": "reel",

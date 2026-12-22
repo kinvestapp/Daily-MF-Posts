@@ -1,0 +1,95 @@
+# 30-second Anjali Reel: "SIP, KYC, folio in plain words". Four words explained. The onboarding line must be true in the month it is posted.
+# Data, not copy for an LLM: the owner reviews every line (approval A8) before it can publish.
+id: reel_anjali_plain_words
+title: "SIP, KYC, folio in plain words"
+format: reel
+duration_s: 30
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: approved                # pending_review | approved. Only the owner sets approved.
+  reviewed_by: owner (approval A8)
+  reviewed_on: "2026-12-22"
+  languages: [en]                 # the owner approved the English version only; Tanglish may not publish
+  auto_publish: false
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Legal band on every frame, above the Reels caption zone, rendered by code.
+opening_variants:                 # experiment E10; everything else in the Reel is identical
+  motion_first: Frame 0 already moving, fast zoom punch.
+  slow_intro: 0.8 s fade-in with a gentle zoom.
+segments:
+  - id: s01
+    start: 0
+    end: 3
+    hooks: [humor, curiosity]
+    terms: [hook, open_loop, text_overlay]
+    on_screen: "SIP, KYC, folio. Is this English or Tamil?"
+    tanglish: "SIP, KYC, folio. Idhu English-aa, Tamizh-aa?"
+    visual: {image: jargon_cards}
+  - id: s02
+    start: 3
+    end: 6
+    hooks: [empathy]
+    terms: [text_overlay]
+    on_screen: "Nobody taught us this in school. Let me try."
+    tanglish: "School-la yaarum solli tharala. Naan try panren."
+    visual: {image: jargon_cards}
+  - id: s03
+    start: 6
+    end: 10
+    hooks: [relief]
+    terms: [payoff, text_overlay]
+    on_screen: "SIP: a fixed amount, on a fixed date, into a fund. Like the monthly milk bill."
+    tanglish: "SIP: fixed amount, fixed date, oru fund-kku. Maasa paal bill maadhiri."
+    visual: {image: milk_doorstep}
+  - id: s04
+    start: 10
+    end: 14
+    hooks: [relief]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "KYC: showing you are you. ID and address, before you invest."
+    tanglish: "KYC: neenga dhaan neenga nu kaattradhu. ID, address, invest panradhukku munnaadi."
+    visual: {image: checklist_desk}
+  - id: s05
+    start: 14
+    end: 18
+    hooks: [relief]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Folio: your account number with the fund house. Like your gas consumer number."
+    tanglish: "Folio: fund house-la unga account number. Gas consumer number maadhiri."
+    visual: {image: jargon_cards}
+  - id: s06
+    start: 18
+    end: 22
+    hooks: [empathy]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Nominee: the person who can claim it if something happens to you."
+    tanglish: "Nominee: ungalukku edhaavadhu aana, claim panna koodiyavar."
+    visual: {image: amma_bangles}
+  - id: s07
+    start: 22
+    end: 26
+    hooks: [scarcity]
+    terms: [call_to_action, text_overlay]
+    on_screen: "Still confused? Free onboarding session this month, link in bio."
+    tanglish: "Innum confusion-aa? Free onboarding session indha maasam, link in bio."
+    visual: {image: onboarding_laptop}
+  - id: s08
+    start: 26
+    end: 30
+    hooks: [humor]
+    terms: [loop, save_bait, share_trigger, text_overlay]
+    on_screen: "So, SIP, KYC, folio: plain now? Save this. Send it to the cousin who just nods."
+    tanglish: "So SIP, KYC, folio: purinjudhaa? Save pannunga. Summa thalai aattura cousin-kku anuppunga."
+    visual: {image: jargon_cards}
+caption: "SIP, KYC, folio, nominee. Four words everyone uses and few people explain. Here they are in plain words, with a milk bill and a gas number to help. Save this, and send it to the cousin who just nods along. Free onboarding session this month, link in bio."
+caption_tanglish: "SIP, KYC, folio, nominee. Ellaarum solra naalu vaarthai, aana yaarum explain panradhu illa. Paal bill, gas number vechu simple-aa sollirukkom. Save pannunga, summa thalai aattura cousin-kku anuppunga. Free onboarding session indha maasam, link in bio."
+hashtag_set: chennai_local_plus_education
+alt_text: "Illustrated scenes of Anjali, a cartoon young woman, holding blank cards, collecting milk at the door and sitting at a laptop, with the small K mascot beside her. Text overlays explain SIP, KYC, folio and nominee in plain words."

@@ -222,3 +222,36 @@ repaired this way at about 17:50 IST.
 
 **Why:** "the run succeeded" was the only check, and it was not enough. The account is checked now, not the
 logs. Repaired Reels are late by design: leave them out of the E9 slot comparison.
+
+## 2026-12-22: six more Anjali Reel stories, waiting for owner review (A8)
+
+**Asked:** more stories, so E10 (opening) has different Reels to compare instead of one repeated.
+**Wrote:** `reel_anjali_salary_day`, `safety_box`, `bhogi_folder` (post in the week before Pongal), `missed_sip`,
+`amma_asks`, `plain_words`. Each is 30 s, English and Tanglish, 8 segments with at most 4.5 words a second
+(the first Reel packed some lines too tightly to read). All are `pending_review`, so `can_publish` refuses them.
+**Experiments:** `also_templates` lets approved stories join E10, E12 and E14 without an unapproved one blocking a start.
+**Needs:** 13 new illustrations (about $0.52 once), made by the "Anjali Reel" workflow when a person renders a story.
+**Gap:** with these there are 7 stories; E10 needs 10 Reels and 300 reach per arm within 28 days, and the first Reel
+reached 21 accounts on day one, so an inconclusive result is likely.
+**Rollback:** delete the six templates and the `also_templates` entries; nothing else reads them.
+
+## 2026-12-22: Anjali pictures redone (owner: K hidden, wants better graphics and a realistic Anjali)
+
+- **K was covered** because frames drew the text panel over the picture's bottom quarter, where K stands. Text now
+  sits below a full-width square picture and never on it; a test checks that no pixel under the logo changes.
+- **Look:** realistic Anjali, 3D sandstone K, real Chennai settings, made with `gemini-3-pro-image` (Nano Banana
+  Pro), the top image model the key lists. Look references are made once and attached to every scene.
+- **Because she looks real,** every frame says "Anjali is a fictional character. AI-generated images."
+- **Sample first:** 2 references and 3 scenes made (about $0.67). The rest wait for the owner's yes to the look and
+  the cost. Until then a render stops with "illustrations missing"; nothing publishes.
+- **Rollback:** revert the commits; the flat pictures are still in `assets/anjali/scenes/`.
+
+## 2026-12-22: owner's final look (Anjali A, moulded K), all 22 scenes made
+
+- Owner asked for a different Tamil/Malayali face with a slightly fairer complexion and a K that does not look like
+  dough. Five candidates were made; the owner said go ahead, so the recommended pair is in use.
+- The model drew K mirrored in 17 of 26 scene pictures. Those were flipped left to right, so K reads correctly but
+  stands bottom-right in them. Four pictures were redone (readable calendars, a shrine, a misshapen K).
+- Spend today at about $0.134 a picture: 36 pictures, about $4.80.
+- **Owner decision (A8):** the look is approved, and all six stories in English. `compliance.languages: [en]` blocks the
+  Tanglish versions at render and at publish, and the stories leave E12 (language test). A person still starts each post.

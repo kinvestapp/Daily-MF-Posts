@@ -1,0 +1,98 @@
+# 30-second Anjali Reel: "Before the SIP, a safety box". Emergency fund before investing, in three steps.
+# Data, not copy for an LLM: the owner reviews every line (approval A8) before it can publish.
+id: reel_anjali_safety_box
+title: "Before the SIP, a safety box"
+format: reel
+duration_s: 30
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: approved                # pending_review | approved. Only the owner sets approved.
+  reviewed_by: owner (approval A8)
+  reviewed_on: "2026-12-22"
+  languages: [en]                 # the owner approved the English version only; Tanglish may not publish
+  auto_publish: false
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Legal band on every frame, above the Reels caption zone, rendered by code.
+opening_variants:                 # experiment E10; everything else in the Reel is identical
+  motion_first: Frame 0 already moving, fast zoom punch.
+  slow_intro: 0.8 s fade-in with a gentle zoom.
+segments:
+  - id: s01
+    start: 0
+    end: 3
+    hooks: [curiosity, humor]
+    terms: [hook, open_loop, text_overlay]
+    on_screen: "Phone fell into the Marina waves. Who pays?"
+    tanglish: "Phone Marina alai-la vizhundhuduchu. Yaaru pay pannuva?"
+    visual: {image: marina_phone}
+  - id: s02
+    start: 3
+    end: 7
+    hooks: [empathy]
+    terms: [text_overlay]
+    on_screen: "Credit card? A friend? Stopping your SIP? There is a calmer answer."
+    tanglish: "Credit card-aa? Friend-aa? SIP-a niruthanuma? Innum calm-aana answer irukku."
+    visual: {image: marina_phone}
+  - id: s03
+    start: 7
+    end: 11
+    hooks: [contrarianism]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Myth: invest first, plan for emergencies later. Calmer order: safety box first, then SIP."
+    tanglish: "Myth: mudhalla invest, emergency apparam. Calm order: safety box mudhalla, apparam SIP."
+    visual: {image: safety_box}
+  - id: s04
+    start: 11
+    end: 15
+    hooks: [relief]
+    terms: [payoff, text_overlay]
+    on_screen: "Step 1: write down one month of basics. Rent, food, bills, medicines."
+    tanglish: "Step 1: oru maasa basics ezhudhunga. Rent, saapaadu, bills, marundhu."
+    visual: {image: checklist_desk}
+  - id: s05
+    start: 15
+    end: 19
+    hooks: [surprise]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Step 2: fill it slowly. Rs 1,000 x 12 = Rs 12,000 saved in a year."
+    tanglish: "Step 2: konjam konjamaa podunga. Rs 1,000 x 12 = Rs 12,000 oru varushathula saved."
+    labels:
+      - "Your contributions only"
+      - "For illustration only"
+    visual: {image: safety_box}
+  - id: s06
+    start: 19
+    end: 23
+    hooks: [relief]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Step 3: keep it where you can reach it fast, like a savings account."
+    tanglish: "Step 3: seekiram edukka mudiyura idathula vainga, savings account maadhiri."
+    visual: {image: safety_box}
+  - id: s07
+    start: 23
+    end: 26
+    hooks: [hope]
+    terms: [text_overlay]
+    on_screen: "A few months of basics in the box. Then the SIP."
+    tanglish: "Box-la sila maasa basics. Apparam SIP."
+    visual: {image: marina_horizon}
+  - id: s08
+    start: 26
+    end: 30
+    hooks: [curiosity]
+    terms: [loop, save_bait, share_trigger, text_overlay]
+    on_screen: "So who pays for the phone? Your safety box. Save this. Send it to your sibling."
+    tanglish: "So phone-kku yaaru pay pannuva? Unga safety box. Save pannunga. Thambi, thangachi-kku anuppunga."
+    visual: {image: marina_phone}
+caption: "A broken phone, a hospital visit, a job gap. A safety box means you do not have to borrow or stop your SIP. Three steps: write down one month of basics, fill the box slowly, keep it easy to reach. Save this, and send it to your sibling."
+caption_tanglish: "Phone udanjaalum, hospital selavu vandhaalum, safety box irundha kadan vaanga vendaam, SIP niruthavum vendaam. Moonu step: oru maasa basics ezhudhunga, konjam konjamaa podunga, seekiram edukka mudiyura idathula vainga. Save pannunga, thambi thangachi-kku anuppunga."
+hashtag_set: chennai_local_plus_education
+alt_text: "Illustrated scenes of Anjali, a cartoon young woman, on Marina beach with a wet phone, filling a small box with coins and writing a list, with the small K mascot beside her. Text overlays explain an emergency fund in three steps."

@@ -33,7 +33,7 @@ def test_every_segment_scene_is_defined_in_the_prompt_library(tpl):
     assert set(ar.segment_scenes(tpl)) <= ids
     for sid in set(ar.segment_scenes(tpl)):
         p = ar.illustration_prompt(sid)
-        assert "4:5" in p and p.startswith(ar.anjali.image_prompts()["base"])
+        assert "1:1" in p and p.startswith(ar.anjali.image_prompts()["base"])
 
 
 def test_missing_illustration_refuses_and_agent_never_generates(tmp_path, tpl, monkeypatch):
@@ -52,7 +52,21 @@ def test_every_frame_fits_and_is_reel_sized(tpl, scenes, lang):
 
 def test_legal_band_sits_above_the_reels_caption_zone():
     assert ar.LEGAL[3] <= 1920 - 200
-    assert ar.ILLU[3] - ar.PANEL_TOP <= (ar.ILLU[3] - ar.ILLU[1]) // 4 + 1   # overlay stays in the bottom quarter
+
+
+def test_no_text_is_ever_drawn_over_the_picture(tpl, scenes):
+    """K stands at the picture's bottom-left; the old text panel hid him (owner, 22 Dec 2026)."""
+    assert ar.ILLU[3] <= ar.ACCENT[1] < ar.TITLE_Y < ar.TEXT[1] < ar.TEXT[3] <= ar.LABELS[1] < ar.LABELS[3] <= ar.LEGAL[1]
+    for seg in tpl["segments"]:
+        im = ar.compose_frame(tpl, seg, scenes[seg["visual"]["image"]])
+        with Image.open(scenes[seg["visual"]["image"]]) as src:
+            want = src.convert("RGB").getpixel((5, 5))
+        area = im.crop((0, 300, 1080, 1080))     # everything below the logo chip
+        assert all(abs(lo - w) <= 3 and abs(hi - w) <= 3 for (lo, hi), w in zip(area.getextrema(), want))
+
+
+def test_realistic_look_is_disclosed_as_fictional():
+    assert "fictional" in ar.FICTION_NOTE and "AI-generated" in ar.FICTION_NOTE
 
 
 def test_caption_carries_footer_disclaimer_and_passes_fund_rules(tpl):
