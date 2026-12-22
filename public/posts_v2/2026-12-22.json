@@ -61,5 +61,16 @@
     "E1",
     "E9"
   ],
-  "published": {}
+  "published": {
+    "scheduled_for": "2026-12-22T02:30:00Z",
+    "instagram_media_id": "18088043198338349",
+    "instagram_published_at": "2026-12-22T02:30:27.987391Z",
+    "facebook_post_id": "1197851713403244_122167064601349271",
+    "facebook_published_at": "2026-12-22T02:30:37.316044Z",
+    "published_at": "2026-12-22T02:30:27.987391Z",
+    "lateness_min": 0.5,
+    "reel_container_id": "18090903308528051",
+    "reel_container_at": "2026-12-22T02:31:21.342254Z",
+    "reel_scheduled_for": "2026-12-22T14:00:00Z"
+  }
 }
