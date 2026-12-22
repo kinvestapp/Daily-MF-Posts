@@ -66,7 +66,8 @@ def look_references():
     for key in ("anjali", "k"):
         p = ROOT / ip["references"][key]
         if not p.exists():
-            make(ip["reference_prompts"][key], [ROOT / ip["reference_sources"][key]], p)
+            src = ip["reference_sources"][key]
+            make(ip["reference_prompts"][key], [ROOT / src] if src else [], p)
         out.append(p)
     return out
 

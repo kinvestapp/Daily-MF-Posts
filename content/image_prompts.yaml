@@ -7,24 +7,29 @@ size: {square: "1080x1080", portrait: "1080x1350 (4:5)"}   # Reels use the squar
 references:
   anjali: assets/characters/anjali_real_reference.jpg
   k: assets/characters/k_real_reference.jpg
-reference_sources:
-  anjali: assets/characters/anjali_single_reference.png
+reference_sources:   # original art a reference follows; null = words only
+  anjali: null
   k: assets/characters/k_single_reference.png
-reference_prompts:
+reference_prompts:   # owner chose these looks on 22 Dec 2026 (candidates anjali_a and k_figure)
   anjali: >-
-    Photorealistic studio portrait, waist up, of a fictional young South Indian woman aged about 25, an invented
-    person who resembles no real individual. Take only these traits from the drawing: warm brown skin, straight
-    black shoulder-length bob, small nose stud, friendly smile. Translate them into a believable real human:
-    natural face proportions, normal-sized dark brown eyes, real skin texture with visible pores, individual hair
-    strands, natural eyebrows, almost no make-up. She wears a plain mustard-yellow cotton kurta. Three-quarter
-    view, looking slightly past the camera. Soft window light, plain warm off-white background, 85 mm lens look.
-    Not a drawing, not anime, not a cartoon, not a 3D render, no beauty-filter smoothing. No text, no logos.
+    Photorealistic studio portrait, waist up, of a fictional woman aged about 25 from the Tamil Nadu and Kerala
+    border region, an invented person who resembles no real individual, actress or model. Oval face, soft
+    cheekbones, large almond-shaped dark brown eyes, gently arched full eyebrows, straight slim nose. Light
+    wheatish, slightly fair complexion with a warm undertone, straight black shoulder-length bob, small nose stud,
+    plain mustard-yellow cotton kurta. Believable real human: natural proportions, clear healthy skin with fine
+    natural texture, individual hair strands, almost no make-up, a warm, bright, approachable smile. Three-quarter
+    view, looking slightly past the camera. Soft window light, plain warm off-white background, 85 mm lens look. Not
+    a drawing, not anime, not a cartoon, not a 3D render. No text, no logos.
   k: >-
-    High-end 3D animated-film render of this exact mascot, full body from head to shoes, centred with space all
-    around: a chunky rounded letter K made of warm sandstone, same friendly face with big eyes and rosy cheeks on
-    its upper part, thin arms and legs, simple brown shoes, and a plain emerald green necktie with no symbol on it.
-    Tactile stone texture, soft studio light, gentle contact shadow, plain warm off-white background. No outlines,
-    no sketch lines, no text, no logos.
+    Real product photograph of a premium designer collectible figure of this character: smooth satin-finish moulded
+    body with crisp bevelled edges, thin brushed-gold trim along the edges, glossy lifelike eyes, a real silk tie
+    and miniature real leather shoes. Keep the drawing's design: a chunky upright letter K, instantly readable as
+    the letter K with a straight stem and two clear diagonal arms, warm beige colour, one friendly face with big
+    eyes and light rosy cheeks on its upper part, slim arms with white-gloved hands, legs, brown lace-up shoes, and
+    a plain emerald green necktie with no symbol. Full body from head to shoes, centred, space all around. Clean
+    straight edges and precise corners. It must not look like dough, clay, bread, biscuit or a soft lump: no cracks,
+    no crumbs, no pores, no sagging. Photographed in a studio with soft light and a gentle contact shadow on a plain
+    warm off-white background. No outlines, no text, no logos.
 candidates:    # looks for the owner to choose from (`--candidates`); source = original art to follow, null = words only
   - id: anjali_a
     source: null
@@ -82,7 +87,9 @@ base: >-
   the same face, black bob, small nose stud and plain mustard-yellow kurta. She is a believable real human with
   natural skin texture and natural proportions: not a cartoon, not anime, not a 3D render, not airbrushed. She is
   caught in a candid moment, absorbed in what she is doing, and does not face the camera as a presenter. K, the
-  sandstone letter-K mascot from the second reference image, appears exactly once in the bottom-left foreground, about
+  letter-K mascot from the second reference image (smooth warm-beige moulded
+  body with crisp straight edges and thin gold trim, full smiling face, white gloves, brown leather shoes, plain green
+  tie; never dough, clay or stone), appears exactly once in the bottom-left foreground, about
   one third of the image height, his whole body visible from the top of his head to his shoes, standing on a real surface with a
   soft contact shadow and lit by the same light. Nothing covers K: no object stands in front of him, and there is clear space below his shoes and
   to his left. A real, uncluttered Chennai setting fills the whole frame, softly out of focus behind them, with
