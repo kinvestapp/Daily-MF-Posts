@@ -33,11 +33,12 @@ from PIL import Image, ImageDraw, ImageFont
 from . import anjali, anjali_gate, experiments, fund_rules
 from .flags import ROOT, is_paused, pause_reason, today_ist
 
-SCENES = ROOT / "assets" / "anjali" / "scenes"
+SCENES = ROOT / "assets" / "anjali" / "scenes_v2"
 OUT = ROOT / "public" / "anjali"
 FONTS = ROOT / "assets" / "fonts"
 LOGO = ROOT / "assets" / "logo.png"
 W, H, FPS = 1080, 1920, 30
+ART = (1080, 1080)                    # square picture, full width
 EMERALD, DEEP, GOLD, LIGHT_GOLD, PAPER = "#0E3B2E", "#082A20", "#D4A24C", "#F2C879", "#F7F3EA"
 # Bright theme (owner, 19 Dec 2026): white page, emerald text and caption panel, gold accents.
 BG, BG_EDGE, INK, MUTED = "#FFFFFF", "#EEF7F2", "#0E3B2E", "#3D4A45"
@@ -54,7 +55,7 @@ DEFAULTS = {"anjali_opening": "slow_intro", "anjali_lang": "en", "anjali_hashtag
 
 # ---------------------------------------------------------------- illustrations
 def scene_path(scene_id, root=None):
-    return (Path(root) if root else SCENES) / f"{scene_id}.png"
+    return (Path(root) if root else SCENES) / f"{scene_id}.jpg"
 
 
 def segment_scenes(tpl):
@@ -64,7 +65,7 @@ def segment_scenes(tpl):
 def illustration_prompt(scene_id):
     ip = anjali.image_prompts()
     scene = next(s for s in ip["scenes"] if s["id"] == scene_id)
-    return f"{ip['base']} Scene: {scene['scene']} Portrait 4:5 composition."
+    return f"{ip['base']} Scene: {scene['scene']} Square 1:1 composition."
 
 
 def ensure_illustrations(tpl, generate=None, root=None):

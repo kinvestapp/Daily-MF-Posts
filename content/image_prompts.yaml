@@ -1,35 +1,53 @@
 # Illustration prompts for the Anjali series. All on-image text is rendered by code, never by an image model.
 # Every prompt = base (below) + the scene line. tests/test_anjali_library.py checks every rule is present.
 version: 1
-size: {square: "1080x1080", portrait: "1080x1350 (4:5)"}
-# Single-figure crops of the reference sheets (one fixed look for Anjali; K with no logo or text), so the image
-# model has nothing to copy but the characters. The full sheets stay in assets/characters/ as the source.
+size: {square: "1080x1080", portrait: "1080x1350 (4:5)"}   # Reels use the square; text sits below it, never on it
+# Look references, made once by tools/anjali_illustrations.py from the original character art and then attached to
+# every scene. Realistic look: owner's request, 22 Dec 2026 (it replaces the flat cartoon style of 19 Dec).
 references:
+  anjali: assets/characters/anjali_real_reference.jpg
+  k: assets/characters/k_real_reference.jpg
+reference_sources:
   anjali: assets/characters/anjali_single_reference.png
   k: assets/characters/k_single_reference.png
+reference_prompts:
+  anjali: >-
+    Photorealistic studio portrait, waist up, of a fictional young South Indian woman aged about 25, an invented
+    person who resembles no real individual. Take only these traits from the drawing: warm brown skin, straight
+    black shoulder-length bob, small nose stud, friendly smile. Translate them into a believable real human:
+    natural face proportions, normal-sized dark brown eyes, real skin texture with visible pores, individual hair
+    strands, natural eyebrows, almost no make-up. She wears a plain mustard-yellow cotton kurta. Three-quarter
+    view, looking slightly past the camera. Soft window light, plain warm off-white background, 85 mm lens look.
+    Not a drawing, not anime, not a cartoon, not a 3D render, no beauty-filter smoothing. No text, no logos.
+  k: >-
+    High-end 3D animated-film render of this exact mascot, full body from head to shoes, centred with space all
+    around: a chunky rounded letter K made of warm sandstone, same friendly face with big eyes and rosy cheeks on
+    its upper part, thin arms and legs, simple brown shoes, and a plain emerald green necktie with no symbol on it.
+    Tactile stone texture, soft studio light, gentle contact shadow, plain warm off-white background. No outlines,
+    no sketch lines, no text, no logos.
 base: >-
-  Bright, clean flat-colour illustration with soft shading on a pure white background, cheerful and modern,
-  with emerald green and warm gold accents on clothes and props only. Anjali, the young South Indian woman in
-  the first reference image, appears exactly once as the central lead, always with the same look in every
-  scene: warm brown skin, shoulder-length straight black hair in a bob (black hair, never green or any other
-  colour), a small nose stud, a friendly smile, and a plain mustard-yellow kurta. She is illustrated, not a
-  photo, and does not face the camera as a presenter. K, the chunky rounded beige letter-K mascot from the
-  second reference image, with legs, shoes and a plain green necktie, appears exactly once, small, in the
-  bottom-left area just above the bottom quarter. The scene is a simple vignette that fades into the white
-  background, with only the few props the scene needs: no paper, no notebook, no ruled lines, no frame and no
-  border. Leave the top-right corner and the bottom quarter of the image as plain white background with
-  nothing drawn there. No text, no letters, no numbers, no logos and no brand marks anywhere in the image,
-  including on clothes, signs, screens, the coin and K's tie. Keep the outer edge of the image free of detail.
+  Premium editorial lifestyle photograph with one small 3D character composited naturally into it. Anjali, the
+  fictional young woman in the first reference image, appears exactly once as the central lead, always with the same look:
+  the same face, black bob, small nose stud and plain mustard-yellow kurta. She is a believable real human with
+  natural skin texture and natural proportions: not a cartoon, not anime, not a 3D render, not airbrushed. She is
+  caught in a candid moment, absorbed in what she is doing, and does not face the camera as a presenter. K, the
+  sandstone letter-K mascot from the second reference image, appears exactly once in the bottom-left foreground, about
+  one third of the image height, his whole body visible from the top of his head to his shoes, standing on a real surface with a
+  soft contact shadow and lit by the same light. Nothing covers K, and there is clear space below his shoes and
+  to his left. A real, uncluttered Chennai setting fills the whole frame, softly out of focus behind them, with
+  warm natural light and a rich colour palette with emerald green and warm gold accents. Keep the top-right corner calm and simple. No text,
+  no letters, no numbers, no logos and no brand marks anywhere, including on clothes, signs, screens, papers,
+  the coin and K's tie. Exactly one person and one mascot; correct hands with five fingers; no frame and no border.
 required_phrases:   # each must appear in `base` (checked by tests)
   - "exactly once as the central lead"
-  - "appears exactly once"
-  - "bottom-left"
+  - "appears exactly once in the bottom-left"
+  - "whole body visible from the top of his head to his shoes"
+  - "Nothing covers K"
   - "top-right corner"
-  - "bottom quarter"
-  - "No text, no letters, no numbers, no logos and no brand marks"
+  - "no letters, no numbers, no logos and no brand marks"
   - "emerald green and warm gold"
-  - "pure white background"
   - "always with the same look"
+  - "not anime"
 scenes:
   - id: rs500_open
     used_by: [reel_anjali_30s.s01, reel_anjali_series.ep1.s01]
@@ -39,7 +57,7 @@ scenes:
     scene: Anjali on her office chair in OMR looking at a calendar with a gentle, thoughtful face; K beside a small stack of notebooks.
   - id: rs500_myth
     used_by: [reel_anjali_30s.s04, reel_anjali_series.ep2.s01, reel_anjali_salary_day.s03, reel_anjali_missed_sip.s03]
-    scene: Anjali crossing out an imaginary thought cloud with a pencil, smiling; K giving a thumbs up.
+    scene: Anjali at a cafe table with an open blank notebook and a pencil, eyebrows raised in a knowing half smile as if correcting an old idea; K giving a thumbs up.
   - id: category_jars
     used_by: [reel_anjali_30s.s05, reel_anjali_30s.s06, reel_anjali_series.ep2.s02, reel_anjali_series.ep2.s03, fund_category_explainer]
     scene: Anjali sorting coins into three plain glass jars of different sizes (no labels on the jars; labels are added by code); K drops one coin into the smallest jar.
