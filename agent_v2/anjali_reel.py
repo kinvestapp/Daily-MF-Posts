@@ -4,11 +4,11 @@
     python -m agent_v2.anjali_reel --template reel_anjali_30s --date D --publish     # publish what was rendered
 
 Steps:
-  1. Illustrations: one per scene in content/image_prompts.yaml, read from assets/anjali/scenes/<scene>.png.
+  1. Illustrations: one per scene in content/image_prompts.yaml, read from assets/anjali/scenes_v2/<scene>.jpg.
      They are made beforehand, outside the agent, by tools/anjali_illustrations.py (no text in them).
-  2. Frames: 1080x1920, composed in code (Pillow): header with the K-Invest logo, the illustration, the segment's
-     overlay text in the illustration's reserved bottom quarter, labels and code-drawn split bars, and the legal
-     band (footer + disclaimer) on every frame, kept above the area the Reels caption covers.
+  2. Frames: 1080x1920, composed in code (Pillow): the picture full width with the K-Invest logo in its corner,
+     the segment's text below it (never on it), labels and code-drawn split bars, and the legal band (footer,
+     disclaimer, fictional-character note) on every frame, kept above the area the Reels caption covers.
   3. Video: ffmpeg, one clip per segment with its exact duration, the E10 opening on the first second,
      a royalty-free track from assets/audio.
   4. Meta: public/anjali/<date>.json with slice "anjali", the template, variants (E10 opening, E12 language,
@@ -43,11 +43,16 @@ EMERALD, DEEP, GOLD, LIGHT_GOLD, PAPER = "#0E3B2E", "#082A20", "#D4A24C", "#F2C8
 # Bright theme (owner, 19 Dec 2026): white page, emerald text and caption panel, gold accents.
 BG, BG_EDGE, INK, MUTED = "#FFFFFF", "#EEF7F2", "#0E3B2E", "#3D4A45"
 SPLIT_COLOURS = [GOLD, "#3FA27A", EMERALD]
-# Layout (px). Reels overlay the caption and buttons on roughly the bottom 200 px, so the legal band sits above it.
-ILLU = (60, 190, 1020, 1390)          # 960x1200 (4:5) illustration box
-PANEL_TOP = 1090                      # the illustration's reserved bottom quarter carries the overlay text
-LABELS = (60, 1405, 1020, 1560)
+# Layout (px). The picture is full width and nothing is ever drawn over it except the logo chip in its calm
+# top-right corner: K stands at its bottom-left and was being covered by the old text panel (owner, 22 Dec 2026).
+# Reels overlay the caption and buttons on roughly the bottom 200 px, so the legal band sits above that.
+ILLU = (0, 0, W, 1080)
+ACCENT = (0, 1080, W, 1090)
+TITLE_Y = 1114
+TEXT = (60, 1166, 1020, 1424)
+LABELS = (60, 1436, 1020, 1556)
 LEGAL = (60, 1570, 1020, 1712)
+FICTION_NOTE = "Anjali is a fictional character. AI-generated images."   # the look is realistic, so say it on screen
 ANJALI_VARIABLES = ("anjali_opening", "anjali_lang", "anjali_hashtags")
 DEFAULTS = {"anjali_opening": "slow_intro", "anjali_lang": "en", "anjali_hashtags": None,
             "anjali_format": "reel", "anjali_packaging": "single_30s"}
@@ -138,34 +143,26 @@ def compose_frame(tpl, seg, illustration, lang="en"):
     """One 1080x1920 frame for a segment. Raises ValueError if any text does not fit (QA gate)."""
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im, "RGBA")
-    for y in range(H):   # white, with a faint mint wash towards the bottom
-        t = (y / H) ** 2
+    for y in range(ACCENT[3], H):   # white, with a faint mint wash towards the bottom
+        t = (y - ACCENT[3]) / (H - ACCENT[3])
         c = tuple(int(int(BG[i:i + 2], 16) * (1 - t) + int(BG_EDGE[i:i + 2], 16) * t) for i in (1, 3, 5))
         d.line([(0, y), (W, y)], fill=c)
-    d.rectangle([0, 0, W, 14], fill=EMERALD)
-    # header
-    title_font, title = _fit(d, tpl.get("title", ""), 800, 38, 26, 700, 1)
-    d.text((60, 92), title[0], font=title_font, fill=INK)
-    d.rounded_rectangle([60, 146, 160, 152], radius=3, fill=GOLD)
+    # picture, full width, never covered by text
+    with Image.open(illustration) as ill:
+        im.paste(_cover(ill.convert("RGB"), (ILLU[2] - ILLU[0], ILLU[3] - ILLU[1])), ILLU[:2])
     if LOGO.exists():
         logo = Image.open(LOGO).convert("RGBA")
         logo.thumbnail((170, 76))
-        x, y = W - 60 - logo.width, 58
+        x, y = W - 64 - logo.width, 64
+        d.rounded_rectangle([x - 18, y - 12, x + logo.width + 18, y + logo.height + 12], radius=20, fill=(255, 255, 255, 238))
         im.paste(logo, (x, y), logo)
-    # illustration (white background, so it sits on the page with a thin rounded outline)
-    with Image.open(illustration) as ill:
-        art = _cover(ill.convert("RGB"), (ILLU[2] - ILLU[0], ILLU[3] - ILLU[1]))
-    mask = Image.new("L", art.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, art.width - 1, art.height - 1], radius=28, fill=255)
-    im.paste(art, (ILLU[0], ILLU[1]), mask)
-    d.rounded_rectangle(ILLU, radius=28, outline="#D9E6DF", width=3)
-    # overlay text panel in the reserved bottom quarter
+    d.rectangle(ACCENT, fill=GOLD)
+    # story title, then the overlay line
+    title_font, title = _fit(d, tpl.get("title", ""), 700, 32, 24, TEXT[2] - TEXT[0], 1)
+    d.text((TEXT[0], TITLE_Y), title[0], font=title_font, fill="#8A6112")
     main = seg.get("tanglish") if lang == "tanglish" and seg.get("tanglish") else seg["on_screen"]
-    d.rounded_rectangle([ILLU[0] + 18, PANEL_TOP, ILLU[2] - 18, ILLU[3] - 18], radius=22, fill=(14, 59, 46, 240))
-    d.rounded_rectangle([ILLU[0] + 18, PANEL_TOP, ILLU[0] + 30, ILLU[3] - 18], radius=6, fill=GOLD)
-    font, lines = _fit_box(d, main, 800, 54, 26, ILLU[2] - ILLU[0] - 80, ILLU[3] - 18 - PANEL_TOP - 36)
-    block_h = len(lines) * int(font.size * 1.18)
-    _text_block(d, lines, font, ILLU[0] + 40, PANEL_TOP + max(18, (ILLU[3] - 18 - PANEL_TOP - block_h) // 2), "#FFFFFF")
+    font, lines = _fit_box(d, main, 800, 66, 30, TEXT[2] - TEXT[0], TEXT[3] - TEXT[1])
+    _text_block(d, lines, font, TEXT[0], TEXT[1], INK)
     # labels, split bars, series overlay
     y = LABELS[1]
     small = []
@@ -182,12 +179,13 @@ def compose_frame(tpl, seg, illustration, lang="en"):
     if seg.get("overlay_series"):
         small.append(seg["overlay_series"])
     if small:
-        lf, ll = _fit(d, "  |  ".join(small), 700, 26, 18, LABELS[2] - LABELS[0], 5 if seg.get("hypothetical_split") else 6)
+        lf, ll = _fit_box(d, "  |  ".join(small), 700, 28, 20, LABELS[2] - LABELS[0], LABELS[3] - y, 1.3)
         _text_block(d, ll, lf, LABELS[0], y, INK, 1.3)
     # legal band on every frame
     d.line([(LEGAL[0], LEGAL[1]), (LEGAL[2], LEGAL[1])], fill=EMERALD, width=2)
-    ff, fl = _fit(d, f"{fund_rules.FOOTER} | {fund_rules.DISCLAIMER}", 500, 22, 18, LEGAL[2] - LEGAL[0], 4)
-    _text_block(d, fl, ff, LEGAL[0], LEGAL[1] + 14, MUTED, 1.32)
+    ff, fl = _fit_box(d, f"{fund_rules.FOOTER} | {fund_rules.DISCLAIMER}", 500, 22, 18, LEGAL[2] - LEGAL[0], 90, 1.32)
+    y = _text_block(d, fl, ff, LEGAL[0], LEGAL[1] + 12, MUTED, 1.32)
+    d.text((LEGAL[0], y + 4), FICTION_NOTE, font=_font(500, 20), fill=MUTED)
     return im
 
 
