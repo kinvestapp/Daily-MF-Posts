@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-30",
+  "template": "reel_anjali_salary_day",
+  "slice": "anjali",
+  "format": "reel",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "hook": "curiosity",
+  "series": "ANJALI",
+  "topic": "Where did my salary go?",
+  "variants": {
+    "anjali_opening": "motion_first",
+    "anjali_lang": "en",
+    "anjali_hashtags": "chennai_local_plus_education",
+    "anjali_format": "reel",
+    "anjali_packaging": "single_30s"
+  },
+  "experiments": [
+    "E10"
+  ],
+  "caption": "Salary on the 1st, gone by the 10th? Try the order our grandmothers used: set a small amount aside first, then spend. Note your salary date, then pick a small SIP date 2 or 3 days after it. Save this for the 1st, and send it to a friend who says \"from next month\".",
+  "caption_full": "Salary on the 1st, gone by the 10th? Try the order our grandmothers used: set a small amount aside first, then spend. Note your salary date, then pick a small SIP date 2 or 3 days after it. Save this for the 1st, and send it to a friend who says \"from next month\".\n\n#NammaChennai #Chennai #ChennaiFamilies #TamilNadu #MoneyHabits #SIPBasics #MutualFundBasics #FinancialLiteracy\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "reel": "public/anjali/2026-12-30/reel.mp4",
+  "cover": "public/anjali/2026-12-30/cover.jpg",
+  "reel_audio": "assets/audio/steady-habit.m4a",
+  "duration_s": 30.0,
+  "published": {}
+}
