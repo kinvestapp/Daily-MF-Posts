@@ -33,11 +33,11 @@ base: >-
   caught in a candid moment, absorbed in what she is doing, and does not face the camera as a presenter. K, the
   sandstone letter-K mascot from the second reference image, appears exactly once in the bottom-left foreground, about
   one third of the image height, his whole body visible from the top of his head to his shoes, standing on a real surface with a
-  soft contact shadow and lit by the same light. Nothing covers K, and there is clear space below his shoes and
+  soft contact shadow and lit by the same light. Nothing covers K: no object stands in front of him, and there is clear space below his shoes and
   to his left. A real, uncluttered Chennai setting fills the whole frame, softly out of focus behind them, with
   warm natural light and a rich colour palette with emerald green and warm gold accents. Keep the top-right corner calm and simple. No text,
   no letters, no numbers, no logos and no brand marks anywhere, including on clothes, signs, screens, papers,
-  the coin and K's tie. Exactly one person and one mascot; correct hands with five fingers; no frame and no border.
+  the coin and K's tie. Exactly one person and one mascot, nobody else even in the background; correct hands with five fingers; no frame and no border.
 required_phrases:   # each must appear in `base` (checked by tests)
   - "exactly once as the central lead"
   - "appears exactly once in the bottom-left"
@@ -63,7 +63,7 @@ scenes:
     scene: Anjali sorting coins into three plain glass jars of different sizes (no labels on the jars; labels are added by code); K drops one coin into the smallest jar.
   - id: amma_bangles
     used_by: [reel_anjali_30s.s07, reel_anjali_series.ep2.s04, reel_anjali_plain_words.s06]
-    scene: Anjali in Amma's kitchen looking at a small velvet box of gold bangles with a warm smile; K peeking from behind a steel tumbler.
+    scene: Anjali in Amma's kitchen looking at a small velvet box of gold bangles with a warm smile; K standing in the open on the counter, hands clasped, nothing in front of him.
   - id: two_calendars
     used_by: [reel_anjali_30s.s08, reel_anjali_series.ep3.s01, reel_anjali_salary_day.s05, reel_anjali_salary_day.s06]
     scene: Anjali holding two plain wall calendars, one thick and one thin, comparing them; K stacking coins into two small piles.
@@ -72,13 +72,13 @@ scenes:
     scene: Anjali at a laptop with a cup of filter coffee, relaxed, as if joining a call (blank screen); K waving.
   - id: marina_horizon
     used_by: [reel_anjali_30s.s10, reel_anjali_30s.s11, reel_anjali_series.ep3.s02, reel_anjali_series.ep3.s04, reel_anjali_salary_day.s07, reel_anjali_safety_box.s07, reel_anjali_missed_sip.s08, reel_anjali_amma_asks.s06]
-    scene: Anjali on Marina beach at sunrise holding one coin, looking at the horizon; K beside her footprints in the sand.
+    scene: Anjali on a wide, empty Marina beach at sunrise holding one plain gold coin, looking at the horizon with a hopeful half smile, only sand, sea and sky around her; K beside her footprints in the sand.
   - id: checklist_desk
     used_by: [checklist_carousel, reel_anjali_safety_box.s04, reel_anjali_bhogi_folder.s05, reel_anjali_bhogi_folder.s06, reel_anjali_plain_words.s04]
     scene: Anjali at a desk ticking items in a blank notebook with a pencil; K holding up a blank sticky note.
   - id: phone_balance
     used_by: [reel_anjali_salary_day.s01, reel_anjali_salary_day.s02, reel_anjali_salary_day.s08]
-    scene: Anjali on a Chennai suburban train seat looking at her phone (blank screen) with raised eyebrows; K peeking into a small empty purse.
+    scene: Anjali alone on a Chennai suburban train seat, the coach behind her empty, looking at her phone (blank screen) with raised eyebrows; K peeking into a small empty purse.
   - id: steel_dabbas
     used_by: [reel_anjali_salary_day.s04]
     scene: Anjali lining up three round steel kitchen boxes on a shelf and dropping a coin into the first; K carrying a tiny steel box.

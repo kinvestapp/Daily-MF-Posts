@@ -234,3 +234,14 @@ logs. Repaired Reels are late by design: leave them out of the E9 slot compariso
 **Gap:** with these there are 7 stories; E10 needs 10 Reels and 300 reach per arm within 28 days, and the first Reel
 reached 21 accounts on day one, so an inconclusive result is likely.
 **Rollback:** delete the six templates and the `also_templates` entries; nothing else reads them.
+
+## 2026-12-22: Anjali pictures redone (owner: K hidden, wants better graphics and a realistic Anjali)
+
+- **K was covered** because frames drew the text panel over the picture's bottom quarter, where K stands. Text now
+  sits below a full-width square picture and never on it; a test checks that no pixel under the logo changes.
+- **Look:** realistic Anjali, 3D sandstone K, real Chennai settings, made with `gemini-3-pro-image` (Nano Banana
+  Pro), the top image model the key lists. Look references are made once and attached to every scene.
+- **Because she looks real,** every frame says "Anjali is a fictional character. AI-generated images."
+- **Sample first:** 2 references and 3 scenes made (about $0.67). The rest wait for the owner's yes to the look and
+  the cost. Until then a render stops with "illustrations missing"; nothing publishes.
+- **Rollback:** revert the commits; the flat pictures are still in `assets/anjali/scenes/`.

@@ -161,7 +161,7 @@ def compose_frame(tpl, seg, illustration, lang="en"):
     title_font, title = _fit(d, tpl.get("title", ""), 700, 32, 24, TEXT[2] - TEXT[0], 1)
     d.text((TEXT[0], TITLE_Y), title[0], font=title_font, fill="#8A6112")
     main = seg.get("tanglish") if lang == "tanglish" and seg.get("tanglish") else seg["on_screen"]
-    font, lines = _fit_box(d, main, 800, 66, 30, TEXT[2] - TEXT[0], TEXT[3] - TEXT[1])
+    font, lines = _fit_box(d, main, 800, 84, 30, TEXT[2] - TEXT[0], TEXT[3] - TEXT[1])
     _text_block(d, lines, font, TEXT[0], TEXT[1], INK)
     # labels, split bars, series overlay
     y = LABELS[1]
