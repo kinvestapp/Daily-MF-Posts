@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-22",
+  "hook": "relief",
+  "topic": "Small shop and business owners in Chennai: keeping a personal SIP separate from business cash",
+  "segment": "chennai_tn",
+  "queue_id": "040-relief-small-shop-and-business-owners-in-chenna",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Shop cash and home money in one drawer?",
+      "subhead": "Keeping them apart starts with one KYC form, done once.",
+      "icon": "shield"
+    },
+    {
+      "kind": "value",
+      "title": "Three steps to a personal SIP.",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Complete KYC once.",
+          "text": "One form with basic details. Your KYC works for future mutual fund investing too."
+        },
+        {
+          "title": "Pick a monthly amount.",
+          "text": "Match it to your personal goal. Rs 2,000, Rs 5,000 or Rs 10,000. Your choice."
+        },
+        {
+          "title": "Set up the SIP.",
+          "text": "Money moves automatically from your bank on a date you pick."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for your next shop closing day.",
+      "cta": "Share with the shop owner friend who keeps saying someday.",
+      "footnote": "Mutual fund investments are subject to market risks. Read all scheme documents."
+    }
+  ],
+  "caption": "Which pocket did today's shop cash go into?\n\nBusiness money and family goals need separate homes. A personal SIP is one way to start.\n\nWhat stopped you from separating yours?\n\n#Chennai #ShopOwners #MoneyHabits #PersonalGoals #SIP #ChennaiFamilies #TamilNadu",
+  "caption_full": "Which pocket did today's shop cash go into?\n\nBusiness money and family goals need separate homes. A personal SIP is one way to start.\n\nWhat stopped you from separating yours?\n\n#Chennai #ShopOwners #MoneyHabits #PersonalGoals #SIP #ChennaiFamilies #TamilNadu\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-22/2026-12-22-1.jpg",
+    "public/posts_v2/2026-12-22/2026-12-22-2.jpg",
+    "public/posts_v2/2026-12-22/2026-12-22-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-22/reel.mp4",
+  "reel_audio": "steady-habit.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "evening"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
