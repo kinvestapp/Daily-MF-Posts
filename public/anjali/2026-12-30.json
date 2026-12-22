@@ -24,5 +24,10 @@
   "cover": "public/anjali/2026-12-30/cover.jpg",
   "reel_audio": "assets/audio/steady-habit.m4a",
   "duration_s": 30.0,
-  "published": {}
+  "published": {
+    "publish_attempted": "2026-12-22T14:02:09.071506Z",
+    "container_id": "18090975752528051",
+    "instagram_reel_id": "18121956926600403",
+    "reel_published_at": "2026-12-22T14:02:22.703546Z"
+  }
 }
