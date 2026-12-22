@@ -1,0 +1,92 @@
+# 30-second Anjali Reel: "Bhogi clean-up for your money". Seasonal: publish in the week before Pongal (mid-January). One folder, four things.
+# Data, not copy for an LLM: the owner reviews every line (approval A8) before it can publish.
+id: reel_anjali_bhogi_folder
+title: "Bhogi clean-up for your money"
+format: reel
+duration_s: 30
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: pending_review          # only the owner sets approved, with reviewed_by and reviewed_on
+  auto_publish: false
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Legal band on every frame, above the Reels caption zone, rendered by code.
+opening_variants:                 # experiment E10; everything else in the Reel is identical
+  motion_first: Frame 0 already moving, fast zoom punch.
+  slow_intro: 0.8 s fade-in with a gentle zoom.
+segments:
+  - id: s01
+    start: 0
+    end: 3
+    hooks: [curiosity, humor]
+    terms: [hook, open_loop, text_overlay]
+    on_screen: "Bhogi clean-up done. And your money drawer?"
+    tanglish: "Bhogi cleaning mudinjidhu. Unga money drawer?"
+    visual: {image: money_drawer}
+  - id: s02
+    start: 3
+    end: 6
+    hooks: [humor]
+    terms: [text_overlay]
+    on_screen: "Old bills, three passbooks, one mystery key."
+    tanglish: "Pazhaya bills, moonu passbook, edhukku-ne theriyaadha oru saavi."
+    visual: {image: money_drawer}
+  - id: s03
+    start: 6
+    end: 10
+    hooks: [relief]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Don't burn these papers! Make one folder with four things."
+    tanglish: "Indha papers-a erichidaadheenga! Oru folder, naalu vishayam."
+    visual: {image: one_folder}
+  - id: s04
+    start: 10
+    end: 14
+    hooks: [relief]
+    terms: [payoff, text_overlay]
+    on_screen: "1. Bank and insurance papers. 2. KYC papers: PAN and address proof."
+    tanglish: "1. Bank, insurance papers. 2. KYC papers: PAN, address proof."
+    visual: {image: one_folder}
+  - id: s05
+    start: 14
+    end: 18
+    hooks: [empathy]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "3. Nominee: check the name in every account and folio."
+    tanglish: "3. Nominee: ella account-layum folio-layum per-a check pannunga."
+    visual: {image: checklist_desk}
+  - id: s06
+    start: 18
+    end: 22
+    hooks: [pride]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "4. One page for the family: what is where, and whom to call."
+    tanglish: "4. Family-kku oru page: edhu enga irukku, yaarukku call pannanum."
+    visual: {image: checklist_desk}
+  - id: s07
+    start: 22
+    end: 26
+    hooks: [nostalgia, hope]
+    terms: [text_overlay]
+    on_screen: "New pot, new rice, and one tidy folder."
+    tanglish: "Pudhu paanai, pudhu arisi, oru neat-aana folder."
+    visual: {image: pongal_pot}
+  - id: s08
+    start: 26
+    end: 30
+    hooks: [curiosity]
+    terms: [loop, save_bait, share_trigger, text_overlay]
+    on_screen: "So, is your money drawer Pongal-ready? Save this. Send it to your Appa."
+    tanglish: "So unga money drawer Pongal-kku ready-aa? Save pannunga. Appa-kku anuppunga."
+    visual: {image: money_drawer}
+caption: "Bhogi is for clearing out the old. This year, give the money drawer ten minutes too. One folder: bank and insurance papers, KYC papers, nominee names, and one page that tells the family what is where. Save this, and send it to your Appa."
+caption_tanglish: "Bhogi-kku veedu clean pannom. Indha varusham money drawer-kkum pathu nimisham kudunga. Oru folder: bank, insurance papers, KYC papers, nominee per, edhu enga irukku nu family-kku oru page. Save pannunga, Appa-kku anuppunga."
+hashtag_set: chennai_local_plus_education
+alt_text: "Illustrated scenes of Anjali, a cartoon young woman, sorting an untidy drawer into one folder and standing by a Pongal pot, with the small K mascot beside her. Text overlays list four things to keep in one folder."

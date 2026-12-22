@@ -1,0 +1,92 @@
+# 30-second Anjali Reel: "Missed one SIP date?". What a missed instalment means, calmly.
+# Data, not copy for an LLM: the owner reviews every line (approval A8) before it can publish.
+id: reel_anjali_missed_sip
+title: "Missed one SIP date?"
+format: reel
+duration_s: 30
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: pending_review          # only the owner sets approved, with reviewed_by and reviewed_on
+  auto_publish: false
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Legal band on every frame, above the Reels caption zone, rendered by code.
+opening_variants:                 # experiment E10; everything else in the Reel is identical
+  motion_first: Frame 0 already moving, fast zoom punch.
+  slow_intro: 0.8 s fade-in with a gentle zoom.
+segments:
+  - id: s01
+    start: 0
+    end: 3
+    hooks: [curiosity, empathy]
+    terms: [hook, open_loop, text_overlay]
+    on_screen: "Missed one SIP date. Is it all over?"
+    tanglish: "Oru SIP date miss aayiduchu. Avlo dhaanaa?"
+    visual: {image: missed_date}
+  - id: s02
+    start: 3
+    end: 7
+    hooks: [empathy, social_proof]
+    terms: [text_overlay]
+    on_screen: "Festival month, school fees, low balance. It happens in our homes too."
+    tanglish: "Festival maasam, school fees, low balance. Namma veetlayum nadakkum."
+    visual: {image: missed_date}
+  - id: s03
+    start: 7
+    end: 11
+    hooks: [contrarianism]
+    terms: [payoff, text_overlay]
+    on_screen: "Myth: one miss cancels everything. Fact: the units you already hold stay yours."
+    tanglish: "Myth: oru miss-na ellaam cancel. Fact: erkanave irukkura units ungaludhu dhaan."
+    visual: {image: rs500_myth}
+  - id: s04
+    start: 11
+    end: 15
+    hooks: [surprise]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "The fund house usually does not fine you. Your bank may charge for a failed debit."
+    tanglish: "Fund house usually fine podaadhu. Failed debit-kku unga bank charge pannalaam."
+    visual: {image: bank_counter}
+  - id: s05
+    start: 15
+    end: 19
+    hooks: [surprise]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Several misses in a row can stop the SIP. Check the terms of yours."
+    tanglish: "Thodarndhu pala thadava miss aana SIP ninnudalaam. Unga SIP terms-a check pannunga."
+    visual: {image: missed_date}
+  - id: s06
+    start: 19
+    end: 23
+    hooks: [relief]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Tip: keep the amount in your bank a day before the SIP date."
+    tanglish: "Tip: SIP date-kku oru naal munnaadiye amount bank-la vainga."
+    visual: {image: bank_counter}
+  - id: s07
+    start: 23
+    end: 26
+    hooks: [relief]
+    terms: [text_overlay]
+    on_screen: "Tight for longer? Ask if your SIP can be paused."
+    tanglish: "Innum tight-aa? SIP pause panna mudiyumaa nu kelunga."
+    visual: {image: onboarding_laptop}
+  - id: s08
+    start: 26
+    end: 30
+    hooks: [curiosity, hope]
+    terms: [loop, save_bait, share_trigger, text_overlay]
+    on_screen: "So, one missed date? Not the end. Save this. Send it to a friend who worries."
+    tanglish: "So oru date miss-aa? Mudivu illa. Save pannunga. Kavalai padra friend-kku anuppunga."
+    visual: {image: marina_horizon}
+caption: "One missed SIP date is not the end. The units you already hold stay yours. Your bank may charge for a failed debit, and several misses in a row can stop the SIP, so check the terms of yours. Keep the amount ready a day early. Save this, and send it to a friend who worries."
+caption_tanglish: "Oru SIP date miss aana adhu mudivu illa. Erkanave irukkura units ungaludhu dhaan. Failed debit-kku bank charge pannalaam, thodarndhu miss aana SIP ninnudalaam, so terms check pannunga. Oru naal munnaadiye amount ready-aa vainga. Save pannunga, kavalai padra friend-kku anuppunga."
+hashtag_set: chennai_local_plus_education
+alt_text: "Illustrated scenes of Anjali, a cartoon young woman, looking at a wall calendar, standing at a bank counter and relaxing at a laptop, with the small K mascot beside her. Text overlays explain what happens after one missed SIP date."

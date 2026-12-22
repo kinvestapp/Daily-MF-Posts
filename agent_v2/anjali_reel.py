@@ -273,7 +273,9 @@ def assign_variants(d, tpl, metas):
         var = e["variable"]
         if (e.get("scope") or {}).get("slice") != "anjali" or var not in ANJALI_VARIABLES:
             continue
-        if tpl["id"] not in (e.get("templates") or []):
+        # also_templates: further stories that join a running test once the owner approves them (publishing is
+        # gated per template), without holding up the start as an unapproved entry in `templates` would
+        if tpl["id"] not in (e.get("templates") or []) + (e.get("also_templates") or []):
             continue
         since = e.get("started_on") or e.get("start")
         c = {a: 0 for a in e["arms"]}

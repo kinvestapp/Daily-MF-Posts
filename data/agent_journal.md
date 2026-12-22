@@ -222,3 +222,15 @@ repaired this way at about 17:50 IST.
 
 **Why:** "the run succeeded" was the only check, and it was not enough. The account is checked now, not the
 logs. Repaired Reels are late by design: leave them out of the E9 slot comparison.
+
+## 2026-12-22: six more Anjali Reel stories, waiting for owner review (A8)
+
+**Asked:** more stories, so E10 (opening) has different Reels to compare instead of one repeated.
+**Wrote:** `reel_anjali_salary_day`, `safety_box`, `bhogi_folder` (post in the week before Pongal), `missed_sip`,
+`amma_asks`, `plain_words`. Each is 30 s, English and Tanglish, 8 segments with at most 4.5 words a second
+(the first Reel packed some lines too tightly to read). All are `pending_review`, so `can_publish` refuses them.
+**Experiments:** `also_templates` lets approved stories join E10, E12 and E14 without an unapproved one blocking a start.
+**Needs:** 13 new illustrations (about $0.52 once), made by the "Anjali Reel" workflow when a person renders a story.
+**Gap:** with these there are 7 stories; E10 needs 10 Reels and 300 reach per arm within 28 days, and the first Reel
+reached 21 accounts on day one, so an inconclusive result is likely.
+**Rollback:** delete the six templates and the `also_templates` entries; nothing else reads them.

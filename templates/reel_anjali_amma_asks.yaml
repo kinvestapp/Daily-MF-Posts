@@ -1,0 +1,92 @@
+# 30-second Anjali Reel: "Amma asks: who keeps my money?". How a mutual fund is set up. Structure only, no safety promise.
+# Data, not copy for an LLM: the owner reviews every line (approval A8) before it can publish.
+id: reel_anjali_amma_asks
+title: "Amma asks: who keeps my money?"
+format: reel
+duration_s: 30
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: pending_review          # only the owner sets approved, with reviewed_by and reviewed_on
+  auto_publish: false
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Legal band on every frame, above the Reels caption zone, rendered by code.
+opening_variants:                 # experiment E10; everything else in the Reel is identical
+  motion_first: Frame 0 already moving, fast zoom punch.
+  slow_intro: 0.8 s fade-in with a gentle zoom.
+segments:
+  - id: s01
+    start: 0
+    end: 3
+    hooks: [curiosity]
+    terms: [hook, open_loop, text_overlay]
+    on_screen: "Amma asks: \"Who keeps my money in a mutual fund?\""
+    tanglish: "Amma kekkaraanga: \"Mutual fund-la en panatha yaaru vechiruppaanga?\""
+    visual: {image: phone_amma}
+  - id: s02
+    start: 3
+    end: 6
+    hooks: [empathy]
+    terms: [text_overlay]
+    on_screen: "Good question, Amma. It is not one person."
+    tanglish: "Nalla kelvi, Amma. Adhu oruthar illa."
+    visual: {image: phone_amma}
+  - id: s03
+    start: 6
+    end: 10
+    hooks: [surprise]
+    terms: [payoff, text_overlay]
+    on_screen: "A mutual fund is set up as a trust. Trustees watch over it."
+    tanglish: "Mutual fund oru trust-aa set up aagum. Trustees adha paathuppaanga."
+    visual: {image: pooled_pot}
+  - id: s04
+    start: 10
+    end: 14
+    hooks: [surprise]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "The fund house manages it. A separate custodian holds the shares and bonds."
+    tanglish: "Fund house manage pannum. Shares, bonds-a thaniya oru custodian vechiruppaanga."
+    visual: {image: pooled_pot}
+  - id: s05
+    start: 14
+    end: 18
+    hooks: [authority]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "In India, SEBI regulates mutual funds."
+    tanglish: "In India, SEBI regulates mutual funds."
+    visual: {image: phone_amma}
+  - id: s06
+    start: 18
+    end: 22
+    hooks: [contrarianism]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Does that stop ups and downs? No. The value can rise and fall."
+    tanglish: "Appo yetram irakkam irukkaadhaa? Irukkum. Value yerum, irangum."
+    visual: {image: marina_horizon}
+  - id: s07
+    start: 22
+    end: 26
+    hooks: [awe]
+    terms: [text_overlay]
+    on_screen: "Many people's money, one pool, a clear role for each."
+    tanglish: "Pala per panam, orey pool, ovvorutharukkum oru role."
+    visual: {image: pooled_pot}
+  - id: s08
+    start: 26
+    end: 30
+    hooks: [curiosity, pride]
+    terms: [loop, save_bait, share_trigger, text_overlay]
+    on_screen: "So who keeps the money? Now you can explain it. Save this. Send it to Amma."
+    tanglish: "So panatha yaaru vechiruppaanga? Ippo neenga explain pannalaam. Save pannunga. Amma-kku anuppunga."
+    visual: {image: phone_amma}
+caption: "\"Who keeps my money?\" is a very good question to ask before any mutual fund. A fund is set up as a trust. Trustees watch over it, the fund house manages it, and a separate custodian holds the shares and bonds. The value can still rise and fall. Save this, and send it to your Amma."
+caption_tanglish: "\"En panatha yaaru vechiruppaanga?\" Mutual fund-kku munnaadi kekka vendiya nalla kelvi. Oru trust-aa set up aagum. Trustees paathuppaanga, fund house manage pannum, shares, bonds-a oru custodian vechiruppaanga. Value yerum, irangum. Save pannunga, Amma-kku anuppunga."
+hashtag_set: chennai_local_plus_education
+alt_text: "Illustrated scenes of Anjali, a cartoon young woman, on a phone call and beside a large shared pot of coins, with the small K mascot beside her. Text overlays explain who does what in a mutual fund."

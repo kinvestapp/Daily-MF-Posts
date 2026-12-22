@@ -1,0 +1,95 @@
+# 30-second Anjali Reel: "Where did my salary go?". Pay yourself first: a small SIP date just after salary day.
+# Data, not copy for an LLM: the owner reviews every line (approval A8) before it can publish.
+id: reel_anjali_salary_day
+title: "Where did my salary go?"
+format: reel
+duration_s: 30
+aspect: "9:16"
+size: "1080x1920"
+characters: [anjali, k]
+lead: anjali
+segment: chennai_tn
+flag: anjali_templates
+compliance:
+  status: pending_review          # only the owner sets approved, with reviewed_by and reviewed_on
+  auto_publish: false
+legal:
+  footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"
+  disclaimer: "Mutual Fund investments are subject to market risks, read all scheme related documents carefully"
+  illustration_note: "For illustration only"
+  placement: Legal band on every frame, above the Reels caption zone, rendered by code.
+opening_variants:                 # experiment E10; everything else in the Reel is identical
+  motion_first: Frame 0 already moving, fast zoom punch.
+  slow_intro: 0.8 s fade-in with a gentle zoom.
+segments:
+  - id: s01
+    start: 0
+    end: 3
+    hooks: [curiosity, humor]
+    terms: [hook, open_loop, text_overlay]
+    on_screen: "Salary came on the 1st. Where is it by the 10th?"
+    tanglish: "Salary 1st vandhuchu. 10th-kulla enga pochu?"
+    visual: {image: phone_balance}
+  - id: s02
+    start: 3
+    end: 6
+    hooks: [empathy]
+    terms: [text_overlay]
+    on_screen: "Rent, EMI, groceries, one 'small' order. We all know this month."
+    tanglish: "Rent, EMI, groceries, oru 'chinna' order. Namakku therinja maasam dhaan."
+    visual: {image: phone_balance}
+  - id: s03
+    start: 6
+    end: 10
+    hooks: [contrarianism]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Old habit: save what is left. Flip it: save first, spend what is left."
+    tanglish: "Pazhaya habit: meedhi irundha save. Maathunga: mudhalla save, meedhi selavu."
+    visual: {image: rs500_myth}
+  - id: s04
+    start: 10
+    end: 14
+    hooks: [nostalgia]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Paati did this with steel dabbas. Rice money first, the rest later."
+    tanglish: "Paati steel dabba-la idhe dhaan pannaanga. Arisi kaasu mudhalla, matha ellaam apparam."
+    visual: {image: steel_dabbas}
+  - id: s05
+    start: 14
+    end: 19
+    hooks: [relief]
+    terms: [payoff, text_overlay]
+    on_screen: "Step 1: note your salary date. Step 2: set a small SIP date 2 or 3 days later."
+    tanglish: "Step 1: salary date note pannunga. Step 2: 2 illa 3 naal kazhichu oru chinna SIP date."
+    visual: {image: two_calendars}
+  - id: s06
+    start: 19
+    end: 23
+    hooks: [surprise]
+    terms: [micro_payoffs, text_overlay]
+    on_screen: "Rs 500 x 12 = Rs 6,000 invested in a year. That is only what you put in."
+    tanglish: "Rs 500 x 12 = Rs 6,000 oru varushathula invested. Idhu neenga podra panam mattum."
+    labels:
+      - "Your contributions only"
+      - "For illustration only"
+    visual: {image: two_calendars}
+  - id: s07
+    start: 23
+    end: 26
+    hooks: [belief]
+    terms: [text_overlay]
+    on_screen: "No drama. One date, every month."
+    tanglish: "Drama illa. Oru date, maasa maasam."
+    visual: {image: marina_horizon}
+  - id: s08
+    start: 26
+    end: 30
+    hooks: [curiosity]
+    terms: [loop, save_bait, share_trigger, text_overlay]
+    on_screen: "So where is your salary by the 10th? Save this for the 1st. Send it to a friend."
+    tanglish: "So 10th-kulla unga salary enga? 1st-kku save pannunga. Friend-kku anuppunga."
+    visual: {image: phone_balance}
+caption: "Salary on the 1st, gone by the 10th? Try the order our grandmothers used: set a small amount aside first, then spend. Note your salary date, then pick a small SIP date 2 or 3 days after it. Save this for the 1st, and send it to a friend who says \"from next month\"."
+caption_tanglish: "Salary 1st vandhu 10th-kulla kaanoma? Paati order try pannunga: mudhalla konjam save, apparam selavu. Salary date note pannunga, 2 illa 3 naal kazhichu oru chinna SIP date vainga. Save pannunga, \"next month-la irundhu\" nu solra friend-kku anuppunga."
+hashtag_set: chennai_local_plus_education
+alt_text: "Illustrated scenes of Anjali, a cartoon young woman, checking her phone, lining up steel kitchen boxes and comparing two calendars, with the small K mascot beside her. Text overlays suggest saving first, just after salary day."
