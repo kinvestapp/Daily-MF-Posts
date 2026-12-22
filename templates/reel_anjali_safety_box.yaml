@@ -11,7 +11,10 @@ lead: anjali
 segment: chennai_tn
 flag: anjali_templates
 compliance:
-  status: pending_review          # only the owner sets approved, with reviewed_by and reviewed_on
+  status: approved                # pending_review | approved. Only the owner sets approved.
+  reviewed_by: owner (approval A8)
+  reviewed_on: "2026-12-22"
+  languages: [en]                 # the owner approved the English version only; Tanglish may not publish
   auto_publish: false
 legal:
   footer: "ARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802"

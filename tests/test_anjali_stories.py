@@ -59,3 +59,29 @@ def test_stories_join_the_running_opening_test_without_blocking_it(tpl):
 def test_approval_is_recorded():
     a = {x["id"]: x for x in json.loads((ROOT / "data" / "approvals.json").read_text(encoding="utf-8"))}
     assert all(s in a["A8"]["question"] for s in STORIES)
+
+
+def test_only_the_approved_language_is_rendered_or_published(tpl, tmp_path, monkeypatch):
+    """The owner approved the English versions only (A8)."""
+    assert ar.approved_languages(tpl) == ["en"]
+    d = experiments.load()
+    for e in d["experiments"]:
+        if e["id"] == "E12":
+            e.update(status="running", started_on="2026-12-01", also_templates=[tpl["id"]])
+    variants, ran = ar.assign_variants(d, tpl, [{"date": "2026-12-19", "variants": {"anjali_lang": "en"}}])
+    assert variants["anjali_lang"] == "en" and "E12" not in ran
+    (tmp_path / "2026-12-22.json").write_text(json.dumps({"lang": "tanglish", "reel": "/x.mp4", "caption_full": "c"}))
+    monkeypatch.setattr(anjali_gate, "can_publish", lambda *a, **k: (True, []))
+    calls = []
+    assert ar.publish(tpl["id"], "2026-12-22", upload=lambda *a: calls.append(1), publish_fn=lambda c: calls.append(2),
+                      out_dir=tmp_path, profile_ok=True) is None
+    assert calls == []
+
+
+def test_every_picture_a_story_needs_exists(tpl):
+    ar.ensure_illustrations(tpl)
+
+
+def test_english_story_can_be_published_by_a_person_only(tpl):
+    assert anjali_gate.can_publish(tpl, manual=True, profile_ok=True)[0]
+    assert not anjali_gate.can_publish(tpl, manual=False, profile_ok=True)[0]

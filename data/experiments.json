@@ -475,15 +475,7 @@
       "max_posts_per_arm": 14,
       "result": null,
       "registered": "2026-12-17",
-      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare",
-      "also_templates": [
-        "reel_anjali_salary_day",
-        "reel_anjali_safety_box",
-        "reel_anjali_bhogi_folder",
-        "reel_anjali_missed_sip",
-        "reel_anjali_amma_asks",
-        "reel_anjali_plain_words"
-      ]
+      "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare"
     },
     {
       "id": "E14",

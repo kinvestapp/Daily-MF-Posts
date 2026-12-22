@@ -263,6 +263,11 @@ def published_metas(out_dir=None):
     return metas
 
 
+def approved_languages(tpl):
+    """Languages the owner approved for this story (`compliance.languages`); without the field, every version."""
+    return (tpl.get("compliance") or {}).get("languages") or anjali.languages(anjali.posts(tpl)[0])
+
+
 def assign_variants(d, tpl, metas):
     """Arms for this Reel. Each running Anjali experiment (by id order) picks its least-used arm among earlier
     published Anjali Reels in the same cell (same arms of the experiments assigned before it): a balanced
@@ -276,6 +281,8 @@ def assign_variants(d, tpl, metas):
         # gated per template), without holding up the start as an unapproved entry in `templates` would
         if tpl["id"] not in (e.get("templates") or []) + (e.get("also_templates") or []):
             continue
+        if var == "anjali_lang" and not set(e["arms"]) <= set(approved_languages(tpl)):
+            continue      # never render a language the owner has not approved
         since = e.get("started_on") or e.get("start")
         c = {a: 0 for a in e["arms"]}
         for m in metas:
@@ -387,6 +394,9 @@ def publish(name, date_str, upload=None, publish_fn=None, out_dir=None, profile_
     if profile_ok is None:
         profile_ok = ok_to_publish(al)
     ok, reasons = anjali_gate.can_publish(load(name), manual=True, profile_ok=profile_ok)
+    langs = (load(name).get("compliance") or {}).get("languages")
+    if ok and langs and meta.get("lang", "en") not in langs:
+        ok, reasons = False, [f"the owner has not approved the {meta.get('lang')} version"]
     if not ok:
         print("[anjali] not publishing:\n" + "\n".join(f"- {r}" for r in reasons))
         return None

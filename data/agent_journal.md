@@ -253,3 +253,5 @@ reached 21 accounts on day one, so an inconclusive result is likely.
 - The model drew K mirrored in 17 of 26 scene pictures. Those were flipped left to right, so K reads correctly but
   stands bottom-right in them. Four pictures were redone (readable calendars, a shrine, a misshapen K).
 - Spend today at about $0.134 a picture: 36 pictures, about $4.80.
+- **Owner decision (A8):** the look is approved, and all six stories in English. `compliance.languages: [en]` blocks the
+  Tanglish versions at render and at publish, and the stories leave E12 (language test). A person still starts each post.
