@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-23",
+  "symbol": "THERMAX",
+  "name": "Thermax Limited",
+  "valuation": {
+    "fair_value": 1644.73,
+    "models": {
+      "Graham": 752.41,
+      "P/E multiple": 2537.05,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.097,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -39.2,
+    "ratio": 1.6447647857756642
+  },
+  "images": [
+    "public/stock_lens/2026-12-23/slide_1.jpg",
+    "public/stock_lens/2026-12-23/slide_2.jpg",
+    "public/stock_lens/2026-12-23/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Thermax just won a big ₹1,600 Cr boiler contract, yet the stock screens well above our model value with a P/E of 52.4 vs an industry 38. Growth is steady at 11.4%, but returns and valuation need a closer look. Here's the breakdown on what's priced in and what could change the story.\n\n📊 CMP ₹2,705.2 | Fair value (model) ₹1,644.73 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#Thermax #StockMarketIndia #InvestingIndia #IndustrialStocks #ValueInvesting #FinanceTok #IndianStockMarket #MarketAnalysis",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Ion Exchange vs Thermax Share: Q2 Loss, P/E, Returns and Outlook",
+      "Thermax Subsidiary TBWES Secures ₹1600 Crore Boiler Contract for 800 MW Thermal Power Plant"
+    ],
+    "sector": [
+      "The rise of corporate carve-outs in 2026: Why Indian conglomerates are rethinking their portfolios",
+      "How A M Naik turned L&T into one of the India's top conglomerates"
+    ],
+    "macro": [
+      "India and European Union Free Trade Agreement Signed"
+    ]
+  },
+  "published": {}
+}
