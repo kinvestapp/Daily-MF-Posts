@@ -46,7 +46,15 @@
   "reel_audio": null,
   "variants": {},
   "experiments": [],
-  "published": {},
+  "published": {
+    "scheduled_for": "2026-12-23T02:30:00Z",
+    "instagram_media_id": "17978658654172543",
+    "instagram_published_at": "2026-12-23T02:30:21.381291Z",
+    "facebook_post_id": "1197851713403244_122167269609349271",
+    "facebook_published_at": "2026-12-23T02:30:29.672158Z",
+    "published_at": "2026-12-23T02:30:21.381291Z",
+    "lateness_min": 0.4
+  },
   "slice": "quiz",
   "quiz_id": "q01-rule-of-72"
 }
