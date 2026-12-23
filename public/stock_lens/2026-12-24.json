@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-24",
+  "symbol": "BAJFINANCE",
+  "name": "Bajaj Finance Limited",
+  "valuation": {
+    "fair_value": 615.7,
+    "models": {
+      "Graham": 393.58,
+      "P/E multiple": 837.81,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 18,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -43.4,
+    "ratio": 1.7654717507235345
+  },
+  "images": [
+    "public/stock_lens/2026-12-24/slide_1.jpg",
+    "public/stock_lens/2026-12-24/slide_2.jpg",
+    "public/stock_lens/2026-12-24/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Bajaj Finance: 26.7% revenue growth and 19% ROE, but trading at 31x earnings vs an 18x sector average. Our model fair value sits far below the current price. Growth is real, the price is the question. Break it down with us before you decide.\n\n📊 CMP ₹1,087.0 | Fair value (model) ₹615.7 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#InvestingIndia #BajajFinance #NBFC #StockMarketIndia #ValuationMatters #FinTechIndia #GenZInvestors #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Bajaj Finance Ltd. Share Price Today - Bajaj Finance Ltd. Stock Price Live NSE/BSE",
+      "Bajaj Finance Share Price - Live NSE: BAJFINANCE Stock Price & Chart"
+    ],
+    "sector": [
+      "Financial Inclusion in India: Banking Every Citizen, Empowering Every Household",
+      "India's financial services sector set for fresh wave of mergers, acquisitions in 2027: Report"
+    ],
+    "macro": [
+      "India and European Union Free Trade Agreement Signed"
+    ]
+  },
+  "published": {}
+}
