@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-23",
+  "hook": "quiz",
+  "topic": "Rule of 72",
+  "segment": "chennai_tn",
+  "queue_id": null,
+  "lang": "en",
+  "series": "MONEY QUIZ",
+  "hook_score": null,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "quiz",
+      "kicker": "MONEY QUIZ",
+      "type": "mcq",
+      "question": "What is the Rule of 72 used to estimate?",
+      "statement": null,
+      "options": [
+        "The age at which you can retire",
+        "How long an amount takes to double",
+        "How much of your salary to save",
+        "The best day to start a SIP"
+      ],
+      "clues": null,
+      "letters": null,
+      "prompt": "Comment your answer, then swipe"
+    },
+    {
+      "kind": "answer",
+      "kicker": "ANSWER",
+      "answer": "B. How long an amount takes to double",
+      "why": "Divide 72 by a fixed yearly rate to get the rough number of years for an amount to double. It is quick mental maths, not a promise for any investment.",
+      "verdict": null,
+      "cta": "Save this. Quiz every week."
+    }
+  ],
+  "caption": "Quick one for your lunch break. Comment A, B, C or D before you swipe! What's your answer?\n\n#MoneyQuiz #NammaChennai #Chennai #SIP #MoneyHabits #FinancialLiteracy #TamilNadu",
+  "caption_full": "Quick one for your lunch break. Comment A, B, C or D before you swipe! What's your answer?\n\n#MoneyQuiz #NammaChennai #Chennai #SIP #MoneyHabits #FinancialLiteracy #TamilNadu\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-23/2026-12-23-1.jpg",
+    "public/posts_v2/2026-12-23/2026-12-23-2.jpg"
+  ],
+  "format": "quiz",
+  "theme": "midnight_gold",
+  "reel": null,
+  "reel_audio": null,
+  "variants": {},
+  "experiments": [],
+  "published": {},
+  "slice": "quiz",
+  "quiz_id": "q01-rule-of-72"
+}
