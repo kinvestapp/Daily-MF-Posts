@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-25",
+  "symbol": "CUMMINSIND",
+  "name": "Cummins India Limited",
+  "valuation": {
+    "fair_value": 773.86,
+    "models": {
+      "Graham": 737.8,
+      "P/E multiple": 3354.95,
+      "DCF": 809.92
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.041,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -81.7,
+    "ratio": 5.452769537488584
+  },
+  "images": [
+    "public/stock_lens/2026-12-25/slide_1.jpg",
+    "public/stock_lens/2026-12-25/slide_2.jpg",
+    "public/stock_lens/2026-12-25/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Cummins India: quality business, premium price. ROE of 27.8%, zero debt, but revenue growth at 4.1% and a P/E of 52.2 vs an industry 38. Great company, but the valuation asks a lot. Swipe for the numbers and the big picture.\n\n📊 CMP ₹4,219.7 | Fair value (model) ₹773.86 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #StockMarketIndia #CumminsIndia #InvestingForGenZ #IndianStocks #Industrials #ValueVsGrowth #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Cummins India Ltd. Key Financial Ratios – Valuation, Profitability & More",
+      "Cummins India passes resolution on director commissions via postal ballot"
+    ],
+    "sector": [
+      "MEHTA HITECH INDUSTRIES LIMITE (MEHTAHITEC.BO) stock price, news, quote and history",
+      "2026 in Review: India’s semiconductor factories move to commercial production, component industry ge"
+    ],
+    "macro": [
+      "Indian share benchmarks end at one-month low; public sector banks, pharma stocks drag"
+    ]
+  },
+  "published": {}
+}
