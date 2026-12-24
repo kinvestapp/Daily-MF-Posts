@@ -71,6 +71,9 @@
     "lateness_min": 0.4,
     "reel_container_id": "18091175690528051",
     "reel_container_at": "2026-12-24T02:32:01.158382Z",
-    "reel_scheduled_for": "2026-12-24T14:00:00Z"
+    "reel_scheduled_for": "2026-12-24T14:00:00Z",
+    "instagram_reel_id": "17998215341851404",
+    "reel_published_at": "2026-12-24T14:00:10.406303Z",
+    "reel_lateness_min": 0.2
   }
 }
