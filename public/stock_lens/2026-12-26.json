@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-26",
+  "symbol": "IDFCFIRSTB",
+  "name": "IDFC First Bank Limited",
+  "valuation": {
+    "fair_value": 69.02,
+    "models": {
+      "Graham": 66.89,
+      "P/E multiple": 71.14,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 18,
+    "key": "fair",
+    "label": "Near model value",
+    "style": "soft",
+    "gap_pct": -13.9,
+    "ratio": 1.160994572268829
+  },
+  "images": [
+    "public/stock_lens/2026-12-26/slide_1.jpg",
+    "public/stock_lens/2026-12-26/slide_2.jpg",
+    "public/stock_lens/2026-12-26/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "IDFC First Bank: 32.5% revenue growth, but a 6.3% ROE and a 23.2x P/E vs an industry 18x. Stock sits near our model value of Rs 69 after a -4.9% 1-year return. Swipe for the numbers, the sector backdrop and the one risk to watch.\n\n📊 CMP ₹80.13 | Fair value (model) ₹69.02 | Near model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#IDFCFirstBank #IndianStocks #StockMarketIndia #BankingStocks #InvestingForBeginners #FinTechIndia #GenZInvestors #Nifty #KInvestLens",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "IDFC First Bank Dividend: Check Dividend History, Record, Ex-Dividend & Announcement Date",
+      "IDFC First Bank Share Price - Live NSE: IDFCFIRSTB Stock Price & Chart"
+    ],
+    "sector": [
+      "Banks to observe up to 7 closure days in the next two weeks in December 2026",
+      "Progress of Financial Inclusion Saturation Campaign - 21st October 2026 to 15th January 2027"
+    ],
+    "macro": [
+      "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce"
+    ]
+  },
+  "published": {}
+}
