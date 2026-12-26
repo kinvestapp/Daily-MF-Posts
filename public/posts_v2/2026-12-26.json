@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-26",
+  "hook": "relief",
+  "topic": "Freelancers and gig workers in Chennai: keeping a SIP with irregular income",
+  "segment": "chennai_tn",
+  "queue_id": "043-relief-freelancers-and-gig-workers-in-chennai-k",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "translation_en": "Three projects, two clients, one goal. You can start. Income may change, but that is okay. Begin with a small SIP that fits your lean month. Even if the payment comes late, the savings plan need not be late.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Moonu projects, rendu clients, oru goal. Neenga start pannalaam.",
+      "subhead": "Income maarinaalum paravaayilla. Lean month-ku set aagura chinna SIP-oda aarambiyunga.",
+      "icon": "shield"
+    },
+    {
+      "kind": "value",
+      "title": "Irregular income, steady plan.",
+      "icon": "coin",
+      "points": [
+        {
+          "title": "Pick a lean amount.",
+          "text": "Choose an SIP amount you can pay even in your slowest month."
+        },
+        {
+          "title": "Pick a post-payday date.",
+          "text": "Pick a date after client payments usually land. Keep balance ready to avoid a bounce."
+        },
+        {
+          "title": "Top up good months.",
+          "text": "Big payment came? Add a lump sum. Many fund houses also allow SIP pause."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the lean income month.",
+      "cta": "Share with the freelancer friend who thinks they cannot start.",
+      "footnote": "Mutual fund investments are subject to market risks. Read all scheme documents."
+    }
+  ],
+  "caption": "Payment late-ah vandhaalum, savings plan late aaga vendaam.\n\nFor freelancers and gig workers, one small SIP matched to a lean month is a calm start.\n\nHow do you manage money in lean months?\n\n#Freelancer #GigWorker #IrregularIncome #MoneyHabits #Chennai #SmallStarts #TamilNadu",
+  "caption_full": "Payment late-ah vandhaalum, savings plan late aaga vendaam.\n\nFor freelancers and gig workers, one small SIP matched to a lean month is a calm start.\n\nHow do you manage money in lean months?\n\n#Freelancer #GigWorker #IrregularIncome #MoneyHabits #Chennai #SmallStarts #TamilNadu\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-26/2026-12-26-1.jpg",
+    "public/posts_v2/2026-12-26/2026-12-26-2.jpg",
+    "public/posts_v2/2026-12-26/2026-12-26-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-26/reel.mp4",
+  "reel_audio": "calm-growth.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
