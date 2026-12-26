@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-27",
+  "symbol": "BHEL",
+  "name": "Bharat Heavy Electricals Limited",
+  "valuation": {
+    "fair_value": 112.26,
+    "models": {
+      "Graham": 119.48,
+      "P/E multiple": 382.58,
+      "DCF": 105.04
+    },
+    "used": [
+      "DCF",
+      "Graham"
+    ],
+    "dropped": [
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.18,
+    "sector_pe": 38,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -75.1,
+    "ratio": 4.022725564823271
+  },
+  "images": [
+    "public/stock_lens/2026-12-27/slide_1.jpg",
+    "public/stock_lens/2026-12-27/slide_2.jpg",
+    "public/stock_lens/2026-12-27/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "BHEL just had a huge run, up 62% in a year. We broke down the numbers: 27% revenue growth and low debt, but a P/E of 54.7 vs an industry average of 38. Our model puts it well below today's price. Swipe for the full picture and decide what the numbers mean for you.\n\n📊 CMP ₹451.6 | Fair value (model) ₹112.26 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#InvestingIndia #StockMarketIndia #BHEL #IndianStocks #Fintech #InvestSmart #ValueInvesting #GenZInvestors #Sensex #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Bharat Heavy Electricals Ltd. Share Price Live Today",
+      "BHEL Share Price Edges Lower on Monday; Stock Joins BSE 100 and Sensex Next 50 Indices"
+    ],
+    "sector": [
+      "Signify launches Philips wires and cables in India",
+      "Fanuc Corporation (FUC.F) Stock Price, News, Quote & History"
+    ],
+    "macro": [
+      "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce"
+    ]
+  },
+  "published": {}
+}
