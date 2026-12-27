@@ -1,0 +1,45 @@
+{
+  "hook": "myth_buster",
+  "topic": "Gold and SIPs: why many Tamil families keep both, explained neutrally",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "MYTH OR FACT",
+  "hook_score": 8,
+  "judge_note": "Paati's gold next to the reader's SIP is a family scene that is local and settles an either-or tension with 'both are right'.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "MYTH OR FACT",
+      "headline": "Paati gold vaanginaanga. Neenga SIP start pannalaam. Rendum sari.",
+      "subhead": "Rendum veru veru tools, aana kudumbathukku vaikkira anbu onnu thaan.",
+      "icon": "cap"
+    },
+    {
+      "kind": "value",
+      "title": "Why both make sense for your family",
+      "icon": "handshake",
+      "points": [
+        {
+          "title": "Gold: festivals and family",
+          "text": "It marks festivals and ceremonies, and many families hold it as a cherished reserve."
+        },
+        {
+          "title": "SIP: a monthly habit",
+          "text": "It sits in your monthly budget like rent or school fees. Fewer decisions, more habit."
+        },
+        {
+          "title": "Different timelines",
+          "text": "Gold holds sentiment and can be sold quickly. SIPs suit goals years away."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Share with someone who says gold or SIP",
+      "cta": "Save for the next Pongal conversation.",
+      "footnote": "Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Locker la gold irukku, phone la SIP irukku.\n\nRendum irundhaa thappaa? Gold carries family tradition. A SIP builds a monthly habit. They do different jobs.\n\nYour Amma prefers gold or a steady monthly habit?\n\n#Chennai #NammaChennai #Gold #SIP #TamilFamilies #MoneyMythBusters #ChennaiFamilies",
+  "translation_en": "Headline: Paati bought gold. You can start a SIP. Both are right. Subhead: They are different tools, but the love for family is the same. Caption line 1: Gold is in the locker, SIP is on the phone. Is it wrong to have both?"
+}

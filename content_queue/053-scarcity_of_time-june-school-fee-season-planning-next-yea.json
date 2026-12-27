@@ -1,0 +1,45 @@
+{
+  "hook": "scarcity_of_time",
+  "topic": "June school fee season: planning next year's fees from this year",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "SALARY DAY",
+  "hook_score": 8,
+  "judge_note": "Written fresh from the June fee receipt scene: specific, local, and it asks a question the parent can answer in one second.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "June fee receipt kaiyila. Next June-ku neenga ready-a?",
+      "subhead": "Intha receipt thaan unga number. Pannirandu maasam irukku, chinnathaa start pannalam.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three things to do this week",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Look at last year's fees",
+          "text": "Check the receipt. That is your number, split over twelve months."
+        },
+        {
+          "title": "Pick a small amount",
+          "text": "Even 500 rupees a month is a start. For a 12 month goal, choose low risk."
+        },
+        {
+          "title": "Tie it to salary day",
+          "text": "An SIP date right after salary feels automatic. Less to remember."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to Amma",
+      "cta": "Save and share with a parent planning school fees.",
+      "footnote": "K-Invest.app. AMFI registered Mutual Fund Distributor. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Salary vandhachu.\n\nNext year's fees plan panniteengala? One small habit today can mean a calmer June next year.\n\nWhat did your Amma do on fee day?\n\n#Chennai #NammaChennai #ChennaiFamilies #SchoolFees #MoneyHabits #SIP",
+  "translation_en": "Headline: June fee receipt in hand. Are you ready for next June? Subhead: This receipt is your number. You have twelve months, so you can start small. Caption line 1: Salary came. Have you planned next year's fees?"
+}

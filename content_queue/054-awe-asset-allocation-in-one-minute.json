@@ -1,0 +1,45 @@
+{
+  "hook": "awe",
+  "topic": "Asset allocation in one minute",
+  "segment": "north_india",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "judge_note": "A concrete number with a curiosity gap. The hook is simple and honest, but it is not strongly emotional.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "₹3,000 a month for 30 years. What's the number?",
+      "subhead": "Your own deposits alone add up to ₹10.8 lakh. Growth, if any, comes on top.",
+      "icon": "growth"
+    },
+    {
+      "kind": "value",
+      "title": "Asset allocation in sixty seconds",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Time buckets first",
+          "text": "Money needed in one, five or ten years gets different tools."
+        },
+        {
+          "title": "Short term: stay steady",
+          "text": "Emergency money and next year's fees suit liquid, lower-risk options."
+        },
+        {
+          "title": "Long term: stay regular",
+          "text": "Retirement, college and a home down payment suit regular monthly investing over years."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for your next money conversation",
+      "cta": "or share with someone saving for the first time.",
+      "footnote": "Illustration only. Mutual fund investments are subject to market risks."
+    }
+  ],
+  "caption": "Thirty years sounds long.\n\nThirty years of ₹3,000 sounds different. ₹3,000 a month for 30 years is ₹10.8 lakh of your own contribution, before any growth or loss. For illustration only.\n\nWhat is your first money goal in the next twelve months?\n\n#NorthIndia #SIP #MoneyHabits #AssetAllocation #FirstTimeInvestor #MoneyMath #FamilyGoals",
+  "translation_en": ""
+}

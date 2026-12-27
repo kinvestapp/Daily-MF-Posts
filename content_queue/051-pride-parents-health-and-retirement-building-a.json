@@ -1,0 +1,45 @@
+{
+  "hook": "pride",
+  "topic": "Parents' health and retirement: building a calm plan step by step",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "NAMMA CHENNAI SAVES",
+  "hook_score": 8,
+  "judge_note": "A familiar first-salary scene with a quiet pride pull, cut to 9 words. It is warm and local but not yet a screenshot line.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "NAMMA CHENNAI SAVES",
+      "headline": "First salary bought sweets. Your second can start something.",
+      "subhead": "A small monthly SIP can be a step toward your parents' comfortable later years.",
+      "icon": "home"
+    },
+    {
+      "kind": "value",
+      "title": "Three truths about planning for parents",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Start small, start now",
+          "text": "Even ₹2,000 a month builds a real, steady habit."
+        },
+        {
+          "title": "Think about health costs",
+          "text": "Medical costs tend to rise with age. Plan early, alongside health insurance."
+        },
+        {
+          "title": "Adjust as you earn",
+          "text": "Most SIPs can be raised or paused as your income grows."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to Amma or Appa",
+      "cta": "or save it for the next family conversation.",
+      "footnote": "No pressure, just clarity when the moment feels right."
+    }
+  ],
+  "caption": "Amma's little savings tin taught most of us our first money lesson.\n\nA small monthly SIP can be one way to plan for their later years.\n\nWhat is your Amma's biggest worry about the next ten years?\n\n#Chennai #ChennaiFamilies #ParentsRetirement #SIP #MoneyHabits #FamilyFirst",
+  "translation_en": ""
+}

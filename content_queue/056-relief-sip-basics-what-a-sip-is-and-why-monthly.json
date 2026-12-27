@@ -1,0 +1,45 @@
+{
+  "hook": "relief",
+  "topic": "SIP basics: what a SIP is and why monthly habits matter",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 7,
+  "judge_note": "It gives relief on the step parents fear most, and the line is clear in one second.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "You probably already have what KYC needs.",
+      "subhead": "Aadhaar, PAN, bank account. Then pick a monthly amount for salary day.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Your first three steps",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Complete your KYC",
+          "text": "One online form with Aadhaar, PAN and bank details. Often done in minutes."
+        },
+        {
+          "title": "Pick a monthly amount",
+          "text": "Even Rs 500 can work, depending on the fund. You can change it later."
+        },
+        {
+          "title": "Salary day auto-debit",
+          "text": "Set up auto-debit from your bank for a date just after salary."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for salary day",
+      "cta": "Bookmark this for when you set up your first SIP.",
+      "footnote": "K-Invest.app. AMFI registered Mutual Fund Distributor. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Starting feels big.\n\nThe first step is just one form. Pick a number, link it to salary day, and you are set up.\n\nWhat is one question you have about starting?\n\n#Chennai #TamilNadu #ChennaiFamilies #FirstTimeInvestor #MoneyHabits #SIP #InvestingBasics",
+  "translation_en": ""
+}

@@ -1,0 +1,45 @@
+{
+  "hook": "humor",
+  "topic": "Expense ratio and why costs matter",
+  "segment": "south_india",
+  "lang": "en",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "judge_note": "The 'start next month' joke is relatable and self-aware, and it makes no promise.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "Salary day me: 'I'll start next month.'",
+      "subhead": "Five months later me: 'Why didn't I start in month one?'",
+      "icon": "coin"
+    },
+    {
+      "kind": "value",
+      "title": "What 'next month' really costs",
+      "icon": "shield",
+      "points": [
+        {
+          "title": "Each month counts",
+          "text": "Each month you wait is one instalment you did not make."
+        },
+        {
+          "title": "Start small, start now",
+          "text": "Rs 500 a month is fine. The habit matters more than the amount."
+        },
+        {
+          "title": "Know the costs",
+          "text": "Funds charge an expense ratio. Compare it, along with risk, before you choose."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to the delayer",
+      "cta": "Save and share with the friend who says next month.",
+      "footnote": "K-Invest.app. AMFI registered Mutual Fund Distributor. Mutual funds are subject to market risks."
+    }
+  ],
+  "caption": "Next month is the most crowded month in every calendar.\n\nStart small, check the costs, and let the habit do the work.\n\nWhat are you delaying right now?\n\n#SouthIndia #MoneyHabits #SalaryDay #FamilyPlanning #SIP #Investing",
+  "translation_en": ""
+}
