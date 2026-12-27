@@ -264,3 +264,7 @@ reached 21 accounts on day one, so an inconclusive result is likely.
 **Data showed:** E1 reel_opening: slide_zoom 3.05 [baseline], kinetic_hook 4.39 [not enough evidence]; E2 lang: en 5.33 [baseline], tanglish 11.63 [not enough evidence]; E9 reel_slot: morning 9.07 [baseline], evening 6.15 [not enough evidence]; E10 anjali_opening: slow_intro 38.1 [baseline], motion_first 11.2 [not enough evidence]
 **Decided:** nothing cleared the decision rule
 **Belief now:** the defaults in data/experiments.json (reel_opening=slide_zoom, lang_tanglish_share=0.34, reel_slot=morning).
+
+## 2026-12-27: self-change decisions (automatic)
+
+- next self-change: C8 Caption length: short vs long useful caption
