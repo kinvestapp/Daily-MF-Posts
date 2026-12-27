@@ -1,0 +1,45 @@
+{
+  "hook": "awe",
+  "topic": "Neighbourhood habits: how Chennai families keep a small monthly SIP going alongside rent, school fees and EMIs",
+  "segment": "chennai_tn",
+  "lang": "tanglish",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "judge_note": "The Diwali bonus, rent and SIP scene is specific and local, and the Tanglish sounds like a real person. I rejected the 1,000 rupee candidate because its arithmetic was wrong: 4,80,000 doesn't fit a 40-year-old's career.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Diwali bonus vandhuchu. Rent kattachu. SIP pottachu. Life odudhu.",
+      "subhead": "Neenga perfect month ku wait panna venaam. Chinna monthly habit EMI, grocery naduvula fit aagum.",
+      "icon": "clock"
+    },
+    {
+      "kind": "value",
+      "title": "How it works in real life",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Small beats waiting",
+          "text": "500 rupees monthly from salary is easier than finding 10,000 together later."
+        },
+        {
+          "title": "Redeem on business days",
+          "text": "Pongal or wedding expense? Redemption works on business days. Check exit load first."
+        },
+        {
+          "title": "Pace is yours",
+          "text": "Thin month? You can pause or change your SIP amount. Bigger bonus? Add extra separately."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your 'next month' friend.",
+      "cta": "Screenshot and share with your Anjali.",
+      "footnote": "Illustration only. Mutual fund investments are subject to market risks. KYC needed."
+    }
+  ],
+  "caption": "Salary vandhachu.\n\nSIP date fix panniteengala? Rs 300 a month for 10 years is 300 x 12 x 10 = 36,000 of your own money going in. Illustration only, not a return.\n\nWhat did your Amma save in?\n\n#Chennai #NammaChennai #TamilNadu #MoneyHabits #SIP #MutualFunds #ChennaiFamilies",
+  "translation_en": "Headline: Diwali bonus came. Rent paid. SIP done. Life goes on. Subhead: You don't need to wait for the perfect month. A small monthly habit fits between EMI and groceries. Caption line 1: Salary has come. Have you fixed your SIP date?"
+}

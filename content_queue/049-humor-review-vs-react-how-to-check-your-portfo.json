@@ -1,0 +1,45 @@
+{
+  "hook": "humor",
+  "topic": "Review vs react: how to check your portfolio calmly",
+  "segment": "north_india",
+  "lang": "en",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "judge_note": "Checking a portfolio like a cricket score is funny, relatable and ties directly to the content.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "You check your portfolio like a cricket score.",
+      "subhead": "Hourly checks feel busy, not useful. Here is a calmer routine.",
+      "icon": "clock"
+    },
+    {
+      "kind": "value",
+      "title": "Review calm: a three-part routine",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Check once every quarter",
+          "text": "Three months, not three days. Note what you planned and what actually happened."
+        },
+        {
+          "title": "Look at your contribution",
+          "text": "Did you stay on your SIP date? Did you pause? That matters more than news headlines."
+        },
+        {
+          "title": "One question: on track?",
+          "text": "For my goal and date. If yes, close the app. If unsure, ask an adviser."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for when the market moves",
+      "cta": "Send to the friend who checks their portfolio every hour",
+      "footnote": "A calm routine is easier to keep than constant checking."
+    }
+  ],
+  "caption": "Market up, phone up.\n\nMarket down, phone still up.\n\nHow often do you check your portfolio?\n\n#MoneyHabits #SIP #Investing #Calm #FamilyGoals #Discipline #MutualFunds",
+  "translation_en": ""
+}
