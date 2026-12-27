@@ -255,3 +255,7 @@ reached 21 accounts on day one, so an inconclusive result is likely.
 - Spend today at about $0.134 a picture: 36 pictures, about $4.80.
 - **Owner decision (A8):** the look is approved, and all six stories in English. `compliance.languages: [en]` blocks the
   Tanglish versions at render and at publish, and the stories leave E12 (language test). A person still starts each post.
+
+## 2026-12-27: self-change decisions (automatic)
+
+- next self-change: C8 Caption length: short vs long useful caption

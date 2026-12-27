@@ -1,4 +1,4 @@
-# Next self-change (written 2026-12-20 by the weekly improver)
+# Next self-change (written 2026-12-27 by the weekly improver)
 
 **Pick: C8 Caption length: short vs long useful caption** (priority 0.3: impact 1 x confidence 0.3 / effort 1)
 
