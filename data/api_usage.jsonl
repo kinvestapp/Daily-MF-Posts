@@ -90,3 +90,4 @@
 {"ts": "2026-12-27T17:20:56.648415+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 4185, "output_tokens": 13595, "est_usd": 0.21648}
 {"ts": "2026-12-27T17:21:23.861787+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "planner-write", "input_tokens": 2282, "output_tokens": 2600, "est_usd": 0.01528}
 {"ts": "2026-12-27T17:22:15.552386+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 3674, "output_tokens": 7987, "est_usd": 0.13083}
+{"ts": "2026-12-27T17:30:10.699780+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "autopilot_post", "input_tokens": 1363, "output_tokens": 582, "est_usd": 0.00427}
