@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-27",
+  "hook": "myth_buster",
+  "topic": "Traditional savings (gold, chits, FDs, LIC) and where mutual funds can fit, explained neutrally",
+  "segment": "chennai_tn",
+  "queue_id": "044-myth_buster-traditional-savings-gold-chits-fds-lic-a",
+  "lang": "en",
+  "series": "MYTH OR FACT",
+  "hook_score": 8,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "MYTH OR FACT",
+      "headline": "Your Amma's gold and your SIP are not rivals.",
+      "subhead": "Gold, FDs and chits built our habits. Mutual funds can be one more tool.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "Where each savings habit fits",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Gold, FDs, LIC: stability",
+          "text": "They give you something steady. Peace of mind matters, and they still belong."
+        },
+        {
+          "title": "Chit funds: the community",
+          "text": "They build discipline and neighbourhood trust. That habit has real value."
+        },
+        {
+          "title": "Mutual funds: growth goals",
+          "text": "School fees in ten years? A monthly SIP of Rs 2,000 is one way to plan."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next family money talk.",
+      "cta": "Gold and a monthly SIP can sit side by side.",
+      "footnote": "Mutual funds are subject to market risks. Read all scheme documents carefully."
+    }
+  ],
+  "caption": "Your grandmother saved in gold.\n\nYour father chose LIC. Today you can add one more tool without replacing any of them.\n\nWhich family goal do you keep postponing?\n\n#Chennai #ChennaiFamilies #TamilNadu #MoneyHabits #FamilyGoals #SavingsHabits",
+  "caption_full": "Your grandmother saved in gold.\n\nYour father chose LIC. Today you can add one more tool without replacing any of them.\n\nWhich family goal do you keep postponing?\n\n#Chennai #ChennaiFamilies #TamilNadu #MoneyHabits #FamilyGoals #SavingsHabits\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-27/2026-12-27-1.jpg",
+    "public/posts_v2/2026-12-27/2026-12-27-2.jpg",
+    "public/posts_v2/2026-12-27/2026-12-27-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-27/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
