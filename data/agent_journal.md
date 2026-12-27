@@ -268,3 +268,8 @@ reached 21 accounts on day one, so an inconclusive result is likely.
 ## 2026-12-27: self-change decisions (automatic)
 
 - next self-change: C8 Caption length: short vs long useful caption
+
+## 2026-12-26: weekly run (automatic)
+**Data showed:** E1 reel_opening: slide_zoom 3.04 [baseline], kinetic_hook 4.16 [not enough evidence]; E2 lang: en 5.69 [baseline], tanglish 11.7 [not enough evidence]; E9 reel_slot: morning 9.12 [baseline], evening 6.61 [not enough evidence]; E10 anjali_opening: slow_intro 38.1 [baseline], motion_first 11.2 [not enough evidence]
+**Decided:** nothing cleared the decision rule
+**Belief now:** the defaults in data/experiments.json (reel_opening=slide_zoom, lang_tanglish_share=0.34, reel_slot=morning).
