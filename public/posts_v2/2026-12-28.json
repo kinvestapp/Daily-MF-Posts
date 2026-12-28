@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-28",
+  "hook": "pride",
+  "topic": "Wedding and festival season: goal-based saving for family events",
+  "segment": "north_india",
+  "queue_id": "045-pride-wedding-and-festival-season-goal-based-s",
+  "lang": "en",
+  "series": "FAMILIES LIKE YOURS",
+  "hook_score": 8,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "FAMILIES LIKE YOURS",
+      "headline": "Diwali bonus landed. So did the wedding card.",
+      "subhead": "This wedding is close. The next festival or wedding, you can plan for early.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three things to build now",
+      "icon": "coin",
+      "points": [
+        {
+          "title": "Name goal and date.",
+          "text": "Sister's wedding, June next year. Son's college, four years away. Write it down first."
+        },
+        {
+          "title": "Start with what's light.",
+          "text": "Not what sounds impressive. If ₹1,000 a month feels doable, start there."
+        },
+        {
+          "title": "Add when bonuses land.",
+          "text": "Diwali or year end bonus can go in as a one time extra."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for the next bonus day.",
+      "cta": "Screenshot and share with your family.",
+      "footnote": "Mutual fund investments are subject to market risks. Name your goals early."
+    }
+  ],
+  "caption": "Wedding card in one hand, bonus slip in the other?\n\nPlan early, start light.\n\nWhat's one goal your family is saving for?\n\n#Diwali #WeddingSeason #FamilyGoals #NorthIndia #MoneyHabits #SIP #FirstTimeInvestor",
+  "caption_full": "Wedding card in one hand, bonus slip in the other?\n\nPlan early, start light.\n\nWhat's one goal your family is saving for?\n\n#Diwali #WeddingSeason #FamilyGoals #NorthIndia #MoneyHabits #SIP #FirstTimeInvestor\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-28/2026-12-28-1.jpg",
+    "public/posts_v2/2026-12-28/2026-12-28-2.jpg",
+    "public/posts_v2/2026-12-28/2026-12-28-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-28/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "kinetic_hook",
+    "reel_slot": "morning"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
