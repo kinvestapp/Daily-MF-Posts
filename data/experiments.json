@@ -28,62 +28,62 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "latest": {
-        "on": "2026-12-20",
+        "on": "2026-12-27",
         "arms": {
           "slide_zoom": {
-            "posts": 4,
-            "total_reach": 180,
-            "observed_mean": 1.9,
-            "estimate": 2.04,
+            "posts": 6,
+            "total_reach": 185,
+            "observed_mean": 3.47,
+            "estimate": 3.04,
             "ci90": [
-              0.8,
-              4.11
+              1.56,
+              5.38
             ],
             "unit": "seconds (typical Reel)",
-            "p_best": 0.177,
+            "p_best": 0.272,
             "verdict": "baseline"
           },
           "kinetic_hook": {
-            "posts": 3,
-            "total_reach": 16,
-            "observed_mean": 5.52,
-            "estimate": 4.07,
+            "posts": 6,
+            "total_reach": 30,
+            "observed_mean": 5.23,
+            "estimate": 4.16,
             "ci90": [
-              1.29,
-              10.1
+              2.09,
+              7.59
             ],
             "unit": "seconds (typical Reel)",
-            "p_best": 0.823,
-            "p_beats_baseline": 0.823,
+            "p_best": 0.728,
+            "p_beats_baseline": 0.728,
             "verdict": "not enough evidence"
           }
         },
         "guard": {
           "slide_zoom": {
-            "posts": 4,
-            "total_reach": 180,
-            "observed_mean": 45.0,
-            "estimate": 25.46,
+            "posts": 6,
+            "total_reach": 185,
+            "observed_mean": 30.83,
+            "estimate": 11.9,
             "ci90": [
-              9.92,
-              62.64
+              4.14,
+              31.54
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 0.957,
+            "p_best": 0.9,
             "verdict": "baseline"
           },
           "kinetic_hook": {
-            "posts": 3,
-            "total_reach": 16,
-            "observed_mean": 5.33,
-            "estimate": 6.95,
+            "posts": 6,
+            "total_reach": 30,
+            "observed_mean": 5.0,
+            "estimate": 4.96,
             "ci90": [
-              2.83,
-              15.33
+              2.85,
+              8.21
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 0.043,
-            "p_beats_baseline": 0.043,
+            "p_best": 0.1,
+            "p_beats_baseline": 0.1,
             "verdict": "not enough evidence"
           }
         }
@@ -114,62 +114,62 @@
       "max_days": 28,
       "max_posts_per_arm": 14,
       "latest": {
-        "on": "2026-12-20",
+        "on": "2026-12-27",
         "arms": {
           "en": {
-            "posts": 4,
-            "total_reach": 40,
-            "observed_mean": 10.0,
-            "estimate": 9.33,
+            "posts": 7,
+            "total_reach": 52,
+            "observed_mean": 7.43,
+            "estimate": 5.69,
             "ci90": [
-              4.35,
-              18.83
+              2.95,
+              10.37
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 0.121,
+            "p_best": 0.164,
             "verdict": "baseline"
           },
           "tanglish": {
-            "posts": 3,
-            "total_reach": 156,
-            "observed_mean": 52.0,
-            "estimate": 24.89,
+            "posts": 5,
+            "total_reach": 163,
+            "observed_mean": 32.6,
+            "estimate": 11.7,
             "ci90": [
-              7.03,
-              81.18
+              3.69,
+              33.04
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 0.879,
-            "p_beats_baseline": 0.879,
+            "p_best": 0.836,
+            "p_beats_baseline": 0.836,
             "verdict": "not enough evidence"
           }
         },
         "guard": {
           "en": {
-            "posts": 4,
-            "total_reach": 40,
+            "posts": 7,
+            "total_reach": 52,
             "events": 0,
-            "estimate": 5.59,
+            "estimate": 4.3,
             "ci90": [
-              0.05,
-              46.08
+              0.04,
+              35.7
             ],
             "unit": "saves per 1,000 reached",
-            "p_best": 0.702,
+            "p_best": 0.671,
             "verdict": "baseline"
           },
           "tanglish": {
-            "posts": 3,
-            "total_reach": 156,
+            "posts": 5,
+            "total_reach": 163,
             "events": 0,
-            "estimate": 1.48,
+            "estimate": 1.42,
             "ci90": [
               0.01,
-              12.37
+              11.84
             ],
             "unit": "saves per 1,000 reached",
-            "p_best": 0.298,
-            "p_beats_baseline": 0.298,
+            "p_best": 0.329,
+            "p_beats_baseline": 0.329,
             "verdict": "not enough evidence"
           }
         }
@@ -200,62 +200,62 @@
       "self_change": "C2",
       "started_on": "2026-12-13",
       "latest": {
-        "on": "2026-12-20",
+        "on": "2026-12-27",
         "arms": {
           "morning": {
-            "posts": 4,
-            "total_reach": 127,
-            "observed_mean": 31.75,
-            "estimate": 12.69,
+            "posts": 6,
+            "total_reach": 139,
+            "observed_mean": 23.17,
+            "estimate": 9.12,
             "ci90": [
-              3.92,
-              36.82
+              3.75,
+              20.66
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 0.359,
+            "p_best": 0.679,
             "verdict": "baseline"
           },
           "evening": {
-            "posts": 3,
-            "total_reach": 69,
-            "observed_mean": 23.0,
-            "estimate": 17.11,
+            "posts": 6,
+            "total_reach": 76,
+            "observed_mean": 12.67,
+            "estimate": 6.61,
             "ci90": [
-              6.62,
-              41.55
+              2.56,
+              15.22
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 0.641,
-            "p_beats_baseline": 0.641,
+            "p_best": 0.321,
+            "p_beats_baseline": 0.321,
             "verdict": "not enough evidence"
           }
         },
         "guard": {
           "morning": {
-            "posts": 4,
-            "total_reach": 127,
-            "observed_mean": 4.7,
-            "estimate": 3.6,
+            "posts": 6,
+            "total_reach": 139,
+            "observed_mean": 4.2,
+            "estimate": 3.42,
             "ci90": [
-              1.4,
-              7.78
+              1.71,
+              6.25
             ],
             "unit": "seconds (typical Reel)",
-            "p_best": 0.79,
+            "p_best": 0.442,
             "verdict": "baseline"
           },
           "evening": {
-            "posts": 3,
-            "total_reach": 69,
-            "observed_mean": 1.78,
-            "estimate": 2.01,
+            "posts": 6,
+            "total_reach": 76,
+            "observed_mean": 4.5,
+            "estimate": 3.71,
             "ci90": [
-              0.57,
-              4.74
+              1.89,
+              6.66
             ],
             "unit": "seconds (typical Reel)",
-            "p_best": 0.21,
-            "p_beats_baseline": 0.21,
+            "p_best": 0.558,
+            "p_beats_baseline": 0.558,
             "verdict": "not enough evidence"
           }
         }
@@ -368,35 +368,63 @@
       "model": "Beta-Binomial (rates) / log-normal (reach), learner.compare",
       "started_on": "2026-12-19",
       "latest": {
-        "on": "2026-12-20",
+        "on": "2026-12-27",
         "arms": {
           "slow_intro": {
             "posts": 1,
-            "total_reach": 21,
-            "events": 10,
-            "estimate": 37.1,
+            "total_reach": 22,
+            "events": 11,
+            "estimate": 38.1,
             "ci90": [
-              23.2,
-              52.7
+              24.4,
+              53.2
             ],
             "unit": "% of views held past 3 s",
-            "p_best": 1.0,
+            "p_best": 0.985,
             "verdict": "baseline"
+          },
+          "motion_first": {
+            "posts": 1,
+            "total_reach": 18,
+            "events": 2,
+            "estimate": 11.2,
+            "ci90": [
+              3.1,
+              26.3
+            ],
+            "unit": "% of views held past 3 s",
+            "p_best": 0.015,
+            "p_beats_baseline": 0.015,
+            "verdict": "not enough evidence"
           }
         },
         "guard": {
           "slow_intro": {
             "posts": 1,
-            "total_reach": 21,
-            "observed_mean": 21.0,
-            "estimate": 21.16,
+            "total_reach": 22,
+            "observed_mean": 22.0,
+            "estimate": 21.08,
             "ci90": [
-              4.47,
-              83.75
+              4.44,
+              83.6
             ],
             "unit": "accounts per post (typical)",
-            "p_best": 1.0,
+            "p_best": 0.539,
             "verdict": "baseline"
+          },
+          "motion_first": {
+            "posts": 1,
+            "total_reach": 18,
+            "observed_mean": 18.0,
+            "estimate": 19.05,
+            "ci90": [
+              4.18,
+              79.81
+            ],
+            "unit": "accounts per post (typical)",
+            "p_best": 0.461,
+            "p_beats_baseline": 0.461,
+            "verdict": "not enough evidence"
           }
         }
       },
@@ -556,30 +584,30 @@
     "champion": "midnight_gold",
     "arms": {
       "midnight_gold": {
-        "posts": 42,
-        "total_reach": 372,
-        "observed_mean": 8.86,
-        "estimate": 4.83,
+        "posts": 53,
+        "total_reach": 408,
+        "observed_mean": 7.7,
+        "estimate": 4.32,
         "ci90": [
-          3.7,
-          6.24
+          3.43,
+          5.39
         ],
         "unit": "accounts per post (typical)",
-        "p_best": 0.848,
+        "p_best": 0.812,
         "verdict": "baseline"
       },
       "warm_saffron": {
         "posts": 4,
         "total_reach": 14,
         "observed_mean": 3.5,
-        "estimate": 2.77,
+        "estimate": 2.71,
         "ci90": [
-          0.83,
-          6.74
+          0.81,
+          6.59
         ],
         "unit": "accounts per post (typical)",
-        "p_best": 0.152,
-        "p_beats_baseline": 0.152,
+        "p_best": 0.188,
+        "p_beats_baseline": 0.188,
         "verdict": "not enough evidence"
       }
     },

@@ -1,0 +1,45 @@
+{
+  "hook": "humor",
+  "topic": "Goal-based investing: child's education, house, wedding, retirement",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "judge_note": "A real Chennai parent calendar with a clear rhythm, local and instantly recognisable, though no single emotional moment.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "June fee notice. July bonus. August SIP plan.",
+      "subhead": "Every Chennai parent knows this calendar. Here's how to make it work for you.",
+      "icon": "target"
+    },
+    {
+      "kind": "value",
+      "title": "Three ways to match goal to habit",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Name it clearly",
+          "text": "School fees in 2032. House down payment in 2027. Choose one goal this week."
+        },
+        {
+          "title": "Pick your time anchor",
+          "text": "Salary day or rent day: pick one date that fits your life, every month."
+        },
+        {
+          "title": "Start small, stay steady",
+          "text": "Rs 2,000 or Rs 5,000, whatever you can keep without pausing. Small beats perfect."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for your next family money talk",
+      "cta": "Send to the one who always says next year",
+      "footnote": "Goal-based saving is not new. Your way of doing it can be."
+    }
+  ],
+  "caption": "Every Chennai parent knows this calendar by heart.\n\nWhich goal is on your family's calendar?\n\n#Chennai #ChennaiFamilies #GoalBasedInvesting #SIP #MoneyHabits #NammaChennai #TamilNadu",
+  "translation_en": ""
+}

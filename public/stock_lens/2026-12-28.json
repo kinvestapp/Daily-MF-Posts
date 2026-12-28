@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-28",
+  "symbol": "HINDPETRO",
+  "name": "Hindustan Petroleum Corporation Limited",
+  "valuation": {
+    "fair_value": 193.94,
+    "models": {
+      "Graham": 193.94,
+      "P/E multiple": 61.27,
+      "DCF": 540.14
+    },
+    "used": [
+      "Graham"
+    ],
+    "dropped": [
+      "DCF",
+      "P/E multiple"
+    ],
+    "growth_assumption": 0.01,
+    "sector_pe": 14,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -50.7,
+    "ratio": 2.0274262247777144
+  },
+  "images": [
+    "public/stock_lens/2026-12-28/slide_1.jpg",
+    "public/stock_lens/2026-12-28/slide_2.jpg",
+    "public/stock_lens/2026-12-28/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "HPCL is growing sales fast, but returns are thin and the P/E sits far above the industry. Our model flags the price as stretched versus fair value. Worth digging into before you buy the hype. Which metric matters most to you when valuing an oil stock?\n\n📊 CMP ₹393.2 | Fair value (model) ₹193.94 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #IndianStocks #HPCL #StockMarketIndia #Investing #PersonalFinance #OilAndGas #Fintech #ValueInvesting",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [],
+    "sector": [
+      "Indian Oil Corporation Limited (IOC.NS) stock price, news, quote and history",
+      "List of Oil & Gas Stocks in India (2026)"
+    ],
+    "macro": [
+      "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce"
+    ]
+  },
+  "published": {
+    "instagram_media_id": "18084978314776848",
+    "permalink": "https://www.instagram.com/p/Dhdli01Dwkh/"
+  }
+}

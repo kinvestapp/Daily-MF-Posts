@@ -1,0 +1,45 @@
+{
+  "hook": "authority",
+  "topic": "Salaried in OMR, Guindy or Ambattur: a simple monthly money routine on payday",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "series": "60-SECOND MONEY",
+  "hook_score": 8,
+  "judge_note": "A specific payday scene with a curiosity gap and a clear one-second question, in a local tone.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "60-SECOND MONEY",
+      "headline": "Salary credited at 10am. By 10pm, where's your 5,000?",
+      "subhead": "Set it aside before school fees and EMI take over. Here's a simple routine.",
+      "icon": "calendar"
+    },
+    {
+      "kind": "value",
+      "title": "Three steps on payday",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Step 1: Separate",
+          "text": "Before fees or EMI, move a fixed amount, say 5,000, aside on salary day."
+        },
+        {
+          "title": "Step 2: Decide once",
+          "text": "Pick an amount and a home for it: mutual fund SIP, FD, whatever fits. Then automate."
+        },
+        {
+          "title": "Step 3: Repeat",
+          "text": "Same amount, same day, every month. Over years, consistency does the heavy lifting."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Send this to your 'next month' colleague.",
+      "cta": "Share this post with them today.",
+      "footnote": "They probably need a nudge more than a lecture."
+    }
+  ],
+  "caption": "Rent, EMI, fees.\n\nWho gets paid first on salary day: you? Set aside a fixed amount on day one. Same amount, same day, every month.\n\nWhat's your first action after salary lands?\n\n#Chennai #NammaChennai #SIP #MoneyHabits #ChennaiFamilies #TamilNadu #FirstTimeInvestor",
+  "translation_en": ""
+}
