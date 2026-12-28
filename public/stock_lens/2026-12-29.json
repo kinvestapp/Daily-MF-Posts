@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-29",
+  "symbol": "FEDERALBNK",
+  "name": "The Federal Bank Limited",
+  "valuation": {
+    "fair_value": 286.29,
+    "models": {
+      "Graham": 282.48,
+      "P/E multiple": 290.1,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 18,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -16.3,
+    "ratio": 1.194597298398093
+  },
+  "images": [
+    "public/stock_lens/2026-12-29/slide_1.jpg",
+    "public/stock_lens/2026-12-29/slide_2.jpg",
+    "public/stock_lens/2026-12-29/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Federal Bank at ₹342 vs our ₹286 model value. Revenue is growing fast at 36.4%, but ROE of 13.3% and a premium to the sector P/E make us pause. Policy tailwinds are real, so watch the margins.\n\n📊 CMP ₹342.0 | Fair value (model) ₹286.29 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #IndianStocks #FederalBank #BankingStocks #StockMarketIndia #InvestingForGenZ #ValueInvesting #FinTechIndia #NSE #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "The Federal Bank Limited (FEDERALBNK.NS) stock price, news, quote and history",
+      "Federal Bank Share Price - Live NSE: FEDERALBNK Stock Price & Chart"
+    ],
+    "sector": [
+      "Bank of India (BANKINDIA.NS) stock price, news, quote and history",
+      "Government Constitutes High-Level Committee on Banking for Viksit Bharat"
+    ],
+    "macro": [
+      "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce"
+    ]
+  },
+  "published": {}
+}
