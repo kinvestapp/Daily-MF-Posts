@@ -92,3 +92,5 @@
 {"ts": "2026-12-27T17:22:15.552386+00:00", "model": "claude-sonnet-5-5", "purpose": "planner-judge", "input_tokens": 3674, "output_tokens": 7987, "est_usd": 0.13083}
 {"ts": "2026-12-27T17:30:10.699780+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "autopilot_post", "input_tokens": 1363, "output_tokens": 582, "est_usd": 0.00427}
 {"ts": "2026-12-27T18:36:07.952789+00:00", "model": "claude-haiku-5-5", "purpose": "stock_lens_copy", "input_tokens": 1082, "output_tokens": 528, "est_usd": 0.00372}
+{"ts": "2026-12-28T21:41:34.848987+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "autopilot_post", "input_tokens": 1377, "output_tokens": 729, "est_usd": 0.00502}
+{"ts": "2026-12-28T21:41:39.930817+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "autopilot_post", "input_tokens": 2245, "output_tokens": 670, "est_usd": 0.0056}
