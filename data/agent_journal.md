@@ -256,6 +256,10 @@ reached 21 accounts on day one, so an inconclusive result is likely.
 - **Owner decision (A8):** the look is approved, and all six stories in English. `compliance.languages: [en]` blocks the
   Tanglish versions at render and at publish, and the stories leave E12 (language test). A person still starts each post.
 
+## 2026-12-22: salary-day Anjali Reel published (E10, motion_first)
+
+- Owner approved the preview and had it posted at 7:32 pm IST. It was rendered under the date 30 Dec, so its record was
+  renamed to the real date. The video files keep the `2026-12-30` folder name.
 ## 2026-12-27: self-change decisions (automatic)
 
 - next self-change: C8 Caption length: short vs long useful caption
