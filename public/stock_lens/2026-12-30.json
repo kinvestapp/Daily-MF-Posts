@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-30",
+  "symbol": "PFC",
+  "name": "Power Finance Corporation Limited",
+  "valuation": {
+    "fair_value": 914.63,
+    "models": {
+      "Graham": 893.98,
+      "P/E multiple": 935.29,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.051,
+    "sector_pe": 18,
+    "key": "under",
+    "label": "Below model value",
+    "style": "soft",
+    "gap_pct": 197.4,
+    "ratio": 0.3361998177787568
+  },
+  "images": [
+    "public/stock_lens/2026-12-30/slide_1.jpg",
+    "public/stock_lens/2026-12-30/slide_2.jpg",
+    "public/stock_lens/2026-12-30/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "PFC looks cheap on paper: 3.9x P/E vs an 18x industry average and 18.7% ROE. But debt-to-equity of 5.31x and revenue down 1.8% are the trade-offs. Swipe for the numbers and the bigger picture behind India's lending boom. Educational only, not a buy or sell call.\n\n📊 CMP ₹307.5 | Fair value (model) ₹914.63 | Below model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#PFC #PowerFinance #IndianStocks #NBFC #InvestingIndia #StockMarketIndia #GenZInvesting #FinTechIndia",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Power Finance Corporation Limited (PFC.NS) stock price, news, quote and history",
+      "PFC Outlook for the Week (December 28, 2026 – January 01, 2027)"
+    ],
+    "sector": [
+      "Financial Inclusion in India: Banking Every Citizen, Empowering Every Household",
+      "Jio Financial Services Gets RBI, CCI Nod for Bank of America's ₹18,268 Crore Jio Credit Investment"
+    ],
+    "macro": [
+      "Year-End Review 2026 of the Ministry of Commerce and Industry, the Department of Commerce"
+    ]
+  },
+  "published": {}
+}
