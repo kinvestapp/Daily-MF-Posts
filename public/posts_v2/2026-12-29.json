@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-29",
+  "hook": "humor",
+  "topic": "Goal-based investing: child's education, house, wedding, retirement",
+  "segment": "chennai_tn",
+  "queue_id": "046-humor-goal-based-investing-child-s-education-h",
+  "lang": "en",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "June fee notice. July bonus. August SIP plan.",
+      "subhead": "Every Chennai parent knows this calendar. Here's how to make it work for you.",
+      "icon": "target"
+    },
+    {
+      "kind": "value",
+      "title": "Three ways to match goal to habit",
+      "icon": "calendar",
+      "points": [
+        {
+          "title": "Name it clearly",
+          "text": "School fees in 2032. House down payment in 2027. Choose one goal this week."
+        },
+        {
+          "title": "Pick your time anchor",
+          "text": "Salary day or rent day: pick one date that fits your life, every month."
+        },
+        {
+          "title": "Start small, stay steady",
+          "text": "Rs 2,000 or Rs 5,000, whatever you can keep without pausing. Small beats perfect."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "Save this for your next family money talk",
+      "cta": "Send to the one who always says next year",
+      "footnote": "Goal-based saving is not new. Your way of doing it can be."
+    }
+  ],
+  "caption": "Every Chennai parent knows this calendar by heart.\n\nWhich goal is on your family's calendar?\n\n#Chennai #ChennaiFamilies #GoalBasedInvesting #SIP #MoneyHabits #NammaChennai #TamilNadu",
+  "caption_full": "Every Chennai parent knows this calendar by heart.\n\nWhich goal is on your family's calendar?\n\n#Chennai #ChennaiFamilies #GoalBasedInvesting #SIP #MoneyHabits #NammaChennai #TamilNadu\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-29/2026-12-29-1.jpg",
+    "public/posts_v2/2026-12-29/2026-12-29-2.jpg",
+    "public/posts_v2/2026-12-29/2026-12-29-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2026-12-29/reel.mp4",
+  "reel_audio": "calm-growth.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "evening"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
