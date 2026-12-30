@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-30",
+  "hook": "quiz",
+  "topic": "Investing only when markets rise",
+  "segment": "chennai_tn",
+  "queue_id": null,
+  "lang": "en",
+  "series": "MONEY QUIZ",
+  "hook_score": null,
+  "translation_en": "",
+  "slides": [
+    {
+      "kind": "quiz",
+      "kicker": "MONEY QUIZ",
+      "type": "flags",
+      "question": null,
+      "statement": "I invest only when the market is going up.",
+      "options": null,
+      "clues": null,
+      "letters": null,
+      "prompt": "Comment your answer, then swipe"
+    },
+    {
+      "kind": "answer",
+      "kicker": "ANSWER",
+      "answer": "Red flag",
+      "why": "Waiting for the perfect moment usually means waiting forever. A fixed monthly SIP takes the guessing out, through ups and downs.",
+      "verdict": "red",
+      "cta": "Save this. Quiz every week."
+    }
+  ],
+  "caption": "Red flag or green flag? Unga answer comment pannunga before you swipe. Which one do you think?\n\n#MoneyQuiz #NammaChennai #Chennai #SIP #MoneyHabits #FinancialLiteracy #TamilNadu",
+  "caption_full": "Red flag or green flag? Unga answer comment pannunga before you swipe. Which one do you think?\n\n#MoneyQuiz #NammaChennai #Chennai #SIP #MoneyHabits #FinancialLiteracy #TamilNadu\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2026-12-30/2026-12-30-1.jpg",
+    "public/posts_v2/2026-12-30/2026-12-30-2.jpg"
+  ],
+  "format": "quiz",
+  "theme": "midnight_gold",
+  "reel": null,
+  "reel_audio": null,
+  "variants": {},
+  "experiments": [],
+  "published": {},
+  "slice": "quiz",
+  "quiz_id": "q02-only-when-market-up"
+}
