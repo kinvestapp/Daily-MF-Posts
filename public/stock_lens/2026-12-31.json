@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-31",
+  "symbol": "ADANIPOWER",
+  "name": "Adani Power Limited",
+  "valuation": {
+    "fair_value": 107.42,
+    "models": {
+      "Graham": 92.02,
+      "P/E multiple": 157.07,
+      "DCF": 73.17
+    },
+    "used": [
+      "DCF",
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.18,
+    "sector_pe": 20,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -40.7,
+    "ratio": 1.6859139269294683
+  },
+  "images": [
+    "public/stock_lens/2026-12-31/slide_1.jpg",
+    "public/stock_lens/2026-12-31/slide_2.jpg",
+    "public/stock_lens/2026-12-31/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "Adani Power is growing revenue 44.5% with a 27% ROE, but the price is running ahead of our fair value estimate. Growth is real; the question is how much is already priced in. Swipe to see the numbers and the bigger picture.\n\n📊 CMP ₹181.1 | Fair value (model) ₹107.42 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#KInvestLens #StockMarketIndia #InvestingForBeginners #AdaniPower #IndianStocks #Utilities #PersonalFinance #Investing",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [],
+    "sector": [],
+    "macro": []
+  },
+  "published": {}
+}
