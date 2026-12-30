@@ -41,7 +41,15 @@
   "reel_audio": null,
   "variants": {},
   "experiments": [],
-  "published": {},
+  "published": {
+    "scheduled_for": "2026-12-30T02:30:00Z",
+    "instagram_media_id": "18428633536158661",
+    "instagram_published_at": "2026-12-30T02:30:23.378905Z",
+    "facebook_post_id": "1197851713403244_122168941953349271",
+    "facebook_published_at": "2026-12-30T02:30:31.235660Z",
+    "published_at": "2026-12-30T02:30:23.378905Z",
+    "lateness_min": 0.4
+  },
   "slice": "quiz",
   "quiz_id": "q02-only-when-market-up"
 }
