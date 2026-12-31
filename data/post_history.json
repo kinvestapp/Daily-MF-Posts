@@ -161,5 +161,20 @@
     "ig_media_id": null,
     "status": "dry_run",
     "recorded_at": "2026-12-30T18:42:22.597600+00:00"
+  },
+  {
+    "date": "2027-01-01",
+    "topic": "Salary hike: where does the extra money go first?",
+    "caption": "A salary hike feels like freedom. But starting without a plan can scatter your money everywhere. Here is a three-step order that works for most salaried people in Chennai: first, build your emergency fund so you sleep better when surprises come; second, increase your monthly SIP amount, even by a little, so your existing goals grow steadily; third, only then, start a new goal if life needs one. This order keeps you grounded and your money purposeful. Which step are you on right now? Message K-Invest.app and let's talk through where your next rupee should go.\n\n#SalaryHike #MoneyHabits #SIPBasics #NammaChennai #EmergencyFund #ChennaiFamilies #FinancialPlanning\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+    "media_urls": [
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-01/slide_1.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-01/slide_2.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-01/slide_3.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-01/slide_4.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-01/slide_5.jpg"
+    ],
+    "ig_media_id": null,
+    "status": "dry_run",
+    "recorded_at": "2026-12-31T19:00:00.024107+00:00"
   }
 ]
