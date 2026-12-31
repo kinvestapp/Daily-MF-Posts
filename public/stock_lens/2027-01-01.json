@@ -1,0 +1,48 @@
+{
+  "date": "2027-01-01",
+  "symbol": "BPCL",
+  "name": "Bharat Petroleum Corporation Limited",
+  "valuation": {
+    "fair_value": 429.39,
+    "models": {
+      "Graham": 444.47,
+      "P/E multiple": 387.21,
+      "DCF": 456.49
+    },
+    "used": [
+      "DCF",
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.0,
+    "sector_pe": 14,
+    "key": "under",
+    "label": "Below model value",
+    "style": "soft",
+    "gap_pct": 45.6,
+    "ratio": 0.6870178394989378
+  },
+  "images": [
+    "public/stock_lens/2027-01-01/slide_1.jpg",
+    "public/stock_lens/2027-01-01/slide_2.jpg",
+    "public/stock_lens/2027-01-01/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "BPCL at 8x earnings vs an industry near 14x. Revenue growing 42%, ROE at 16%, and our model fair value sits at ₹429.39 versus a ₹295 share price. Energy security is the big theme here, but refining margins and fuel pricing policy can swing things fast. Worth a closer look before you decide.\n\n📊 CMP ₹295.0 | Fair value (model) ₹429.39 | Below model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#BPCL #IndianStocks #StockMarketIndia #EnergyStocks #InvestingIndia #FinTechIndia #ValueInvesting #Sensex #KInvestLens #GenZInvestors",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Bharat Petroleum Corporation Ltd. Share Price Live Today",
+      "Tech Query: Tata Steel, Bharat Petroleum Corporation Limited (BPCL), Jaiprakash Power Ventures Limit"
+    ],
+    "sector": [
+      "India Strengthens Energy Security, Expands Domestic Exploration and Accelerates Clean Energy Transit",
+      "How India strengthened its energy security in 2026 amid global supply chain disruptions"
+    ],
+    "macro": [
+      "Measuring India's green economy: 36 green value chains"
+    ]
+  },
+  "published": {}
+}
