@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-01",
+  "hook": "scarcity_of_time",
+  "topic": "Couples in Chennai: setting one shared money goal",
+  "segment": "chennai_tn",
+  "queue_id": "048-scarcity_of_time-couples-in-chennai-setting-one-shared-mo",
+  "lang": "tanglish",
+  "series": "SALARY DAY",
+  "hook_score": 7,
+  "translation_en": "After dinner, you two talk about one goal. One goal, one amount, one date. It feels lighter when you two decide together. One goal, one date. Start together.",
+  "slides": [
+    {
+      "kind": "hook",
+      "kicker": "SALARY DAY",
+      "headline": "Dinner mudinjadhum, neenga rendu perum oru goal pesunga.",
+      "subhead": "Oru goal, oru amount, oru date. Rendu perum sernthu decide pannaa lighter-a irukkum.",
+      "icon": "handshake"
+    },
+    {
+      "kind": "value",
+      "title": "How couples set one goal together",
+      "icon": "target",
+      "points": [
+        {
+          "title": "Pick one goal",
+          "text": "House, wedding, child's education or retirement. Just one. Say it out loud together."
+        },
+        {
+          "title": "Choose a shared amount",
+          "text": "Rs 2,000 or Rs 5,000: pick what you both feel is real. Write it down."
+        },
+        {
+          "title": "Set one monthly date",
+          "text": "Salary day or rent day. Same date every month, so no re-deciding."
+        }
+      ]
+    },
+    {
+      "kind": "cta",
+      "headline": "This week, have this talk with your partner",
+      "cta": "Save this, then pick your goal together",
+      "footnote": "Two people, one goal, one date. Start with the talk."
+    }
+  ],
+  "caption": "Ore goal, ore date.\n\nRendu perum sernthu aarambinga.\n\nWhat goal will you two pick first?\n\n#Chennai #ChennaiFamilies #Couples #MoneyTalk #SIP #NammaChennai #TamilNadu",
+  "caption_full": "Ore goal, ore date.\n\nRendu perum sernthu aarambinga.\n\nWhat goal will you two pick first?\n\n#Chennai #ChennaiFamilies #Couples #MoneyTalk #SIP #NammaChennai #TamilNadu\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "images": [
+    "public/posts_v2/2027-01-01/2027-01-01-1.jpg",
+    "public/posts_v2/2027-01-01/2027-01-01-2.jpg",
+    "public/posts_v2/2027-01-01/2027-01-01-3.jpg"
+  ],
+  "format": "carousel_3",
+  "theme": "midnight_gold",
+  "reel": "public/posts_v2/2027-01-01/reel.mp4",
+  "reel_audio": "bright-start.m4a",
+  "variants": {
+    "reel_opening": "slide_zoom",
+    "reel_slot": "evening"
+  },
+  "experiments": [
+    "E1",
+    "E9"
+  ],
+  "published": {}
+}
