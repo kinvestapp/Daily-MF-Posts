@@ -176,5 +176,20 @@
     "ig_media_id": null,
     "status": "dry_run",
     "recorded_at": "2026-12-31T19:00:00.024107+00:00"
+  },
+  {
+    "date": "2027-01-02",
+    "topic": "Salary hike: where to put the extra money",
+    "caption": "A salary hike is a rare moment to reset your money habits. Instead of letting the extra amount dissolve into everyday spending, you can use it to strengthen three things: a small joy for yourself, your emergency cushion, and your monthly investment habit. When you adjust your SIP up by even Rs 2,000 or Rs 3,000 a month, you stop noticing the difference in your take-home pay, but your long-term goals shift forward by months or even years. The trick is to do it on payday itself, before the money settles into your account. What was your last salary hike, and where did it go? Share a thought or message us if you'd like to talk through a simple plan.\n\n#SalaryHike #MoneyHabits #SIPBasics #NammaChennai #ChennaiFamilies #SmartSpending #FinancialPlanning\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+    "media_urls": [
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-02/slide_1.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-02/slide_2.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-02/slide_3.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-02/slide_4.jpg",
+      "https://raw.githubusercontent.com/kinvestapp/Daily-MF-Posts/main/public/autopilot/2027-01-02/slide_5.jpg"
+    ],
+    "ig_media_id": null,
+    "status": "dry_run",
+    "recorded_at": "2027-01-01T19:00:48.082701+00:00"
   }
 ]
