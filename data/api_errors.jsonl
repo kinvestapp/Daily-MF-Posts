@@ -47,3 +47,4 @@
 {"ts": "2027-01-01T13:00:28.478298+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53141901951"}
 {"ts": "2027-01-01T15:00:35.702024+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53155432691"}
 {"ts": "2027-01-01T16:30:22.588407+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53166191579"}
+{"ts": "2027-01-01T18:26:21.484478+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53180326381"}
