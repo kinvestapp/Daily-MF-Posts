@@ -1,0 +1,47 @@
+{
+  "date": "2027-01-02",
+  "symbol": "360ONE",
+  "name": "360 One Wam Limited",
+  "valuation": {
+    "fair_value": 577.77,
+    "models": {
+      "Graham": 411.65,
+      "P/E multiple": 743.89,
+      "DCF": null
+    },
+    "used": [
+      "Graham",
+      "P/E multiple"
+    ],
+    "dropped": [],
+    "growth_assumption": 0.139,
+    "sector_pe": 18,
+    "key": "over",
+    "label": "Above model value",
+    "style": "soft",
+    "gap_pct": -55.3,
+    "ratio": 2.236196593826499
+  },
+  "images": [
+    "public/stock_lens/2027-01-02/slide_1.jpg",
+    "public/stock_lens/2027-01-02/slide_2.jpg",
+    "public/stock_lens/2027-01-02/slide_3.jpg"
+  ],
+  "reel": null,
+  "caption_full": "360 ONE WAM: a wealth manager riding India's investing boom, trading at 43.6x earnings vs an industry 18x. Growth is real at 13.9% revenue growth and 12.7% ROE, but the valuation is stretched. Swipe for the numbers and the bigger picture.\n\n📊 CMP ₹1,292.0 | Fair value (model) ₹577.77 | Above model value\n\nStock-picking is hard work. Want a diversified SIP instead? DM us \"SIP\" 💬\n\n⚠️ Educational content only • Not SEBI-registered investment advice • DYOR. Fair value is a mechanical model estimate, not a price target or recommendation.\n\n#StockMarketIndia #WealthManagement #InvestingForBeginners #IndianStocks #MutualFunds #FinTechIndia #ValueInvesting #PersonalFinance",
+  "copy_source": "llm",
+  "headlines": {
+    "company": [
+      "Stocks to buy today for short term: Sudeep Shah recommends 360 ONE WAM, Phoenix Mills; check targets",
+      "Nippon India AMC vs 360 ONE WAM Share: ROE and Profit"
+    ],
+    "sector": [
+      "Mutual Fund Investors Are Becoming More Resilient: Baroda BNP Paribas Asset Management CEO",
+      "27 debt mutual fund schemes with ₹4.18 lakh crore AUM breach risk thresholds: RBI"
+    ],
+    "macro": [
+      "Measuring India's green economy: 36 green value chains"
+    ]
+  },
+  "published": {}
+}

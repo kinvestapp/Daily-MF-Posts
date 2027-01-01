@@ -104,3 +104,4 @@
 {"ts": "2026-12-31T18:59:58.563801+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "autopilot_post", "input_tokens": 1988, "output_tokens": 543, "est_usd": 0.0047}
 {"ts": "2026-12-31T20:24:27.761675+00:00", "model": "claude-haiku-5-5", "purpose": "stock_lens_copy", "input_tokens": 1151, "output_tokens": 622, "est_usd": 0.00426}
 {"ts": "2027-01-01T19:00:46.198410+00:00", "model": "claude-haiku-4-5-20251001", "purpose": "autopilot_post", "input_tokens": 1437, "output_tokens": 647, "est_usd": 0.00467}
+{"ts": "2027-01-01T20:40:15.358580+00:00", "model": "claude-haiku-5-5", "purpose": "stock_lens_copy", "input_tokens": 1161, "output_tokens": 536, "est_usd": 0.00384}
