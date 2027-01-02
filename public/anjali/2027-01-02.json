@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-02",
+  "template": "reel_anjali_safety_box",
+  "slice": "anjali",
+  "format": "reel",
+  "segment": "chennai_tn",
+  "lang": "en",
+  "hook": "curiosity",
+  "series": "ANJALI",
+  "topic": "Before the SIP, a safety box",
+  "variants": {
+    "anjali_opening": "slow_intro",
+    "anjali_lang": "en",
+    "anjali_hashtags": "chennai_local_plus_education",
+    "anjali_format": "reel",
+    "anjali_packaging": "single_30s"
+  },
+  "experiments": [
+    "E10"
+  ],
+  "caption": "A broken phone, a hospital visit, a job gap. A safety box means you do not have to borrow or stop your SIP. Three steps: write down one month of basics, fill the box slowly, keep it easy to reach. Save this, and send it to your sibling.",
+  "caption_full": "A broken phone, a hospital visit, a job gap. A safety box means you do not have to borrow or stop your SIP. Three steps: write down one month of basics, fill the box slowly, keep it easy to reach. Save this, and send it to your sibling.\n\n#NammaChennai #Chennai #ChennaiFamilies #TamilNadu #MoneyHabits #SIPBasics #MutualFundBasics #FinancialLiteracy\n\nARN-366802 | AMFI-registered Mutual Fund Distributor | www.assetplus.in/mfd/ARN-366802 | Mutual Fund investments are subject to market risks, read all scheme related documents carefully",
+  "reel": "public/anjali/2027-01-02/reel.mp4",
+  "cover": "public/anjali/2027-01-02/cover.jpg",
+  "reel_audio": "assets/audio/bright-start.m4a",
+  "duration_s": 30.0,
+  "published": {}
+}
