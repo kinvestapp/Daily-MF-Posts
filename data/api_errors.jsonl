@@ -49,3 +49,4 @@
 {"ts": "2027-01-01T16:30:22.588407+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53166191579"}
 {"ts": "2027-01-01T18:26:21.484478+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53180326381"}
 {"ts": "2027-01-02T03:00:28.903421+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53239116687"}
+{"ts": "2027-01-02T05:00:26.355275+00:00", "source": "comments", "key": "unhandled", "error": "'headline'", "type": "KeyError", "context": {}, "alerted": false, "run": "53251337557"}
